@@ -91,21 +91,24 @@ atools_shrink_cede_effect = {
 	# Pass 3 (last resort): the #1 has no non-capital province touching anyone - the
 	# only way to shrink it is to give up the capital. EU4 relocates the seat of
 	# government automatically. Better than being wedged on the same nation forever.
+	#
+	# NOTE: this pass deliberately does NOT apply the anti-oscillation cooldown that
+	# passes 1 and 2 do. `atools_just_shrank` is a GLOBAL flag, not a pairwise one, so a
+	# neighbour barred here may have given its land to some completely unrelated nation.
+	# Once the world converges the #1 slot rotates among the big powers, so the current
+	# #1's neighbours are disproportionately FORMER #1s and nearly all carry the flag -
+	# every pass then finds nobody and the tool falls through to -1 development forever.
+	# Observed in a real 1790 game: Sweden (dev 320) could not cede for 117 consecutive
+	# runs because DAN, FIN, POL, LIT, LIV and NOV were all flagged. Passes 1-2 still
+	# enforce the cooldown, so ordinary ping-pong is prevented; by the time we reach here
+	# the choice is "cede to someone recently shrunk" or "do not shrink at all", and
+	# ceding wins. This pass is rare by construction, so it cannot drive an oscillation.
 	if = {
 		limit = { NOT = { has_global_flag = atools_have_receiver } }
 		set_global_flag = atools_allow_capital_cede
 		every_neighbor_country = {
 			if = {
 				limit = {
-					# ANTI-OSCILLATION (mirror of the grow tool): never hand land to a nation we
-					# just took land from. Normally the #1's weakest neighbour is far smaller so one
-					# province cannot flip the ranking - but these tools deliberately EQUALISE
-					# development, and once the top nations sit within a province of each other it
-					# can, and the pair trade the same land back and forth.
-					OR = {
-						NOT = { has_country_flag = atools_just_shrank }
-						had_country_flag = { flag = atools_just_shrank days = 3650 }
-					}
 					any_owned_province = { any_neighbor_province = { is_city = yes owned_by = event_target:atools_top_nation } }
 					OR = {
 						NOT = { has_global_flag = atools_have_receiver }
@@ -140,9 +143,23 @@ atools_shrink_cede_effect = {
 		log = "ATOOLS shrink X: RECEIVER-NOT-MINIMAL (a smaller eligible neighbour existed)"
 	}
 
+	# No receiver at all. Split the two very different causes, because one is correct
+	# behaviour and the other is a bug:
+	#   G2a - the #1 genuinely has no land/strait neighbour (an island empire). The -1
+	#         development fallback is the intended answer and there is nothing to fix.
+	#   G2b - neighbours DO exist but every one was filtered out. After the pass-3
+	#         cooldown removal above this should be unreachable; if it appears, some
+	#         other filter is jamming and the trace pins it down without guesswork.
 	if = {
 		limit = { NOT = { has_global_flag = atools_have_receiver } }
-		log = "ATOOLS shrink G2: NO-RECEIVER (no bordering country at all)"
+		if = {
+			limit = { NOT = { any_neighbor_country = { always = yes } } }
+			log = "ATOOLS shrink G2a: NO-RECEIVER (island - no bordering country exists)"
+		}
+		if = {
+			limit = { any_neighbor_country = { always = yes } }
+			log = "ATOOLS shrink G2b: NO-RECEIVER (neighbours exist but all were filtered out)"
+		}
 	}
 	if = {
 		limit = { has_global_flag = atools_have_receiver }
