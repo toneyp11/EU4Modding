@@ -756,38 +756,15 @@ atools_unify_attempt_effect = {
 	# below the current best replaces it, the first seeds it - the vanilla flavorBYZ
 	# idiom). num_of_cities = 1 keeps dead/landless tags out.
 	#
-	# The OR is the "has somewhere to give it to" pre-filter, and it admits ISLANDS.
-	# EU4 counts strait crossings as neighbours, so Britain, Japan, Ireland and Sicily
-	# were always ordinary targets - but a nation with no land or strait border at all
-	# (Iceland, the Azores, remote ocean minors) failed any_neighbor_country outright and
-	# was invisible to this tool forever. That made islands immune AND asymmetric: they
-	# could still RECEIVE across a strait, so they only ever grew. Worse, once the map
-	# reduced to one contiguous nation plus islands, nobody passed the filter at all and
-	# the tool stalled short of the single-survivor goal it exists to reach.
-	#
-	# The second clause is the sea hop: a coastal province's neighbours include the
-	# adjacent SEA tiles, and those sea tiles have their own coastal neighbours. Walking
-	# land -> sea -> land is a genuine across-the-water adjacency built purely from engine
-	# primitives, so it holds on any map (no hard-coded ids, areas or regions).
-	#
-	# Note this clause cannot exclude the island's OWN far coast - a country-scope limit
-	# has no way to refer to itself. An island whose sea tiles only lead back to its own
-	# land therefore still qualifies here and fails below; the skip flag and the
-	# three-attempt retry absorb that, which is what they are for.
+	# There is deliberately NO "must have somewhere to give it to" pre-filter any more.
+	# Every nation is now actionable: one with neighbours cedes to one of them, and one
+	# with none has its land released instead. That also disposes of the old worry about
+	# cycles being burned on minors ringed by uncolonised wilderness - they are no longer
+	# passed over, they are acted on.
 	every_country = {
 		if = {
 			limit = {
 				num_of_cities = 1
-				OR = {
-					any_neighbor_country = { always = yes }
-					any_owned_province = {
-						is_city = yes
-						any_neighbor_province = {
-							is_sea = yes
-							any_neighbor_province = { is_city = yes }
-						}
-					}
-				}
 				NOT = { has_country_flag = atools_skip_unify }
 				OR = {
 					NOT = { has_global_flag = atools_have_unify_target }
@@ -803,7 +780,7 @@ atools_unify_attempt_effect = {
 		limit = { has_global_flag = atools_have_unify_target }
 		log = "ATOOLS unify A: weakest-found"
 		event_target:atools_unify_target = {
-			# ROUTE 1 (preferred): a province touching foreign land directly.
+			# ROUTE 1: it borders somebody - hand a province to a RANDOM neighbour.
 			random_owned_province = {
 				# No is_capital guard - the capital is a legal target here.
 				limit = {
@@ -833,556 +810,52 @@ atools_unify_attempt_effect = {
 				}
 			}
 
-			# ROUTE 2 (islands and anything else cut off from foreign land): cross open water,
-			# widening the search ONE sea tile at a time and stopping the moment somebody is
-			# found. Hop 1 is a single sea tile between the two coasts, hop 2 crosses two open
-			# sea tiles, and so on.
+			# ROUTE 2: it borders NOBODY - an island, or a minor ringed by uncolonised
+			# wilderness. There is no neighbour to hand the land to, so give it to nobody:
+			# the province goes back to being unowned, which in EU4 is the same thing as
+			# uncolonised. The nation shrinks and, on its last province, ceases to exist.
 			#
-			# Why it is unrolled rather than looped: EU4 script has no loops, and a scripted
-			# effect cannot call ITSELF (effects are inlined at parse time, so self-reference
-			# expands forever). 6 hops is therefore a hard ceiling, not a preference. It is a
-			# very long ocean crossing - Iceland reaches Scotland or Norway in one or two - and
-			# each level only runs when every shorter one found nobody, so the normal cost is
-			# one hop.
-			#
-			# This is a GUIDED walk, not a random one. At every step the limit asserts that the
-			# remaining path still exists ("this sea tile has a sea neighbour that has a sea
-			# neighbour that touches foreign land"), so the walk can never wander into open
-			# ocean and dead-end while a real route was available. Each limit is
-			# character-identical to the matching clause of the test that selected the previous
-			# step - the discipline that the shrink needed three attempts to learn.
-			#
-			# Cost note: an unmatched test at depth N explores the sea graph to depth N, so the
-			# deep levels are only affordable BECAUSE they are gated behind the shallow ones
-			# failing. Do not hoist these out of their guards.
-			# --- 1 sea tile between us and the nearest other nation ---
+			# !! add_colonysize = -1000 IS AN UNPROVEN CALL ON A SETTLED CITY !!
+			# It is the only candidate the engine offers - there is no uncolonize,
+			# decolonize or remove_colony effect, and no way to clear an owner directly.
+			# Every vanilla use of it is guarded by is_colony = yes (see ideagroups.txt
+			# 1209.a), i.e. only ever applied to a province still in the colonial growth
+			# phase, so whether it touches a real city at all is untested. Rather than
+			# assume, the province is re-checked immediately afterwards and the answer is
+			# logged either way - one run settles it:
+			#   unify E -> it worked, the land is unowned.
+			#   unify Y -> the engine kept the province; the nation is then skipped and the
+			#              next-smallest is tried, so the interval is still not wasted.
 			if = {
-				limit = { NOT = { has_global_flag = atools_unify_done } }
-				random_owned_province = {
-					limit = {
-						is_city = yes
-						any_neighbor_province = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_city = yes
-								NOT = { owned_by = event_target:atools_unify_target }
-							}
-						}
-					}
-					log = "ATOOLS unify B2: province-picked (sea hop 1)"
-					random_neighbor_province = {
-						limit = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_city = yes
-								NOT = { owned_by = event_target:atools_unify_target }
-							}
-						}
-						random_neighbor_province = {
-							limit = {
-								is_city = yes
-								NOT = { owned_by = event_target:atools_unify_target }
-							}
-							owner = {
-								save_event_target_as = atools_unify_receiver
-								set_global_flag = atools_have_unify_receiver
-							}
-						}
-					}
-					if = {
-						limit = { has_global_flag = atools_have_unify_receiver }
-						atools_unify_cede_effect = yes
-					}
+				limit = {
+					NOT = { has_global_flag = atools_unify_done }
+					NOT = { any_neighbor_country = { always = yes } }
 				}
-			}
-			# --- 2 sea tiles between us and the nearest other nation ---
-			if = {
-				limit = { NOT = { has_global_flag = atools_unify_done } }
 				random_owned_province = {
-					limit = {
-						is_city = yes
-						any_neighbor_province = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_city = yes
-									NOT = { owned_by = event_target:atools_unify_target }
-								}
-							}
+					limit = { is_city = yes }
+					log = "ATOOLS unify D: no-neighbour, releasing land to nobody"
+					add_colonysize = -1000
+					if = {
+						limit = { NOT = { owned_by = event_target:atools_unify_target } }
+						# Strip the dead owner's core so the tag cannot be revived onto land
+						# nobody holds. Silently does nothing if the nation just died with its
+						# last province, which is the intended end state.
+						if = {
+							limit = { is_core = event_target:atools_unify_target }
+							remove_core = event_target:atools_unify_target
 						}
-					}
-					log = "ATOOLS unify B3: province-picked (sea hop 2)"
-					random_neighbor_province = {
-						limit = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_city = yes
-									NOT = { owned_by = event_target:atools_unify_target }
-								}
-							}
-						}
-						random_neighbor_province = {
-							limit = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_city = yes
-									NOT = { owned_by = event_target:atools_unify_target }
-								}
-							}
-							random_neighbor_province = {
-								limit = {
-									is_city = yes
-									NOT = { owned_by = event_target:atools_unify_target }
-								}
-								owner = {
-									save_event_target_as = atools_unify_receiver
-									set_global_flag = atools_have_unify_receiver
-								}
-							}
-						}
+						log = "ATOOLS unify E: land-released"
+						1 = { change_variable = { which = atools_unify_count value = 1 } }
+						set_global_flag = atools_unify_done
 					}
 					if = {
-						limit = { has_global_flag = atools_have_unify_receiver }
-						atools_unify_cede_effect = yes
-					}
-				}
-			}
-			# --- 3 sea tiles between us and the nearest other nation ---
-			if = {
-				limit = { NOT = { has_global_flag = atools_unify_done } }
-				random_owned_province = {
-					limit = {
-						is_city = yes
-						any_neighbor_province = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_city = yes
-										NOT = { owned_by = event_target:atools_unify_target }
-									}
-								}
-							}
-						}
-					}
-					log = "ATOOLS unify B4: province-picked (sea hop 3)"
-					random_neighbor_province = {
-						limit = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_city = yes
-										NOT = { owned_by = event_target:atools_unify_target }
-									}
-								}
-							}
-						}
-						random_neighbor_province = {
-							limit = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_city = yes
-										NOT = { owned_by = event_target:atools_unify_target }
-									}
-								}
-							}
-							random_neighbor_province = {
-								limit = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_city = yes
-										NOT = { owned_by = event_target:atools_unify_target }
-									}
-								}
-								random_neighbor_province = {
-									limit = {
-										is_city = yes
-										NOT = { owned_by = event_target:atools_unify_target }
-									}
-									owner = {
-										save_event_target_as = atools_unify_receiver
-										set_global_flag = atools_have_unify_receiver
-									}
-								}
-							}
-						}
-					}
-					if = {
-						limit = { has_global_flag = atools_have_unify_receiver }
-						atools_unify_cede_effect = yes
-					}
-				}
-			}
-			# --- 4 sea tiles between us and the nearest other nation ---
-			if = {
-				limit = { NOT = { has_global_flag = atools_unify_done } }
-				random_owned_province = {
-					limit = {
-						is_city = yes
-						any_neighbor_province = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_city = yes
-											NOT = { owned_by = event_target:atools_unify_target }
-										}
-									}
-								}
-							}
-						}
-					}
-					log = "ATOOLS unify B5: province-picked (sea hop 4)"
-					random_neighbor_province = {
-						limit = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_city = yes
-											NOT = { owned_by = event_target:atools_unify_target }
-										}
-									}
-								}
-							}
-						}
-						random_neighbor_province = {
-							limit = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_city = yes
-											NOT = { owned_by = event_target:atools_unify_target }
-										}
-									}
-								}
-							}
-							random_neighbor_province = {
-								limit = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_city = yes
-											NOT = { owned_by = event_target:atools_unify_target }
-										}
-									}
-								}
-								random_neighbor_province = {
-									limit = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_city = yes
-											NOT = { owned_by = event_target:atools_unify_target }
-										}
-									}
-									random_neighbor_province = {
-										limit = {
-											is_city = yes
-											NOT = { owned_by = event_target:atools_unify_target }
-										}
-										owner = {
-											save_event_target_as = atools_unify_receiver
-											set_global_flag = atools_have_unify_receiver
-										}
-									}
-								}
-							}
-						}
-					}
-					if = {
-						limit = { has_global_flag = atools_have_unify_receiver }
-						atools_unify_cede_effect = yes
-					}
-				}
-			}
-			# --- 5 sea tiles between us and the nearest other nation ---
-			if = {
-				limit = { NOT = { has_global_flag = atools_unify_done } }
-				random_owned_province = {
-					limit = {
-						is_city = yes
-						any_neighbor_province = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_city = yes
-												NOT = { owned_by = event_target:atools_unify_target }
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-					log = "ATOOLS unify B6: province-picked (sea hop 5)"
-					random_neighbor_province = {
-						limit = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_city = yes
-												NOT = { owned_by = event_target:atools_unify_target }
-											}
-										}
-									}
-								}
-							}
-						}
-						random_neighbor_province = {
-							limit = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_city = yes
-												NOT = { owned_by = event_target:atools_unify_target }
-											}
-										}
-									}
-								}
-							}
-							random_neighbor_province = {
-								limit = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_city = yes
-												NOT = { owned_by = event_target:atools_unify_target }
-											}
-										}
-									}
-								}
-								random_neighbor_province = {
-									limit = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_city = yes
-												NOT = { owned_by = event_target:atools_unify_target }
-											}
-										}
-									}
-									random_neighbor_province = {
-										limit = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_city = yes
-												NOT = { owned_by = event_target:atools_unify_target }
-											}
-										}
-										random_neighbor_province = {
-											limit = {
-												is_city = yes
-												NOT = { owned_by = event_target:atools_unify_target }
-											}
-											owner = {
-												save_event_target_as = atools_unify_receiver
-												set_global_flag = atools_have_unify_receiver
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-					if = {
-						limit = { has_global_flag = atools_have_unify_receiver }
-						atools_unify_cede_effect = yes
-					}
-				}
-			}
-			# --- 6 sea tiles between us and the nearest other nation ---
-			if = {
-				limit = { NOT = { has_global_flag = atools_unify_done } }
-				random_owned_province = {
-					limit = {
-						is_city = yes
-						any_neighbor_province = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_sea = yes
-												any_neighbor_province = {
-													is_city = yes
-													NOT = { owned_by = event_target:atools_unify_target }
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-					log = "ATOOLS unify B7: province-picked (sea hop 6)"
-					random_neighbor_province = {
-						limit = {
-							is_sea = yes
-							any_neighbor_province = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_sea = yes
-												any_neighbor_province = {
-													is_city = yes
-													NOT = { owned_by = event_target:atools_unify_target }
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-						random_neighbor_province = {
-							limit = {
-								is_sea = yes
-								any_neighbor_province = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_sea = yes
-												any_neighbor_province = {
-													is_city = yes
-													NOT = { owned_by = event_target:atools_unify_target }
-												}
-											}
-										}
-									}
-								}
-							}
-							random_neighbor_province = {
-								limit = {
-									is_sea = yes
-									any_neighbor_province = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_sea = yes
-												any_neighbor_province = {
-													is_city = yes
-													NOT = { owned_by = event_target:atools_unify_target }
-												}
-											}
-										}
-									}
-								}
-								random_neighbor_province = {
-									limit = {
-										is_sea = yes
-										any_neighbor_province = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_sea = yes
-												any_neighbor_province = {
-													is_city = yes
-													NOT = { owned_by = event_target:atools_unify_target }
-												}
-											}
-										}
-									}
-									random_neighbor_province = {
-										limit = {
-											is_sea = yes
-											any_neighbor_province = {
-												is_sea = yes
-												any_neighbor_province = {
-													is_city = yes
-													NOT = { owned_by = event_target:atools_unify_target }
-												}
-											}
-										}
-										random_neighbor_province = {
-											limit = {
-												is_sea = yes
-												any_neighbor_province = {
-													is_city = yes
-													NOT = { owned_by = event_target:atools_unify_target }
-												}
-											}
-											random_neighbor_province = {
-												limit = {
-													is_city = yes
-													NOT = { owned_by = event_target:atools_unify_target }
-												}
-												owner = {
-													save_event_target_as = atools_unify_receiver
-													set_global_flag = atools_have_unify_receiver
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-					if = {
-						limit = { has_global_flag = atools_have_unify_receiver }
-						atools_unify_cede_effect = yes
+						limit = { owned_by = event_target:atools_unify_target }
+						log = "ATOOLS unify Y: DECOLONISE-UNSUPPORTED (engine kept the province)"
 					}
 				}
 			}
 		}
-		# Neither route worked (landlocked behind wasteland, or the only water leads back
-		# to its own coast). Flag it so the next attempt drops to the next-smallest nation.
+		# Neither route worked. Flag it so the next attempt drops to the next-smallest.
 		if = {
 			limit = { NOT = { has_global_flag = atools_unify_done } }
 			log = "ATOOLS unify S: nothing takeable, skipping to next"

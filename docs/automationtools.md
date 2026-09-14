@@ -96,45 +96,30 @@ the same nation. Running both produces churn, not convergence — turn grow (and
 the shrink) off when driving the map to one survivor. The tools are independent
 toggles precisely so this is the operator's choice.
 
-**Islands reach the world by a sea hop.** EU4 counts strait crossings as neighbours,
-so Britain/Japan/Ireland/Sicily were always ordinary targets — but a nation with no
-land *or strait* border (Iceland, the Azores, remote ocean minors) failed
-`any_neighbor_country` and was invisible to the tool. That made islands immune and
-*asymmetric*: they could still receive across a strait, so they only ever grew. Worse,
-once the map reduced to one contiguous nation plus islands, nobody passed the filter
-and the tool stalled short of the single-survivor goal.
+**A nation that borders nobody has its land released instead.** An island, or a minor
+ringed by uncolonised wilderness, has no neighbour to hand a province to. Rather than
+skip it (which made islands immune and stalled the map short of a single survivor) the
+province is given to *nobody* — it goes back to being unowned, which in EU4 is the same
+state as uncolonised. The nation shrinks and, on its last province, ceases to exist.
 
-Route 2 fixes it: a coastal province's `any_neighbor_province` includes the adjacent
-SEA tiles (vanilla explicitly writes `is_sea = no` to exclude them, which proves they
-are returned), and those sea tiles have their own coastal neighbours. Walking
-**land → sea → land** is a real across-the-water adjacency built purely from engine
-primitives, so it holds on any map — no province ids, areas or regions.
+There is consequently **no pre-filter** on the target search any more: every nation is
+actionable, so the running minimum never has to pass over anyone, and no interval is
+burned on a nation that cannot be acted on.
 
-The search **widens one sea tile at a time** — hop 1, then 2, up to 6 — and stops the
-moment a nation is found. Route 1 (direct land border) is tried first, so the normal
-path costs nothing extra.
+> **UNPROVEN CALL — verify on the next run.** `add_colonysize = -1000` is the only thing
+> the engine offers here: there is no `uncolonize`, `decolonize` or `remove_colony`
+> effect, and no way to clear a province's owner directly. Every vanilla use of it is
+> guarded by `is_colony = yes` (`ideagroups.txt` event 1209.a), i.e. applied only to a
+> province still in the colonial growth phase — whether it affects a settled city at all
+> is untested. The province is therefore re-checked immediately after the call and the
+> result logged: `unify E` means it worked, `unify Y: DECOLONISE-UNSUPPORTED` means the
+> engine kept the province, in which case the nation is skipped and the next-smallest is
+> tried. **If `unify Y` shows up, this route needs a different mechanism.**
 
-**Why 6 and not unlimited:** EU4 script has no loops, and a scripted effect cannot call
-itself (effects are inlined at parse time, so self-reference expands forever). The
-levels are therefore unrolled by a generator and 6 is a hard ceiling, not a preference.
-It is a very long crossing — Iceland reaches Scotland or Norway in one hop.
-
-**It is a GUIDED walk, not a random one.** At each step the limit asserts the remaining
-path still exists (*"this sea tile has a sea neighbour that has a sea neighbour that
-touches foreign land"*), so it can never wander into open ocean and dead-end while a
-real route was available. A plain random walk would fail intermittently for no visible
-reason. Each limit is character-identical to the matching clause of the test that
-selected the previous step.
-
-**Cost:** an unmatched test at depth N explores the sea graph to depth N, which is
-exponential in N. The deep levels are only affordable *because* they are gated behind
-the shallow ones failing — do not hoist them out of their guards. Traces are
-`unify B2`…`unify B7`, one per hop level.
-
-The country-scope pre-filter for route 2 cannot exclude the island's own far coast —
-a country-scope limit has no way to refer to itself — so an island whose sea tiles only
-lead home still qualifies and fails below. The skip flag and three-attempt retry absorb
-that.
+An earlier version crossed open water instead, walking land → sea → land up to six
+tiles. It was removed: it never fired once in a full test game (0 sea-hop traces across
+64 cedes), and handing an island province to a nation an ocean away was the wrong
+outcome anyway.
 
 Structure mirrors the grow tool: `atools_unify_attempt_effect` (running minimum,
 skip-flag on failure) wrapped by `atools_unify_effect`, which retries up to three
