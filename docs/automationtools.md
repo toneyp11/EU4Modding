@@ -154,24 +154,37 @@ a receiver — the mismatch that wedged the shrink three times.
 
 ## Tool: Split unstable #1 — WORKING
 
-Each interval, find the world's most-developed nation and test it for NEGATIVE
-stability (`NOT = { stability = 0 }` — `stability = N` reads as ">= N", so this is
-strictly below zero; 76 vanilla uses of the idiom). If it is unstable it shatters:
-`release_all_possible_countries` followed by `grant_independence` on the newly
-created subjects only — the same mechanism the shrink tool uses as its primary route.
+Each interval, find the world's most-developed nation and check its **stability**:
 
-**Order matters and is the literal rule:** find the #1 *first*, then test stability.
-This is NOT "the largest unstable nation" — filtering candidates by stability during
-the search picks a different and far more frequently firing target. As written the
-tool is dormant whenever the leader is stable, so its fail counter climbing is the
-normal state, not a fault.
+| Stability | Outcome |
+|---|---|
+| 0 or below | always shatters |
+| 1 | 1% chance per interval |
+| 2 | 0.1% chance per interval |
+| 3 or above | never |
+
+Shattering is `release_all_possible_countries` followed by `grant_independence` on the
+newly created subjects only — the same mechanism the shrink tool uses as its primary
+route, shared via `atools_stab_break_effect` so all three bands run identical code.
+
+`stability = N` reads as ">= N", so each band's `NOT { stability = N }`, reached only
+after the earlier bands failed, isolates exactly one value.
+
+> **The 0.1% band is two nested integer rolls (1% of 10%), not `chance = 0.1`.** Vanilla
+> never uses a fractional `random = { chance = }` anywhere — every decimal that greps as
+> "chance" is a modifier name like `colonist_placement_chance` — and the smallest roll it
+> does use is `1`. A fractional chance would most likely truncate to zero and silently
+> disable the band.
+
+**Order matters and is the literal rule:** find the #1 *first*, then test its stability.
+This is NOT "the largest unstable nation" — filtering candidates by stability during the
+search picks a different and far more frequently firing target.
 
 Reuses the shrink's `atools_td_before` / `atools_td_after` snapshot variables
 deliberately: EU4 has no `clear_variable`, so every distinct name persists in the save
-forever, and this tool targets the same nation. The two run sequentially inside one
-monthly tick, so the values cannot interleave. It is dispatched AFTER the shrink, so
-if the shrink already released from this nation this month there is simply nothing
-left to free and this records a no-op rather than double-dipping.
+forever, and this tool targets the same nation. Dispatched AFTER the shrink, so if the
+shrink already released from this nation this month there is nothing left to free and
+this records a no-op rather than double-dipping.
 
 ## Read-outs (uniform across all six tools)
 
