@@ -587,8 +587,8 @@ guiTypes = {
 				name = "atools_panel"
 				scripted = yes
 				backGround = ""
-				position = { x = 751 y = -426 }
-				size = { x = 520 y = 290 }
+				position = { x = 751 y = -481 }
+				size = { x = 520 y = 400 }
 				moveable = 1
 				Orientation = "CENTER"
 
@@ -598,7 +598,7 @@ guiTypes = {
 					name = "atools_bg"
 					quadTextureSprite = "gfx_transp_black_50"
 					position = { x = 0 y = 0 }
-					size = { x = 520 y = 290 }
+					size = { x = 520 y = 400 }
 					Orientation = "UPPER_LEFT"
 				}
 
@@ -618,7 +618,10 @@ guiTypes = {
 					Orientation = "UPPER_LEFT"
 				}
 
-				# --- 2 x 2 tool grid: each cell is toggle + interval button + status ---
+				# --- 2 x 3 tool grid: each cell is toggle + interval button + status ---
+				# Column x: 16 / 272. Row y (toggle, interval, status): 52/84/126,
+				# 162/194/236, 272/304/346. Row pitch 110. Adding a row means +110 to the
+				# panel AND background size.y, and -55 to the panel position.y to re-centre.
 				guiButtonType = {
 					name = "atools_toggle_cede"
 					scripted = yes
@@ -788,6 +791,56 @@ guiTypes = {
 					position = { x = 364 y = 236 }
 					font = "vic_18"
 					maxWidth = 90
+					maxHeight = 24
+				}
+
+				# Row 3, column 1: unify the world.
+				guiButtonType = {
+					name = "atools_toggle_unify"
+					scripted = yes
+					position = { x = 16 y = 272 }
+					quadTextureSprite = "GFX_checkbox"
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "atools_toggle_unify_label"
+					position = { x = 46 y = 275 }
+					font = "vic_18"
+					text = "ATOOLS_UNIFY_LABEL"
+					maxWidth = 200
+					maxHeight = 24
+				}
+				guiButtonType = {
+					name = "atools_unify_interval_cycle"
+					scripted = yes
+					position = { x = 16 y = 304 }
+					quadTextureSprite = "button_type_8"
+					buttonText = "ATOOLS_UNIFY_INTERVAL_CYCLE"
+					buttonFont = "vic_18"
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "atools_unify_status"
+					scripted = yes
+					position = { x = 16 y = 346 }
+					font = "vic_18"
+					maxWidth = 88
+					maxHeight = 24
+				}
+				instantTextBoxType = {
+					name = "atools_unify_done"
+					scripted = yes
+					position = { x = 108 y = 346 }
+					font = "vic_18"
+					maxWidth = 70
+					maxHeight = 24
+				}
+				instantTextBoxType = {
+					name = "atools_unify_failed"
+					scripted = yes
+					position = { x = 180 y = 346 }
+					font = "vic_18"
+					maxWidth = 70
 					maxHeight = 24
 				}
 			}

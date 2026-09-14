@@ -75,6 +75,41 @@ Reliability lessons baked in (do not "simplify" away):
   `random_country`, not mid-iteration `event_target`/`PREV` comparisons (don't resolve).
 - **No `log` with scope commands** (`.GetName`/`.GetValue` in a log crashes).
 
+## Tool: Unify the world — WORKING
+
+Drives the map towards a single surviving nation. Each interval the world's exact
+least-developed country loses ONE province to a **random** adjacent nation.
+
+Three deliberate departures from every other tool here — do not "fix" them:
+
+- **No `is_capital` guard.** The capital is a legal target, so a nation can be taken
+  to zero provinces and cease to exist. That is the point: with capitals protected the
+  map floors out at a few hundred one-province minors and never converges.
+- **Receiver is RANDOM, not weakest.** The shrink and absorb both pick the weakest
+  recipient, which makes their outcome deterministic. Here `random_neighbor_province`
+  picks among the adjacent foreign owners so no two runs play out the same way.
+- **No anti-oscillation cooldown.** Unnecessary — this tool only ever moves land *away*
+  from the weakest nation, never toward it, so it cannot trade a province with itself.
+
+**It fights the grow tool head-on.** Grow feeds the weakest nation; unify dismantles
+the same nation. Running both produces churn, not convergence — turn grow (and normally
+the shrink) off when driving the map to one survivor. The tools are independent
+toggles precisely so this is the operator's choice.
+
+Structure mirrors the grow tool: `atools_unify_attempt_effect` (running minimum,
+skip-flag on failure) wrapped by `atools_unify_effect`, which retries up to three
+candidates before bumping `atools_unify_fail_count`. The inner
+`random_neighbor_province` limit is kept **character-identical** to the outer
+`any_neighbor_province` test, so a province that qualified can never fail to produce
+a receiver — the mismatch that wedged the shrink three times.
+
+## Interval units
+
+**All tool intervals are in MONTHS.** Shrink, grow, absorb and unify all cycle
+1 → 6 → 12 → 24; convert cycles 12 → 24 → 60 → 120 because it was deliberately
+specified as the slow, long-drift tool. Each tool has its own elapsed-month counter
+(`atools_*_months`) so the cadences stay independent.
+
 ## Adding a new tool (pattern that preserves the split)
 1. **Contract**: pick a new flag `atools_<tool>_enabled` (and any vars); add them to the
    contract header in `on_actions` and init defaults there.

@@ -265,3 +265,64 @@ custom_text_box = {
 	tooltip = ATOOLS_ABSORB_STATUS_TT
 }
 
+
+# === Tool: Unify the world ==================================================
+
+# On/off toggle -> contract flag atools_unify_enabled (frame 2 = on, 1 = off).
+custom_button = {
+	name = atools_toggle_unify
+	potential = { always = yes }
+	trigger = { always = yes }
+	effect = {
+		if = { limit = { has_global_flag = atools_unify_enabled } clr_global_flag = atools_unify_enabled }
+		else = { set_global_flag = atools_unify_enabled }
+	}
+	frame = { number = 2 trigger = { has_global_flag = atools_unify_enabled } }
+	frame = { number = 1 trigger = { always = yes } }
+	tooltip = ATOOLS_UNIFY_TT
+}
+
+# Interval selector -> contract var atools_unify_interval. Cycles 1 -> 6 -> 12 -> 24,
+# the same ladder the shrink, grow and absorb use (all four are in MONTHS).
+custom_button = {
+	name = atools_unify_interval_cycle
+	potential = { always = yes }
+	trigger = { always = yes }
+	effect = {
+		1 = {
+			if = {
+				limit = { check_variable = { which = atools_unify_interval value = 1 } NOT = { check_variable = { which = atools_unify_interval value = 6 } } }
+				set_variable = { which = atools_unify_interval value = 6 }
+			}
+			else_if = {
+				limit = { check_variable = { which = atools_unify_interval value = 6 } NOT = { check_variable = { which = atools_unify_interval value = 12 } } }
+				set_variable = { which = atools_unify_interval value = 12 }
+			}
+			else_if = {
+				limit = { check_variable = { which = atools_unify_interval value = 12 } NOT = { check_variable = { which = atools_unify_interval value = 24 } } }
+				set_variable = { which = atools_unify_interval value = 24 }
+			}
+			else = { set_variable = { which = atools_unify_interval value = 1 } }
+		}
+	}
+	tooltip = ATOOLS_UNIFY_INTERVAL_CYCLE_TT
+}
+
+# Read-outs: interval, provinces taken, runs that did nothing.
+custom_text_box = {
+	name = atools_unify_status
+	potential = { always = yes }
+	tooltip = ATOOLS_UNIFY_STATUS_TT
+}
+
+custom_text_box = {
+	name = atools_unify_done
+	potential = { always = yes }
+	tooltip = ATOOLS_UNIFY_STATUS_TT
+}
+
+custom_text_box = {
+	name = atools_unify_failed
+	potential = { always = yes }
+	tooltip = ATOOLS_UNIFY_STATUS_TT
+}

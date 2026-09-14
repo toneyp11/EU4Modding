@@ -680,3 +680,126 @@ atools_absorb_effect = {
 	}
 	log = "ATOOLS absorb: done"
 }
+
+# === Tool: Unify the world =================================================
+# Runs the map down towards a single surviving nation. Each interval the world's
+# LEAST-developed country loses ONE province to a RANDOM neighbour.
+#
+# Differences from every other tool here, all deliberate:
+#   * The CAPITAL is fair game (no is_capital guard), so a nation CAN be taken to
+#     zero provinces and cease to exist. That is the whole point - without it the
+#     map floors out at a few hundred one-province minors and never converges.
+#   * The receiver is picked at RANDOM among the adjacent foreign owners, NOT by
+#     strength. Picking the weakest (as the shrink and absorb do) would make the
+#     outcome deterministic; the randomness is what makes each run play differently.
+#
+# No anti-oscillation cooldown is needed: this tool only ever moves land AWAY from
+# the weakest nation, never toward it, so it cannot trade a province with itself.
+# It DOES fight the grow tool head-on, which feeds the weakest nation - see the
+# note in atools_on_actions.txt.
+
+# --- One attempt: take a province off the current weakest nation ---
+atools_unify_attempt_effect = {
+	clr_global_flag = atools_have_unify_target
+	clr_global_flag = atools_have_unify_receiver
+
+	# Target = the EXACT least-developed country (running MINIMUM: a candidate strictly
+	# below the current best replaces it, the first seeds it - the vanilla flavorBYZ
+	# idiom). num_of_cities = 1 keeps dead/landless tags out.
+	#
+	# any_neighbor_country is the cheapest honest "has somewhere to give it to" test.
+	# It is NOT character-identical to the province test below (a nation whose only
+	# foreign border sits on an unsettled colony passes here and fails there), which is
+	# exactly the mismatch that wedged the shrink three times - so this tool does not
+	# rely on the pre-filter being perfect. A failed candidate is flagged and the next
+	# attempt targets the next-smallest instead.
+	every_country = {
+		if = {
+			limit = {
+				num_of_cities = 1
+				any_neighbor_country = { always = yes }
+				NOT = { has_country_flag = atools_skip_unify }
+				OR = {
+					NOT = { has_global_flag = atools_have_unify_target }
+					NOT = { total_development = event_target:atools_unify_target }
+				}
+			}
+			save_event_target_as = atools_unify_target
+			set_global_flag = atools_have_unify_target
+		}
+	}
+
+	if = {
+		limit = { has_global_flag = atools_have_unify_target }
+		log = "ATOOLS unify A: weakest-found"
+		event_target:atools_unify_target = {
+			random_owned_province = {
+				# No is_capital guard - the capital is a legal target here.
+				limit = {
+					is_city = yes
+					any_neighbor_province = {
+						is_city = yes
+						NOT = { owned_by = event_target:atools_unify_target }
+					}
+				}
+				log = "ATOOLS unify B: province-picked"
+				# Receiver = a RANDOM adjacent foreign owner. This limit is kept
+				# CHARACTER-IDENTICAL to the any_neighbor_province test above, so a province
+				# that qualified can never fail to produce a receiver.
+				random_neighbor_province = {
+					limit = {
+						is_city = yes
+						NOT = { owned_by = event_target:atools_unify_target }
+					}
+					owner = {
+						save_event_target_as = atools_unify_receiver
+						set_global_flag = atools_have_unify_receiver
+					}
+				}
+				if = {
+					limit = { has_global_flag = atools_have_unify_receiver }
+					if = {
+						limit = { NOT = { is_core = event_target:atools_unify_receiver } }
+						add_core = event_target:atools_unify_receiver
+					}
+					# Strip the loser's core BEFORE the cede, while that tag is still
+					# guaranteed alive. Doing it afterwards would mean referencing a tag the
+					# cede may have just annihilated.
+					if = {
+						limit = { is_core = event_target:atools_unify_target }
+						remove_core = event_target:atools_unify_target
+					}
+					cede_province = event_target:atools_unify_receiver
+					log = "ATOOLS unify C: province-ceded"
+					1 = { change_variable = { which = atools_unify_count value = 1 } }
+					set_global_flag = atools_unify_done
+				}
+			}
+		}
+		# Nothing takeable (landlocked behind wasteland, or only unsettled colonies on
+		# its borders). Flag it so the next attempt drops to the next-smallest nation.
+		if = {
+			limit = { NOT = { has_global_flag = atools_unify_done } }
+			log = "ATOOLS unify S: nothing takeable, skipping to next"
+			event_target:atools_unify_target = { set_country_flag = atools_skip_unify }
+		}
+	}
+}
+
+# --- Orchestrator: try up to three candidates (EU4 has no loops) ---
+atools_unify_effect = {
+	log = "ATOOLS unify: start"
+	clr_global_flag = atools_unify_done
+	every_country = { limit = { has_country_flag = atools_skip_unify } clr_country_flag = atools_skip_unify }
+
+	atools_unify_attempt_effect = yes
+	if = { limit = { NOT = { has_global_flag = atools_unify_done } } atools_unify_attempt_effect = yes }
+	if = { limit = { NOT = { has_global_flag = atools_unify_done } } atools_unify_attempt_effect = yes }
+
+	if = {
+		limit = { NOT = { has_global_flag = atools_unify_done } }
+		1 = { change_variable = { which = atools_unify_fail_count value = 1 } }
+	}
+	every_country = { limit = { has_country_flag = atools_skip_unify } clr_country_flag = atools_skip_unify }
+	log = "ATOOLS unify: done"
+}

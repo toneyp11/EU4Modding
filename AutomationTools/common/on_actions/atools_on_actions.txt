@@ -11,6 +11,7 @@
 #   atools_convert_enabled  UI writes / backend reads : auto-convert religion+culture on/off
 #   atools_grow_enabled     UI writes / backend reads : auto-grow weakest nation on/off
 #   atools_absorb_enabled   UI writes / backend reads : absorb-exclaves tool on/off
+#   atools_unify_enabled    UI writes / backend reads : unify-the-world tool on/off
 #   atools_ticker (country flag) : fallback tick driver when nobody owns the hub
 #
 # HUB VARIABLES (on province 1; UI displays via [1.<var>.GetValue])
@@ -23,14 +24,19 @@
 #   atools_grow_fail_count  backend writes / UI reads : grow runs that did nothing
 #   atools_absorb_interval  UI writes / backend reads : months between absorb runs (>=1)
 #   atools_absorb_count     backend writes / UI reads : total exclaves absorbed this game
+#   atools_unify_interval   UI writes / backend reads : months between unify runs (>=1)
+#   atools_unify_count      backend writes / UI reads : total provinces taken this game
+#   atools_unify_fail_count backend writes / UI reads : unify runs that did nothing
 #
 # BACKEND-INTERNAL (not part of the UI contract; do not touch from UI)
 #   atools_months           shrink tick's elapsed-month counter (hub var)
 #   atools_convert_months   convert tick's elapsed-month counter (hub var)
 #   atools_grow_months      grow tick's elapsed-month counter (hub var)
 #   atools_absorb_months    absorb tick's elapsed-month counter (hub var)
+#   atools_unify_months     unify tick's elapsed-month counter (hub var)
 #   atools_have_top / atools_have_receiver : per-run guards inside the shrink effect
-#   event targets: atools_top_nation, atools_receiver
+#   event targets: atools_top_nation, atools_receiver, atools_unify_target,
+#                  atools_unify_receiver
 # ===========================================================================
 #
 # !! WHY THERE IS NO SELF-REFIRING TIMER EVENT ANY MORE !!
@@ -68,6 +74,10 @@ on_startup = {
 			limit = { NOT = { check_variable = { which = atools_absorb_interval value = 1 } } }
 			set_variable = { which = atools_absorb_interval value = 12 }     # absorb: every 12 months
 		}
+		if = {
+			limit = { NOT = { check_variable = { which = atools_unify_interval value = 1 } } }
+			set_variable = { which = atools_unify_interval value = 12 }      # unify: every 12 months
+		}
 	}
 
 	# COMPATIBILITY: the monthly tick below is normally driven by whoever owns the hub
@@ -103,6 +113,9 @@ on_startup = {
 			set_variable = { which = atools_absorb_count value = 0 }
 			set_variable = { which = atools_cede_fail_count value = 0 }
 			set_variable = { which = atools_grow_fail_count value = 0 }
+			set_variable = { which = atools_unify_months value = 0 }
+			set_variable = { which = atools_unify_count value = 0 }
+			set_variable = { which = atools_unify_fail_count value = 0 }
 		}
 	}
 }
@@ -132,6 +145,7 @@ on_monthly_pulse = {
 			change_variable = { which = atools_convert_months value = 1 }
 			change_variable = { which = atools_grow_months value = 1 }
 			change_variable = { which = atools_absorb_months value = 1 }
+			change_variable = { which = atools_unify_months value = 1 }
 
 			# Anti-snowball shrink tool.
 			if = {
@@ -171,6 +185,20 @@ on_monthly_pulse = {
 				}
 				set_variable = { which = atools_absorb_months value = 0 }
 				if = { limit = { has_global_flag = atools_absorb_enabled } atools_absorb_effect = yes }
+			}
+
+			# Unify the world: strip the weakest nation one province at a time until a
+			# single nation is left. NOTE this tool and the GROW tool pull in opposite
+			# directions on the same nation - grow feeds the weakest, unify dismantles it -
+			# so running both at once produces churn rather than convergence. Turn grow
+			# (and normally the shrink too) off when driving the map to one survivor.
+			if = {
+				limit = {
+					check_variable = { which = atools_unify_interval value = 1 }
+					check_variable = { which = atools_unify_months which = atools_unify_interval }
+				}
+				set_variable = { which = atools_unify_months value = 0 }
+				if = { limit = { has_global_flag = atools_unify_enabled } atools_unify_effect = yes }
 			}
 		}
 	}
