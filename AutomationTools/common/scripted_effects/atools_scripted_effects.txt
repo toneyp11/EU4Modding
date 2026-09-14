@@ -754,7 +754,7 @@ atools_unify_attempt_effect = {
 
 	# Target = the EXACT least-developed country (running MINIMUM: a candidate strictly
 	# below the current best replaces it, the first seeds it - the vanilla flavorBYZ
-	# idiom). num_of_cities = 1 keeps dead/landless tags out.
+	# idiom). The owned-province test below keeps dead/landless tags out.
 	#
 	# There is deliberately NO "must have somewhere to give it to" pre-filter any more.
 	# Every nation is now actionable: one with neighbours cedes to one of them, and one
@@ -764,7 +764,15 @@ atools_unify_attempt_effect = {
 	every_country = {
 		if = {
 			limit = {
-				num_of_cities = 1
+				# `any_owned_province`, NOT `num_of_cities = 1`. num_of_cities counts CITIES,
+				# so a nation holding only unsettled COLONIES reports zero and vanishes from
+				# this iterator altogether - not skipped, never considered, so it leaves no
+				# trace in the log at all. Portugal hit this the moment its single city was
+				# taken: three Caribbean colonies left, permanently invisible, while sitting
+				# at a quarter the development of the next-weakest nation. Owning a province
+				# is what makes a nation a candidate; whether that province is finished is
+				# irrelevant to whether the nation still exists.
+				any_owned_province = { always = yes }
 				# A nation with no neighbour is only actionable while the land-release route
 				# is believed to work. The probe below sets atools_decolonize_unsupported the
 				# first time the engine refuses, and from then on such nations are passed over
