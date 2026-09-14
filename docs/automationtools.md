@@ -106,6 +106,23 @@ There is consequently **no pre-filter** on the target search any more: every nat
 actionable, so the running minimum never has to pass over anyone, and no interval is
 burned on a nation that cannot be acted on.
 
+**Colonial nations are not independent nations.** They are skipped by the target
+search (`is_colonial_nation = no`) and lose land only when their *overlord* is the
+weakest nation in the world — route 3 then re-points the target at one of the master's
+colonial nations. Targeting them directly is unwinnable: a colonial nation is
+continuously refilled by its parent, because vanilla EU4 hands the parent's every new
+colony in that region straight to it. Measured on the Thirteen Colonies, weakest in the
+world for a decade: 1675–80 it lost provinces 926 and 2539 to the land-release route,
+then 1680–85 it gained 928 and 2533 fresh from GBR *and 2539 back again* after GBR
+recolonised the tile we had just cleared — 9 → 8 → 11 provinces while being targeted
+every interval. The structural cases only get worse (a colonial nation holding all of
+Australia sits at the bottom of the ranking forever).
+
+Routes 1 and 2 live in `atools_unify_take_effect` precisely so route 3 can re-run them
+against a colonial nation without a second copy. `atools_unify_weakest` holds whoever
+the running minimum chose, so the skip flag still lands on that nation and not on a
+colonial nation route 3 re-pointed at.
+
 **Colonies count as provinces here.** Both routes deliberately omit an `is_city`
 guard. A nation is not finished until its *last* province is gone, and an unsettled
 colony is still a province. Portugal proved the point: reduced to one city plus three
