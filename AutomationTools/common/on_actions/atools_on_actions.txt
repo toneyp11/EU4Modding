@@ -19,11 +19,14 @@
 #   atools_cede_count       backend writes / UI reads : total shrinks this game
 #   atools_cede_fail_count  backend writes / UI reads : shrink runs that did nothing
 #   atools_convert_interval UI writes / backend reads : months between convert runs (>=1)
+#   atools_convert_count    backend writes / UI reads : total conversions this game
+#   atools_convert_fail_count backend writes / UI reads : convert runs that did nothing
 #   atools_grow_interval    UI writes / backend reads : months between grow runs (>=1)
 #   atools_grow_count       backend writes / UI reads : total grows this game
 #   atools_grow_fail_count  backend writes / UI reads : grow runs that did nothing
 #   atools_absorb_interval  UI writes / backend reads : months between absorb runs (>=1)
 #   atools_absorb_count     backend writes / UI reads : total exclaves absorbed this game
+#   atools_absorb_fail_count backend writes / UI reads : absorb runs that did nothing
 #   atools_unify_interval   UI writes / backend reads : months between unify runs (>=1)
 #   atools_unify_count      backend writes / UI reads : total provinces taken this game
 #   atools_unify_fail_count backend writes / UI reads : unify runs that did nothing
@@ -99,6 +102,24 @@ on_startup = {
 		}
 	}
 
+	# SCHEMA MIGRATION. The one-time init below only ever runs once per game, so a
+	# counter added in a later version would never exist in a save started before it.
+	# Each batch of new variables therefore gets its own guarded block. Setting a
+	# counter that already exists is not a risk here - the guard flag makes each block
+	# run exactly once per save, so a running total is never zeroed.
+	if = {
+		limit = { NOT = { has_global_flag = atools_counters_v2 } }
+		set_global_flag = atools_counters_v2
+		1 = {
+			set_variable = { which = atools_convert_count value = 0 }
+			set_variable = { which = atools_convert_fail_count value = 0 }
+			set_variable = { which = atools_absorb_fail_count value = 0 }
+			set_variable = { which = atools_unify_months value = 0 }
+			set_variable = { which = atools_unify_count value = 0 }
+			set_variable = { which = atools_unify_fail_count value = 0 }
+		}
+	}
+
 	# One-time state init.
 	if = {
 		limit = { NOT = { has_global_flag = atools_timer_started } }
@@ -113,9 +134,6 @@ on_startup = {
 			set_variable = { which = atools_absorb_count value = 0 }
 			set_variable = { which = atools_cede_fail_count value = 0 }
 			set_variable = { which = atools_grow_fail_count value = 0 }
-			set_variable = { which = atools_unify_months value = 0 }
-			set_variable = { which = atools_unify_count value = 0 }
-			set_variable = { which = atools_unify_fail_count value = 0 }
 		}
 	}
 }

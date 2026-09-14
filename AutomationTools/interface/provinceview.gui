@@ -703,6 +703,22 @@ guiTypes = {
 					maxWidth = 88
 					maxHeight = 24
 				}
+				instantTextBoxType = {
+					name = "atools_convert_done"
+					scripted = yes
+					position = { x = 364 y = 126 }
+					font = "vic_18"
+					maxWidth = 70
+					maxHeight = 24
+				}
+				instantTextBoxType = {
+					name = "atools_convert_failed"
+					scripted = yes
+					position = { x = 436 y = 126 }
+					font = "vic_18"
+					maxWidth = 70
+					maxHeight = 24
+				}
 
 				guiButtonType = {
 					name = "atools_toggle_grow"
@@ -790,7 +806,15 @@ guiTypes = {
 					scripted = yes
 					position = { x = 364 y = 236 }
 					font = "vic_18"
-					maxWidth = 90
+					maxWidth = 70
+					maxHeight = 24
+				}
+				instantTextBoxType = {
+					name = "atools_absorb_failed"
+					scripted = yes
+					position = { x = 436 y = 236 }
+					font = "vic_18"
+					maxWidth = 70
 					maxHeight = 24
 				}
 

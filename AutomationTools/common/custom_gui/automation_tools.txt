@@ -326,3 +326,22 @@ custom_text_box = {
 	potential = { always = yes }
 	tooltip = ATOOLS_UNIFY_STATUS_TT
 }
+
+# Read-outs added so every tool reports the same trio: interval / done / fail.
+custom_text_box = {
+	name = atools_convert_done
+	potential = { always = yes }
+	tooltip = ATOOLS_CONVERT_STATUS_TT
+}
+
+custom_text_box = {
+	name = atools_convert_failed
+	potential = { always = yes }
+	tooltip = ATOOLS_CONVERT_STATUS_TT
+}
+
+custom_text_box = {
+	name = atools_absorb_failed
+	potential = { always = yes }
+	tooltip = ATOOLS_ABSORB_STATUS_TT
+}

@@ -369,6 +369,7 @@ atools_convert_effect = {
 	# in particular makes the engine re-derive province names (they are culture-specific),
 	# which is string building - the exact area the stack overflow lives in.
 	log = "ATOOLS convert: start"
+	clr_global_flag = atools_convert_done
 	every_province = {
 		limit = {
 			is_city = yes
@@ -377,12 +378,29 @@ atools_convert_effect = {
 		}
 		if = {
 			limit = { NOT = { religion = owner } }
-			random = { chance = 20 change_religion = owner }
+			random = {
+				chance = 20
+				change_religion = owner
+				1 = { change_variable = { which = atools_convert_count value = 1 } }
+				set_global_flag = atools_convert_done
+			}
 		}
 		if = {
 			limit = { NOT = { culture = owner } }
-			random = { chance = 20 change_culture = owner }
+			random = {
+				chance = 20
+				change_culture = owner
+				1 = { change_variable = { which = atools_convert_count value = 1 } }
+				set_global_flag = atools_convert_done
+			}
 		}
+	}
+	# A run that converted nothing. Unlike the other tools this is the EXPECTED
+	# steady state once the map has homogenised - a climbing fail count here means
+	# "there is nothing left to convert", not that anything is broken.
+	if = {
+		limit = { NOT = { has_global_flag = atools_convert_done } }
+		1 = { change_variable = { which = atools_convert_fail_count value = 1 } }
 	}
 	log = "ATOOLS convert: done"
 }
@@ -605,6 +623,7 @@ atools_grow_effect = {
 # its own owner in a neighbour test (PREV does not resolve here).
 atools_absorb_effect = {
 	log = "ATOOLS absorb: start"
+	clr_global_flag = atools_absorb_done
 	every_country = {
 		# num_of_cities = 2 is critical: a ONE-province nation is by definition "fully
 		# surrounded", so without this the pass would delete every one-province minor in
@@ -674,9 +693,16 @@ atools_absorb_effect = {
 					remove_core = event_target:atools_absorb_owner
 				}
 				1 = { change_variable = { which = atools_absorb_count value = 1 } }
+				set_global_flag = atools_absorb_done
 				log = "ATOOLS absorb: province absorbed"
 			}
 		}
+	}
+	# A run that absorbed nothing - i.e. no fully-surrounded province existed
+	# anywhere. Like convert, a high count here usually means "nothing to do".
+	if = {
+		limit = { NOT = { has_global_flag = atools_absorb_done } }
+		1 = { change_variable = { which = atools_absorb_fail_count value = 1 } }
 	}
 	log = "ATOOLS absorb: done"
 }

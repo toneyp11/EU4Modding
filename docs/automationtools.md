@@ -103,6 +103,24 @@ candidates before bumping `atools_unify_fail_count`. The inner
 `any_neighbor_province` test, so a province that qualified can never fail to produce
 a receiver — the mismatch that wedged the shrink three times.
 
+## Read-outs (uniform across all five tools)
+
+Every tool reports the same trio in the panel: **interval / done / fail**, backed by
+`atools_<tool>_interval`, `atools_<tool>_count` and `atools_<tool>_fail_count` on the hub.
+`done` counts successful actions, `fail` counts runs that fired but achieved nothing.
+
+Read `fail` per tool — it does not mean the same thing everywhere:
+
+- **shrink / grow / unify** — a climbing fail count is a real signal worth investigating
+  (no eligible target could be found for several attempts).
+- **convert / absorb** — a climbing fail count is the EXPECTED steady state. It means
+  the map has homogenised, or there are no cut-off provinces left. Nothing is wrong.
+
+**Adding a counter later needs a migration block** in `on_startup`. The one-time init
+is guarded by `atools_timer_started` and runs once per game, so a variable added in a
+later version would never exist in a save started before it. Each batch of new
+variables gets its own guard flag (`atools_counters_v2`, …).
+
 ## Interval units
 
 **All tool intervals are in MONTHS.** Shrink, grow, absorb and unify all cycle
