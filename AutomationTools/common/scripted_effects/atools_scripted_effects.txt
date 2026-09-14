@@ -795,7 +795,14 @@ atools_unify_attempt_effect = {
 				limit = {
 					is_city = yes
 					any_neighbor_province = {
-						is_city = yes
+						# `owner = { always = yes }` - NOT `is_city = yes`. Requiring a finished
+						# city meant a nation bordering its neighbours only through their
+						# unsettled COLONIES had no receiver at all. Portugal lived in exactly
+						# that gap: overseas holdings (development 13 against raw 37, i.e. high
+						# autonomy) touching its own colonial nation's colonies, so route 1 found
+						# nobody. An owner check is what actually guarantees a receiver -
+						# `NOT = { owned_by }` on its own is also true of empty land and sea.
+						owner = { always = yes }
 						NOT = { owned_by = event_target:atools_unify_target }
 					}
 				}
@@ -805,7 +812,7 @@ atools_unify_attempt_effect = {
 				# so a province that qualified can never fail to produce a receiver.
 				random_neighbor_province = {
 					limit = {
-						is_city = yes
+						owner = { always = yes }
 						NOT = { owned_by = event_target:atools_unify_target }
 					}
 					owner = {
@@ -838,10 +845,15 @@ atools_unify_attempt_effect = {
 			#   unify E -> it worked, the land is unowned.
 			#   unify Y -> the engine kept it. The capability flag latches and neighbourless
 			#              nations stop being selected at all, so the ladder is not wasted.
+			# The ONLY condition here is "route 1 found nobody". It used to additionally
+			# demand that the nation have no neighbour country at all, which sounds like the
+			# same thing and is not: a nation can have neighbours it cannot cede to. Anything
+			# caught in that gap was skipped every single interval instead of being acted on
+			# - measured at 152 of 304 runs, half of them wasted on Portugal alone, while it
+			# sat at a third the development of the next-weakest nation and never shrank.
 			if = {
 				limit = {
 					NOT = { has_global_flag = atools_unify_done }
-					NOT = { any_neighbor_country = { always = yes } }
 					NOT = { has_global_flag = atools_decolonize_unsupported }
 				}
 				random_owned_province = {
