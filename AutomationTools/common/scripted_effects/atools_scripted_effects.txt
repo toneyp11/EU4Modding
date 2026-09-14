@@ -594,8 +594,10 @@ atools_grow_effect = {
 
 	# Iterate down from the bottom until we find a nation that can actually be grown.
 	# Each failed attempt flags that nation and the next one targets the next-smallest.
-	# Six unrolled passes (EU4 has no loops): with the potential-to-grow pre-filter above
-	# most runs succeed on the first, and the rest cover clustered dead ends.
+	# Three unrolled passes (EU4 has no loops). Three is enough HERE because every nation
+	# can be grown - if it can neither claim nor take it develops what it already owns -
+	# so an attempt essentially cannot fail. The unify tool has no such fallback and
+	# needs a longer ladder.
 	atools_grow_attempt_effect = yes
 	if = { limit = { NOT = { has_global_flag = atools_grow_done } } atools_grow_attempt_effect = yes }
 	if = { limit = { NOT = { has_global_flag = atools_grow_done } } atools_grow_attempt_effect = yes }
@@ -1389,7 +1391,21 @@ atools_unify_attempt_effect = {
 	}
 }
 
-# --- Orchestrator: try up to three candidates (EU4 has no loops) ---
+# --- Orchestrator: walk up the ordering until something actually happens ---
+# An interval that achieves nothing is the failure mode worth designing against, so the
+# ladder is deliberately longer than the grow tool's.
+#
+# Nations with NO possible route never reach this ladder at all - the pre-filter in the
+# attempt effect requires either a neighbour country or a sea-adjacent settled province,
+# so an INLAND minor ringed by uncolonised wilderness (the usual native-tribe case) is
+# passed over by the running minimum for free and costs no attempt. That is the common
+# worry and it is already handled.
+#
+# What DOES burn an attempt is a nation that passes the pre-filter and then fails the
+# action: an island whose sea tiles only lead back to its own coast, or one further than
+# six hops from anybody. The pre-filter cannot catch those (a country-scope limit has no
+# way to refer to itself, so it cannot ask "a city that is not mine"). Six rungs covers a
+# cluster of them; each failed rung flags that nation and drops to the next-smallest.
 atools_unify_effect = {
 	log = "ATOOLS unify: start"
 	clr_global_flag = atools_unify_done
@@ -1398,9 +1414,15 @@ atools_unify_effect = {
 	atools_unify_attempt_effect = yes
 	if = { limit = { NOT = { has_global_flag = atools_unify_done } } atools_unify_attempt_effect = yes }
 	if = { limit = { NOT = { has_global_flag = atools_unify_done } } atools_unify_attempt_effect = yes }
+	if = { limit = { NOT = { has_global_flag = atools_unify_done } } atools_unify_attempt_effect = yes }
+	if = { limit = { NOT = { has_global_flag = atools_unify_done } } atools_unify_attempt_effect = yes }
+	if = { limit = { NOT = { has_global_flag = atools_unify_done } } atools_unify_attempt_effect = yes }
 
 	if = {
 		limit = { NOT = { has_global_flag = atools_unify_done } }
+		# Six candidates in a row could not be acted on. If this shows up in a log the
+		# ladder is too short for the map, not the tool broken - add rungs.
+		log = "ATOOLS unify Z: ALL-ATTEMPTS-EXHAUSTED (interval did nothing)"
 		1 = { change_variable = { which = atools_unify_fail_count value = 1 } }
 	}
 	every_country = { limit = { has_country_flag = atools_skip_unify } clr_country_flag = atools_skip_unify }
