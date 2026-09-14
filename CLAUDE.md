@@ -132,6 +132,11 @@ several things per run.
   working idiom / to confirm a token exists (faster than manual greps).
 - `bash scripts/gui-diff.sh [file.gui]` — show ONLY our injections into an overridden
   `.gui` (vs the vanilla copy). Use for reviewing GUI edits and for patch migration.
+- `python scripts/leaderboard.py record|show|runs|undo` — all-time nation leaderboard
+  across many runs. `record` snapshots a finished game (>= 1821 by default) into
+  `leaderboard.json`; `show` prints the table. **This has to be a script: EU4 mods cannot
+  write files, and `log` must never carry a `.GetValue`/`.GetName`, so the mod can neither
+  emit nor store the data.** Scores on `raw_development`, summed across runs.
 - **CWTools** (VS Code) gives live in-editor EU4 validation — a bigger net than
   `check-mod.sh`. Setup is fiddly (it defaults to the wrong game for our path); see
   [docs/cwtools-setup.md](docs/cwtools-setup.md). Config: `AutomationTools/.vscode/settings.json`.
