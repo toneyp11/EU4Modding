@@ -106,6 +106,13 @@ There is consequently **no pre-filter** on the target search any more: every nat
 actionable, so the running minimum never has to pass over anyone, and no interval is
 burned on a nation that cannot be acted on.
 
+**Colonies count as provinces here.** Both routes deliberately omit an `is_city`
+guard. A nation is not finished until its *last* province is gone, and an unsettled
+colony is still a province. Portugal proved the point: reduced to one city plus three
+Caribbean colonies, it was acted on once, lost the city, then was skipped every
+interval with three provinces still in hand. This is the one place the mod does not
+protect colonial growth — the absorb tool still does, via `is_colony = no`.
+
 > **UNPROVEN CALL — verify on the next run.** `add_colonysize = -1000` is the only thing
 > the engine offers here: there is no `uncolonize`, `decolonize` or `remove_colony`
 > effect, and no way to clear a province's owner directly. Every vanilla use of it is

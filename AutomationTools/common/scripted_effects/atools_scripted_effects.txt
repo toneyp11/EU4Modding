@@ -791,9 +791,15 @@ atools_unify_attempt_effect = {
 		event_target:atools_unify_target = {
 			# ROUTE 1: it borders somebody - hand a province to a RANDOM neighbour.
 			random_owned_province = {
-				# No is_capital guard - the capital is a legal target here.
+				# No is_capital guard - the capital is a legal target here - and no
+				# is_city guard either. Requiring a finished city meant a nation whose
+				# remaining holdings are all UNSETTLED COLONIES could not be picked from at
+				# all. Portugal ended up exactly there: one city and three Caribbean colonies
+				# (Martinique, St. Lucia, St. Vincent), so it was acted on once, lost the
+				# city, and was then skipped every interval with three provinces still in
+				# hand. A nation is not finished until its LAST province is gone, colony or
+				# not, so this tool has to be able to take either.
 				limit = {
-					is_city = yes
 					any_neighbor_province = {
 						# `owner = { always = yes }` - NOT `is_city = yes`. Requiring a finished
 						# city meant a nation bordering its neighbours only through their
@@ -856,8 +862,9 @@ atools_unify_attempt_effect = {
 					NOT = { has_global_flag = atools_unify_done }
 					NOT = { has_global_flag = atools_decolonize_unsupported }
 				}
+				# Deliberately unfiltered: any owned province will do, colony or city. See the
+				# note on route 1 - gating this on is_city is what left Portugal alive.
 				random_owned_province = {
-					limit = { is_city = yes }
 					log = "ATOOLS unify D: no-neighbour, releasing land to nobody"
 					decolonize = yes
 					if = {
