@@ -53,13 +53,26 @@ def read_save(path: str) -> str:
     return io.open(path, encoding="latin-1", errors="ignore").read()
 
 
-def parse(path: str) -> tuple[str, list[dict]]:
-    """Return (game date, [nation, ...]) for every nation that still owns land."""
+def header(path: str) -> tuple[str, str]:
+    """(date, campaign_id) read from the save header. campaign_id is a per-GAME uuid
+    that survives reloads and autosave rotation - the only reliable way to record one
+    run exactly once, since every autosave after 1821 would otherwise look like a new
+    finished game."""
+    s = read_save(path)[:8000]
+    d = re.search(r"^date=([0-9.]+)", s, re.M)
+    c = re.search(r'^campaign_id="([^"]*)"', s, re.M)
+    return (d.group(1) if d else ""), (c.group(1) if c else "")
+
+
+def parse(path: str) -> tuple[str, str, list[dict]]:
+    """Return (game date, campaign id, [nation, ...]) for every nation still holding land."""
     s = read_save(path)
     m = re.search(r"^date=([0-9.]+)", s, re.M)
     if not m:
         sys.exit(f"{os.path.basename(path)} does not look like an EU4 save (no date=)")
     date = m.group(1)
+    cm = re.search(r'^campaign_id="([^"]*)"', s, re.M)
+    campaign = cm.group(1) if cm else ""
 
     cs = s.find("\ncountries={")
     # active_advisors also contains TAG={ blocks at the same depth; stopping here
@@ -87,7 +100,7 @@ def parse(path: str) -> tuple[str, list[dict]]:
                         raw=num("raw_development"),
                         dev=num("development"),
                         provinces=len(ids)))
-    return date, out
+    return date, campaign, out
 
 
 def key_of(n: dict) -> str:
@@ -112,7 +125,7 @@ def save(db: dict) -> None:
 
 def cmd_record(args) -> None:
     path = args.save or newest_save()
-    date, nations = parse(path)
+    date, campaign, nations = parse(path)
     if not nations:
         sys.exit("no surviving nations found - is this a valid save?")
 
@@ -123,11 +136,18 @@ def cmd_record(args) -> None:
 
     db = load()
     run_id = f"{date}#{os.path.basename(path)}"
+    # Dedupe on CAMPAIGN, not on date+filename: every autosave after the end date
+    # belongs to the same finished game and must not each count as a separate run.
+    if campaign and any(r.get("campaign") == campaign for r in db["runs"]) and not args.force:
+        prior = next(r for r in db["runs"] if r.get("campaign") == campaign)
+        sys.exit(f"this campaign is already on the leaderboard (recorded at {prior['date']}). "
+                 f"Use --force to record it again.")
     if any(r["run_id"] == run_id for r in db["runs"]) and not args.force:
         sys.exit(f"already recorded: {run_id}  (use --force to record again)")
 
     db["runs"].append({
         "run_id": run_id,
+        "campaign": campaign,
         "date": date,
         "source": os.path.basename(path),
         "recorded": datetime.datetime.now().isoformat(timespec="seconds"),

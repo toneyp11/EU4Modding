@@ -1,3 +1,140 @@
 {
- "runs": []
+ "runs": [
+  {
+   "run_id": "1840.1.1#autosave.eu4",
+   "campaign": "a045bcbe-70f3-4c3f-b71a-986209550dcb",
+   "date": "1840.1.1",
+   "source": "autosave.eu4",
+   "recorded": "2026-09-14T19:47:08",
+   "label": "",
+   "nations": [
+    {
+     "tag": "SCO",
+     "name": "",
+     "raw": 2651.0,
+     "dev": 2626.2,
+     "provinces": 138
+    },
+    {
+     "tag": "AUH",
+     "name": "",
+     "raw": 7232.0,
+     "dev": 7164.5,
+     "provinces": 285
+    },
+    {
+     "tag": "SPA",
+     "name": "",
+     "raw": 7020.0,
+     "dev": 6841.464,
+     "provinces": 394
+    },
+    {
+     "tag": "RUS",
+     "name": "",
+     "raw": 5021.0,
+     "dev": 4909.8,
+     "provinces": 372
+    },
+    {
+     "tag": "ARB",
+     "name": "",
+     "raw": 5778.0,
+     "dev": 5649.59,
+     "provinces": 451
+    },
+    {
+     "tag": "OIR",
+     "name": "",
+     "raw": 6718.0,
+     "dev": 5606.0,
+     "provinces": 522
+    },
+    {
+     "tag": "HIN",
+     "name": "",
+     "raw": 4337.0,
+     "dev": 4292.0,
+     "provinces": 279
+    },
+    {
+     "tag": "C01",
+     "name": "New Granada",
+     "raw": 1663.0,
+     "dev": 1660.6,
+     "provinces": 179
+    },
+    {
+     "tag": "C03",
+     "name": "Nova Scotia",
+     "raw": 1613.0,
+     "dev": 1607.4,
+     "provinces": 189
+    },
+    {
+     "tag": "C04",
+     "name": "Castilian La Plata",
+     "raw": 811.0,
+     "dev": 807.154,
+     "provinces": 77
+    },
+    {
+     "tag": "C11",
+     "name": "New Scotland",
+     "raw": 1808.0,
+     "dev": 1808.0,
+     "provinces": 157
+    },
+    {
+     "tag": "C13",
+     "name": "Tierra Austral",
+     "raw": 715.0,
+     "dev": 713.517,
+     "provinces": 55
+    },
+    {
+     "tag": "C15",
+     "name": "Spanish West Indies",
+     "raw": 414.0,
+     "dev": 410.944,
+     "provinces": 16
+    },
+    {
+     "tag": "C16",
+     "name": "Cuba",
+     "raw": 512.0,
+     "dev": 511.52,
+     "provinces": 22
+    },
+    {
+     "tag": "C19",
+     "name": "Scottish Louisiana",
+     "raw": 69.0,
+     "dev": 68.582,
+     "provinces": 2
+    },
+    {
+     "tag": "C21",
+     "name": "Scottish Mexico",
+     "raw": 830.0,
+     "dev": 827.797,
+     "provinces": 79
+    },
+    {
+     "tag": "C22",
+     "name": "Russian California",
+     "raw": 201.0,
+     "dev": 200.475,
+     "provinces": 15
+    },
+    {
+     "tag": "C23",
+     "name": "Scottish Cascadia",
+     "raw": 341.0,
+     "dev": 340.37,
+     "provinces": 38
+    }
+   ]
+  }
+ ]
 }

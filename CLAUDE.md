@@ -137,6 +137,13 @@ several things per run.
   `leaderboard.json`; `show` prints the table. **This has to be a script: EU4 mods cannot
   write files, and `log` must never carry a `.GetValue`/`.GetName`, so the mod can neither
   emit nor store the data.** Scores on `raw_development`, summed across runs.
+- `python scripts/watch-endgame.py` — polls the save folder and records a run
+  automatically the moment it reaches EU4's end date (1821.1.3). `--once` to check and
+  exit, `--every N` to change the poll interval. **EU4 cannot launch anything** (no file
+  I/O, no shelling out), so a watcher on the save file is the only way to trigger this;
+  it needs no mod change and catches runs that finished while it was not running.
+  Dedupes on the save's `campaign_id`, so the many autosaves after the end date all
+  count as the one game they are.
 - **CWTools** (VS Code) gives live in-editor EU4 validation — a bigger net than
   `check-mod.sh`. Setup is fiddly (it defaults to the wrong game for our path); see
   [docs/cwtools-setup.md](docs/cwtools-setup.md). Config: `AutomationTools/.vscode/settings.json`.
