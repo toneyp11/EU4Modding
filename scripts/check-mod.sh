@@ -9,6 +9,7 @@
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MOD="$ROOT/AutomationTools"
+GAME_DIR="C:/Program Files (x86)/Steam/steamapps/common/Europa Universalis IV"
 # Where the launcher reads the mod from, and the external CWTools config.
 DEPLOYED_MOD="C:/Users/isaac/OneDrive/Documents/Paradox Interactive/Europa Universalis IV/mod/AutomationTools.mod"
 CWTOOLS_CONFIG="C:/Development/cwtools-eu4-config"
@@ -145,6 +146,20 @@ if [ -f "$VANILLA_GUI" ] && [ -f "$MOD/interface/provinceview.gui" ]; then
   if [ -z "$nonadd" ]; then echo "  OK    provinceview.gui override is purely additive (vanilla behaviour intact)"
   else echo "  warn  provinceview.gui CHANGES/REMOVES vanilla lines (or vanilla was updated) - review:"; echo "$nonadd" | sed 's/^/          /'; warn=1; fi
 else echo "  warn  vanilla provinceview.gui not found - skipped additive check"; warn=1; fi
+
+section "Generated building list (strip-before-decolonize)"
+GAME_B=$(grep -hoE '^[a-z_0-9]+ = \{' "$GAME_DIR/common/buildings/"*.txt 2>/dev/null | sed 's/ = {//' | grep -v '^manufactory$' | sort -u)
+MOD_B=$(grep -oE '^[[:space:]]*remove_building = [a-z_0-9]+' "$MOD/common/scripted_effects/atools_scripted_effects.txt" 2>/dev/null | awk '{print $3}' | sort -u)
+if [ -z "$GAME_B" ]; then
+  printf "  WARN  %s
+" "game common/buildings not readable - skipped"; warn=1
+elif [ "$GAME_B" = "$MOD_B" ]; then
+  printf "  OK    %s
+" "atools_strip_buildings_effect matches the game's building set"
+else
+  printf "  FAIL  %s
+" "atools_strip_buildings_effect is stale vs common/buildings - regenerate it"; fail=1
+fi
 
 section "Deployment & external tooling"
 # The game loads the mod via this descriptor; if it's missing or points elsewhere,

@@ -109,6 +109,15 @@ on_startup = {
 	# wasting attempts - but that verdict must not outlive the code that produced it, or
 	# a save would keep the route disabled after the mechanism is changed.
 	clr_global_flag = atools_decolonize_unsupported
+
+	# REPAIR existing saves. Land released before the building strip existed is still
+	# sitting there ownerless with its buildings - forts and garrisons included - which
+	# is the degenerate state that crashes the engine. Clear it on load. is_empty covers
+	# exactly the unowned land provinces; seas and wastelands are not matched.
+	every_province = {
+		limit = { is_empty = yes }
+		atools_strip_buildings_effect = yes
+	}
 	if = {
 		limit = { NOT = { any_country = { owns = 1 } } }
 		random_country = {

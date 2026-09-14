@@ -5,6 +5,33 @@ Lessons learned building this workspace. Everything here is **verified against t
 
 ---
 
+## Crash: `decolonize` leaves buildings standing on an ownerless province
+
+`EXCEPTION_ACCESS_VIOLATION`, all frames inside `eu4.exe`. Distinct from the
+dangling-`colonial_parent` crash below, which shows `wcsrchr` near the top.
+
+**Cause.** `decolonize` clears a province's OWNER but does **not** remove its
+BUILDINGS. An ownerless fort is a state the engine is not written for: forts project
+zone of control, are drawn on the map, and are walked by siege and military code that
+assumes an owner exists. The garrison survives too.
+
+**Measured case (1682).** After a few hundred land releases: 453 unowned land
+provinces, 65 still holding buildings, 5 holding a FORT. Province 639 sat ownerless
+with `fort_15th`, a shipyard, a courthouse and `garrison=2000`. Roughly 86% of releases
+were clean purely because those provinces had nothing built on them — which is why the
+crash looked intermittent and unrelated to the tool.
+
+This is the hazard of an effect with **zero vanilla usage**: `decolonize` is evidently
+written for colonies, which have no buildings, and is out of spec on a developed city.
+
+**Detection in a save.** Any province with no `owner=` but with a `buildings={...}` or
+`garrison=` field. A garrison on an unowned province is always wrong.
+
+**Fix.** Strip every building immediately before `decolonize`. `remove_building` on a
+slot that is empty is a no-op, so the whole list can be fired blind. The list must be
+GENERATED from `common/buildings/*.txt` and regenerated for any mod that changes the
+building set — `check-mod.sh` compares the two and fails if they drift.
+
 ## Crash: dangling `colonial_parent` after a colonial overlord is destroyed
 
 `EXCEPTION_ACCESS_VIOLATION`, with `wcsrchr` (a wide-string search) near the top of the

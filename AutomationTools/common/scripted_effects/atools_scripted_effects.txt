@@ -726,6 +726,70 @@ atools_absorb_effect = {
 # It DOES fight the grow tool head-on, which feeds the weakest nation - see the
 # note in atools_on_actions.txt.
 
+# --- Shared step: strip every building from THIS province ---------------------
+# GENERATED from the game's common/buildings/*.txt - regenerate for a total conversion
+# that changes the building set (check-mod.sh verifies this list against the install).
+#
+# WHY THIS EXISTS. `decolonize` clears a province's OWNER but leaves its BUILDINGS
+# standing, garrison and all. An ownerless fort is a degenerate state the engine is not
+# written for: forts project zone of control, are drawn on the map and are walked by
+# siege and military code that assumes somebody owns them. Measured in a real 1682 game
+# after a few hundred land releases: 453 unowned land provinces, 65 of them still
+# holding buildings, and 5 holding a FORT - province 639 sat ownerless with
+# fort_15th, a shipyard and a garrison of 2000. EXCEPTION_ACCESS_VIOLATION followed.
+# 86% of releases were clean because those provinces simply had nothing built on them.
+#
+# remove_building on a building that is not there is a no-op, so this can be fired
+# blind rather than testing each slot first.
+atools_strip_buildings_effect = {
+	remove_building = barracks
+	remove_building = cathedral
+	remove_building = coastal_defence
+	remove_building = conscription_center
+	remove_building = counting_house
+	remove_building = courthouse
+	remove_building = dock
+	remove_building = drydock
+	remove_building = farm_estate
+	remove_building = fort_15th
+	remove_building = fort_16th
+	remove_building = fort_17th
+	remove_building = fort_18th
+	remove_building = furnace
+	remove_building = grand_shipyard
+	remove_building = impressment_offices
+	remove_building = marketplace
+	remove_building = mills
+	remove_building = native_ceremonial_fire_pit
+	remove_building = native_earthwork
+	remove_building = native_fortified_house
+	remove_building = native_great_trail
+	remove_building = native_irrigation
+	remove_building = native_longhouse
+	remove_building = native_palisade
+	remove_building = native_storehouse
+	remove_building = native_sweat_lodge
+	remove_building = native_three_sisters_field
+	remove_building = naval_battery
+	remove_building = plantations
+	remove_building = ramparts
+	remove_building = regimental_camp
+	remove_building = shipyard
+	remove_building = soldier_households
+	remove_building = state_house
+	remove_building = stock_exchange
+	remove_building = temple
+	remove_building = textile
+	remove_building = town_hall
+	remove_building = trade_depot
+	remove_building = tradecompany
+	remove_building = training_fields
+	remove_building = university
+	remove_building = weapons
+	remove_building = wharf
+	remove_building = workshop
+}
+
 # --- Shared step: hand THIS province to the saved receiver ---
 # Called in province scope by both routes below. Factored out so the land route and
 # the sea route can never drift apart - letting a duplicated step drift from its
@@ -854,6 +918,8 @@ atools_unify_take_effect = {
 				# note on route 1 - gating this on is_city is what left Portugal alive.
 				random_owned_province = {
 					log = "ATOOLS unify D: no-neighbour, releasing land to nobody"
+					# Buildings MUST come down before the owner goes - see the effect's header.
+					atools_strip_buildings_effect = yes
 					decolonize = yes
 					if = {
 						limit = { NOT = { owned_by = event_target:atools_unify_target } }
