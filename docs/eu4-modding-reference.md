@@ -5,6 +5,34 @@ Lessons learned building this workspace. Everything here is **verified against t
 
 ---
 
+## Crash: dangling `colonial_parent` after a colonial overlord is destroyed
+
+`EXCEPTION_ACCESS_VIOLATION`, with `wcsrchr` (a wide-string search) near the top of the
+stack — i.e. a string/name lookup on freed memory. Distinct from the `STACK_OVERFLOW`
+class, which is runaway recursion in name building.
+
+**Cause.** When a country that owns colonial nations ceases to exist, EU4 releases those
+colonial nations — it clears their `overlord` — but **leaves `colonial_parent` pointing
+at the destroyed tag**. Nothing in vanilla normally destroys a colonial overlord outright
+(annexation goes through a peace deal, which cleans up), so the stale field is never
+exercised. A mod that can empty a nation of provinces hits it immediately.
+
+**Measured case (1879).** Portugal was reduced to nothing by the unify tool. Cuba — 646
+provinces, the second-largest nation on the map — was left with `colonial_parent=POR` and
+`overlord` cleared. Because Cuba is huge, the engine resolves its data constantly, so the
+dangling reference is dereferenced often. Spain was two provinces away from recreating the
+same state via C19 and C07.
+
+**Detection in a save.** For every country that owns provinces, check whether its
+`colonial_parent` (or `overlord`) names a tag that owns none. Any hit is a live crash
+risk. `scripts/check-save.py` does this.
+
+**Fix.** Never take the LAST province from a nation that still has colonial nations. Grind
+it to one province and stop; drain its colonial nations first, and once they are gone the
+guard lifts and the parent can be finished normally. Note that freeing the colonial nations
+first does NOT help — `colonial_parent` survives `grant_independence` too, which is exactly
+why Cuba still carried it after Portugal's death released it.
+
 ## 1. Custom GUI (scripted UI)
 
 EU4's scripted-UI system is **custom GUI**, defined in `common/custom_gui/*.txt`.

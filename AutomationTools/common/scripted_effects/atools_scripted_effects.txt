@@ -754,107 +754,131 @@ atools_unify_cede_effect = {
 # this would drift apart, which is the bug class that wedged the shrink three times.
 atools_unify_take_effect = {
 	event_target:atools_unify_target = {
-		# ROUTE 1: it borders somebody - hand a province to a RANDOM neighbour.
-		random_owned_province = {
-			# No is_capital guard - the capital is a legal target here - and no
-			# is_city guard either. Requiring a finished city meant a nation whose
-			# remaining holdings are all UNSETTLED COLONIES could not be picked from at
-			# all. Portugal ended up exactly there: one city and three Caribbean colonies
-			# (Martinique, St. Lucia, St. Vincent), so it was acted on once, lost the
-			# city, and was then skipped every interval with three provinces still in
-			# hand. A nation is not finished until its LAST province is gone, colony or
-			# not, so this tool has to be able to take either.
-			limit = {
-				any_neighbor_province = {
-					# `owner = { always = yes }` - NOT `is_city = yes`. Requiring a finished
-					# city meant a nation bordering its neighbours only through their
-					# unsettled COLONIES had no receiver at all. Portugal lived in exactly
-					# that gap: overseas holdings (development 13 against raw 37, i.e. high
-					# autonomy) touching its own colonial nation's colonies, so route 1 found
-					# nobody. An owner check is what actually guarantees a receiver -
-					# `NOT = { owned_by }` on its own is also true of empty land and sea.
-					owner = { always = yes }
-					NOT = { owned_by = event_target:atools_unify_target }
-				}
-			}
-			log = "ATOOLS unify B: province-picked (land)"
-			# Receiver = a RANDOM adjacent foreign owner, deliberately not the weakest.
-			# This limit is CHARACTER-IDENTICAL to the any_neighbor_province test above,
-			# so a province that qualified can never fail to produce a receiver.
-			random_neighbor_province = {
-				limit = {
-					owner = { always = yes }
-					NOT = { owned_by = event_target:atools_unify_target }
-				}
-				owner = {
-					save_event_target_as = atools_unify_receiver
-					set_global_flag = atools_have_unify_receiver
-				}
-			}
-			if = {
-				limit = { has_global_flag = atools_have_unify_receiver }
-				atools_unify_cede_effect = yes
-			}
-		}
-
-		# ROUTE 2: it borders NOBODY - an island, or a minor ringed by uncolonised
-		# wilderness. There is no neighbour to hand the land to, so give it to nobody:
-		# the province goes back to being unowned, which in EU4 is the same thing as
-		# uncolonised. The nation shrinks and, on its last province, ceases to exist.
+		# DO NOT DESTROY A COLONIAL PARENT. When a nation dies its colonial nations are
+		# released, but EU4 leaves their `colonial_parent` field pointing at the tag that
+		# no longer exists - a dangling reference the engine still dereferences when it
+		# resolves that nation's names.
 		#
-		# MECHANISM: `decolonize`. This is NOT in any vanilla script file - the token
-		# was found in the engine binary, sitting in the script-token table directly
-		# beside remove_hegemon, which is a known effect. It is used here on the
-		# strength of that alone, so it stays instrumented.
+		# This crashed a real game at 1879: Portugal was finally destroyed by this tool,
+		# and Cuba - 646 provinces, the second-largest nation on the map - was left with
+		# colonial_parent=POR and overlord cleared. EXCEPTION_ACCESS_VIOLATION followed,
+		# with wcsrchr near the top of the stack, i.e. a string lookup on freed memory.
+		# Spain was two provinces from recreating it with C19 and C07.
 		#
-		# The previous attempt was add_colonysize = -1000, the only candidate visible
-		# from vanilla script. It is now PROVEN not to work on a settled city: 192
-		# attempts in one game, 192 refusals, zero successes. Every vanilla use of it is
-		# guarded by is_colony = yes, and that guard turns out to be load-bearing.
-		#
-		# The province is re-checked immediately afterwards and the answer logged:
-		#   unify E -> it worked, the land is unowned.
-		#   unify Y -> the engine kept it. The capability flag latches and neighbourless
-		#              nations stop being selected at all, so the ladder is not wasted.
-		# The ONLY condition here is "route 1 found nobody". It used to additionally
-		# demand that the nation have no neighbour country at all, which sounds like the
-		# same thing and is not: a nation can have neighbours it cannot cede to. Anything
-		# caught in that gap was skipped every single interval instead of being acted on
-		# - measured at 152 of 304 runs, half of them wasted on Portugal alone, while it
-		# sat at a third the development of the next-weakest nation and never shrank.
+		# So a parent may be ground down to its LAST province but not past it, while it
+		# still has colonial nations. This does not stall convergence: route 3 keeps
+		# draining those colonial nations, and once the last of them is gone the guard
+		# lifts and the parent can be finished off normally.
 		if = {
 			limit = {
-				NOT = { has_global_flag = atools_unify_done }
-				NOT = { has_global_flag = atools_decolonize_unsupported }
+				any_subject_country = { is_colonial_nation = yes }
+				NOT = { num_of_owned_provinces_with = { value = 2 always = yes } }
 			}
-			# Deliberately unfiltered: any owned province will do, colony or city. See the
-			# note on route 1 - gating this on is_city is what left Portugal alive.
+			log = "ATOOLS unify P: last province held - parent still has colonial nations"
+		}
+		else = {
+			# ROUTE 1: it borders somebody - hand a province to a RANDOM neighbour.
 			random_owned_province = {
-				log = "ATOOLS unify D: no-neighbour, releasing land to nobody"
-				decolonize = yes
-				if = {
-					limit = { NOT = { owned_by = event_target:atools_unify_target } }
-					# Strip the dead owner's core so the tag cannot be revived onto land
-					# nobody holds. Silently does nothing if the nation just died with its
-					# last province, which is the intended end state.
-					if = {
-						limit = { is_core = event_target:atools_unify_target }
-						remove_core = event_target:atools_unify_target
+				# No is_capital guard - the capital is a legal target here - and no
+				# is_city guard either. Requiring a finished city meant a nation whose
+				# remaining holdings are all UNSETTLED COLONIES could not be picked from at
+				# all. Portugal ended up exactly there: one city and three Caribbean colonies
+				# (Martinique, St. Lucia, St. Vincent), so it was acted on once, lost the
+				# city, and was then skipped every interval with three provinces still in
+				# hand. A nation is not finished until its LAST province is gone, colony or
+				# not, so this tool has to be able to take either.
+				limit = {
+					any_neighbor_province = {
+						# `owner = { always = yes }` - NOT `is_city = yes`. Requiring a finished
+						# city meant a nation bordering its neighbours only through their
+						# unsettled COLONIES had no receiver at all. Portugal lived in exactly
+						# that gap: overseas holdings (development 13 against raw 37, i.e. high
+						# autonomy) touching its own colonial nation's colonies, so route 1 found
+						# nobody. An owner check is what actually guarantees a receiver -
+						# `NOT = { owned_by }` on its own is also true of empty land and sea.
+						owner = { always = yes }
+						NOT = { owned_by = event_target:atools_unify_target }
 					}
-					log = "ATOOLS unify E: land-released"
-					1 = { change_variable = { which = atools_unify_count value = 1 } }
-					set_global_flag = atools_unify_done
+				}
+				log = "ATOOLS unify B: province-picked (land)"
+				# Receiver = a RANDOM adjacent foreign owner, deliberately not the weakest.
+				# This limit is CHARACTER-IDENTICAL to the any_neighbor_province test above,
+				# so a province that qualified can never fail to produce a receiver.
+				random_neighbor_province = {
+					limit = {
+						owner = { always = yes }
+						NOT = { owned_by = event_target:atools_unify_target }
+					}
+					owner = {
+						save_event_target_as = atools_unify_receiver
+						set_global_flag = atools_have_unify_receiver
+					}
 				}
 				if = {
-					limit = { owned_by = event_target:atools_unify_target }
-					log = "ATOOLS unify Y: DECOLONISE-UNSUPPORTED (engine kept the province)"
-					# LATCH. This is an engine capability, not a per-nation outcome: if it
-					# fails once it will fail for everyone, so record it and stop trying.
-					# The selection limit above then passes over neighbourless nations
-					# entirely instead of feeding them to a route that cannot work.
-					# Cleared on every load (see on_startup) so a change of approach
-					# re-probes rather than staying permanently disabled by an old save.
-					set_global_flag = atools_decolonize_unsupported
+					limit = { has_global_flag = atools_have_unify_receiver }
+					atools_unify_cede_effect = yes
+				}
+			}
+
+			# ROUTE 2: it borders NOBODY - an island, or a minor ringed by uncolonised
+			# wilderness. There is no neighbour to hand the land to, so give it to nobody:
+			# the province goes back to being unowned, which in EU4 is the same thing as
+			# uncolonised. The nation shrinks and, on its last province, ceases to exist.
+			#
+			# MECHANISM: `decolonize`. This is NOT in any vanilla script file - the token
+			# was found in the engine binary, sitting in the script-token table directly
+			# beside remove_hegemon, which is a known effect. It is used here on the
+			# strength of that alone, so it stays instrumented.
+			#
+			# The previous attempt was add_colonysize = -1000, the only candidate visible
+			# from vanilla script. It is now PROVEN not to work on a settled city: 192
+			# attempts in one game, 192 refusals, zero successes. Every vanilla use of it is
+			# guarded by is_colony = yes, and that guard turns out to be load-bearing.
+			#
+			# The province is re-checked immediately afterwards and the answer logged:
+			#   unify E -> it worked, the land is unowned.
+			#   unify Y -> the engine kept it. The capability flag latches and neighbourless
+			#              nations stop being selected at all, so the ladder is not wasted.
+			# The ONLY condition here is "route 1 found nobody". It used to additionally
+			# demand that the nation have no neighbour country at all, which sounds like the
+			# same thing and is not: a nation can have neighbours it cannot cede to. Anything
+			# caught in that gap was skipped every single interval instead of being acted on
+			# - measured at 152 of 304 runs, half of them wasted on Portugal alone, while it
+			# sat at a third the development of the next-weakest nation and never shrank.
+			if = {
+				limit = {
+					NOT = { has_global_flag = atools_unify_done }
+					NOT = { has_global_flag = atools_decolonize_unsupported }
+				}
+				# Deliberately unfiltered: any owned province will do, colony or city. See the
+				# note on route 1 - gating this on is_city is what left Portugal alive.
+				random_owned_province = {
+					log = "ATOOLS unify D: no-neighbour, releasing land to nobody"
+					decolonize = yes
+					if = {
+						limit = { NOT = { owned_by = event_target:atools_unify_target } }
+						# Strip the dead owner's core so the tag cannot be revived onto land
+						# nobody holds. Silently does nothing if the nation just died with its
+						# last province, which is the intended end state.
+						if = {
+							limit = { is_core = event_target:atools_unify_target }
+							remove_core = event_target:atools_unify_target
+						}
+						log = "ATOOLS unify E: land-released"
+						1 = { change_variable = { which = atools_unify_count value = 1 } }
+						set_global_flag = atools_unify_done
+					}
+					if = {
+						limit = { owned_by = event_target:atools_unify_target }
+						log = "ATOOLS unify Y: DECOLONISE-UNSUPPORTED (engine kept the province)"
+						# LATCH. This is an engine capability, not a per-nation outcome: if it
+						# fails once it will fail for everyone, so record it and stop trying.
+						# The selection limit above then passes over neighbourless nations
+						# entirely instead of feeding them to a route that cannot work.
+						# Cleared on every load (see on_startup) so a change of approach
+						# re-probes rather than staying permanently disabled by an old save.
+						set_global_flag = atools_decolonize_unsupported
+					}
 				}
 			}
 		}
