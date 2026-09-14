@@ -96,6 +96,26 @@ the same nation. Running both produces churn, not convergence — turn grow (and
 the shrink) off when driving the map to one survivor. The tools are independent
 toggles precisely so this is the operator's choice.
 
+**Islands reach the world by a sea hop.** EU4 counts strait crossings as neighbours,
+so Britain/Japan/Ireland/Sicily were always ordinary targets — but a nation with no
+land *or strait* border (Iceland, the Azores, remote ocean minors) failed
+`any_neighbor_country` and was invisible to the tool. That made islands immune and
+*asymmetric*: they could still receive across a strait, so they only ever grew. Worse,
+once the map reduced to one contiguous nation plus islands, nobody passed the filter
+and the tool stalled short of the single-survivor goal.
+
+Route 2 fixes it: a coastal province's `any_neighbor_province` includes the adjacent
+SEA tiles (vanilla explicitly writes `is_sea = no` to exclude them, which proves they
+are returned), and those sea tiles have their own coastal neighbours. Walking
+**land → sea → land** is a real across-the-water adjacency built purely from engine
+primitives, so it holds on any map — no province ids, areas or regions. Route 1 (direct
+land border) is tried first; route 2 only runs if it produced nothing.
+
+The country-scope pre-filter for route 2 cannot exclude the island's own far coast —
+a country-scope limit has no way to refer to itself — so an island whose sea tiles only
+lead home still qualifies and fails below. The skip flag and three-attempt retry absorb
+that.
+
 Structure mirrors the grow tool: `atools_unify_attempt_effect` (running minimum,
 skip-flag on failure) wrapped by `atools_unify_effect`, which retries up to three
 candidates before bumping `atools_unify_fail_count`. The inner
