@@ -45,7 +45,11 @@ def recorded_campaigns() -> set[str]:
         return set()
     try:
         with open(STORE, encoding="utf-8") as f:
-            return {r.get("campaign", "") for r in json.load(f).get("runs", [])} - {""}
+            db = json.load(f)
+            # Ignored campaigns count as "already handled" - a game that was already
+            # past the end date when this first ran must not be swept onto the board.
+            return ({r.get("campaign", "") for r in db.get("runs", [])}
+                    | set(db.get("ignored", []))) - {""}
     except (json.JSONDecodeError, OSError):
         return set()
 
@@ -55,11 +59,15 @@ def stamp() -> str:
 
 
 def sweep(end: tuple[int, int, int], verbose: bool) -> int:
-    """Record any save at/after the end date whose campaign is not yet on the board."""
+    """Record one save per campaign: the EARLIEST one at or after the end date.
+
+    Not the newest. The point is a snapshot OF the end date, and the save folder
+    usually holds several rotated autosaves - taking the newest would record whatever
+    the game had drifted to by the time this happened to look, which for a session
+    already running past 1821 could be decades of extra play."""
     done = recorded_campaigns()
-    hits = 0
-    for path in sorted(glob.glob(os.path.join(SAVE_DIR, "*.eu4")),
-                       key=os.path.getmtime, reverse=True):
+    eligible: dict[str, tuple[tuple[int, int, int], str, str]] = {}
+    for path in glob.glob(os.path.join(SAVE_DIR, "*.eu4")):
         try:
             date, campaign = header(path)
         except (OSError, SystemExit):
@@ -70,6 +78,13 @@ def sweep(end: tuple[int, int, int], verbose: bool) -> int:
             if verbose:
                 print(f"  [{stamp()}] {os.path.basename(path)} {date} - campaign already recorded")
             continue
+        key = campaign or path                        # no campaign id -> treat per file
+        cand = (as_tuple(date), path, date)
+        if key not in eligible or cand[0] < eligible[key][0]:
+            eligible[key] = cand
+
+    hits = 0
+    for _, path, date in eligible.values():
         print(f"\n[{stamp()}] END DATE REACHED - {os.path.basename(path)} at {date}")
         r = subprocess.run([sys.executable, os.path.join(HERE, "leaderboard.py"),
                             "record", path], capture_output=True, text=True)
@@ -78,7 +93,6 @@ def sweep(end: tuple[int, int, int], verbose: bool) -> int:
             sys.stderr.write(r.stderr)
         else:
             hits += 1
-            done = recorded_campaigns()
             sub = subprocess.run([sys.executable, os.path.join(HERE, "leaderboard.py"),
                                   "show", "-n", "10"], capture_output=True, text=True)
             sys.stdout.write(sub.stdout)

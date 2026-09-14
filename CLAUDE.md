@@ -138,7 +138,10 @@ several things per run.
   write files, and `log` must never carry a `.GetValue`/`.GetName`, so the mod can neither
   emit nor store the data.** Scores on `raw_development`, summed across runs.
 - `python scripts/watch-endgame.py` — polls the save folder and records a run
-  automatically the moment it reaches EU4's end date (1821.1.3). `--once` to check and
+  automatically the moment it reaches EU4's end date (1821.1.3). **Starts itself**: a
+  shortcut in the Windows Startup folder (`EU4 Leaderboard Watcher.lnk`) launches it at
+  logon under `pythonw` (no console) logging to `watcher.log`. Delete that shortcut to
+  disable it. It idles until `eu4.exe` appears and only sweeps while the game runs. `--once` to check and
   exit, `--every N` to change the poll interval. **EU4 cannot launch anything** (no file
   I/O, no shelling out), so a watcher on the save file is the only way to trigger this;
   it needs no mod change and catches runs that finished while it was not running.

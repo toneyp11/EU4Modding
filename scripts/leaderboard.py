@@ -121,9 +121,12 @@ def key_of(n: dict) -> str:
 
 def load() -> dict:
     if not os.path.exists(STORE):
-        return {"runs": []}
+        return {"runs": [], "ignored": []}
     with open(STORE, encoding="utf-8") as f:
-        return json.load(f)
+        db = json.load(f)
+    db.setdefault("runs", [])
+    db.setdefault("ignored", [])          # campaigns deliberately kept off the board
+    return db
 
 
 def save(db: dict) -> None:
@@ -144,6 +147,8 @@ def cmd_record(args) -> None:
 
     db = load()
     run_id = f"{date}#{os.path.basename(path)}"
+    if campaign and campaign in db["ignored"] and not args.force:
+        sys.exit(f"campaign {campaign[:8]} is on the ignore list - not recording.")
     # Dedupe on CAMPAIGN, not on date+filename: every autosave after the end date
     # belongs to the same finished game and must not each count as a separate run.
     if campaign and any(r.get("campaign") == campaign for r in db["runs"]) and not args.force:
@@ -245,6 +250,28 @@ def cmd_runs(args) -> None:
               f"{r['source']}" + (f"  [{r['label']}]" if r.get("label") else ""))
 
 
+def cmd_ignore(args) -> None:
+    """Keep a campaign off the board permanently.
+
+    Needed because the watcher records any campaign it finds past the end date, and a
+    game that is ALREADY past it when the watcher first starts would be swept up -
+    recorded at whatever date it had drifted to, which is not a snapshot of the end
+    date at all. Ignoring it means only genuinely future runs count."""
+    path = args.save or newest_save()
+    date, campaign = header(path)
+    if not campaign:
+        sys.exit(f"{os.path.basename(path)} has no campaign_id - nothing to ignore")
+    db = load()
+    before = len(db["runs"])
+    db["runs"] = [r for r in db["runs"] if r.get("campaign") != campaign]
+    if campaign not in db["ignored"]:
+        db["ignored"].append(campaign)
+    save(db)
+    print(f"ignoring campaign {campaign} (from {os.path.basename(path)} at {date})")
+    if before != len(db["runs"]):
+        print(f"  also removed {before - len(db['runs'])} already-recorded run(s) for it")
+
+
 def cmd_undo(args) -> None:
     db = load()
     if not db["runs"]:
@@ -271,6 +298,10 @@ def main() -> None:
     p.set_defaults(func=cmd_show)
 
     sub.add_parser("runs", help="list recorded runs").set_defaults(func=cmd_runs)
+
+    p = sub.add_parser("ignore", help="keep a campaign off the board for good")
+    p.add_argument("save", nargs="?", help="save identifying the campaign (default: newest)")
+    p.set_defaults(func=cmd_ignore)
     sub.add_parser("undo", help="drop the most recently recorded run").set_defaults(func=cmd_undo)
 
     args = ap.parse_args()
