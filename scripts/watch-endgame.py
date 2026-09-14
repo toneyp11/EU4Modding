@@ -85,15 +85,38 @@ def sweep(end: tuple[int, int, int], verbose: bool) -> int:
     return hits
 
 
+def game_running() -> bool:
+    """Is EU4 up? Uses tasklist so there is no third-party dependency to install -
+    this runs unattended at logon and must not break because a package is missing."""
+    try:
+        out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq eu4.exe", "/NH"],
+                             capture_output=True, text=True, timeout=15)
+        return "eu4.exe" in out.stdout.lower()
+    except (OSError, subprocess.SubprocessError):
+        return True          # can't tell -> assume yes, so we never stop recording
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--end", default="1821.1.3",
                     help="game date that counts as the end (default 1821.1.3, EU4's own)")
-    ap.add_argument("--every", type=int, default=30, help="seconds between polls (default 30)")
+    ap.add_argument("--every", type=int, default=30,
+                    help="seconds between polls WHILE the game is running (default 30)")
+    ap.add_argument("--idle-every", type=int, default=60,
+                    help="seconds between checks for the game starting (default 60)")
     ap.add_argument("--once", action="store_true", help="check once and exit")
+    ap.add_argument("--always", action="store_true",
+                    help="poll even when EU4 is not running (default: idle until it starts)")
+    ap.add_argument("--log", help="append output to this file (for unattended runs)")
     ap.add_argument("-v", "--verbose", action="store_true", help="say what is being skipped")
     args = ap.parse_args()
+
+    if args.log:
+        os.makedirs(os.path.dirname(os.path.abspath(args.log)) or ".", exist_ok=True)
+        f = open(args.log, "a", encoding="utf-8", buffering=1)
+        sys.stdout = sys.stderr = f
+        print(f"\n=== watcher started {datetime.datetime.now():%Y-%m-%d %H:%M:%S} ===")
 
     end = as_tuple(args.end)
     if not os.path.isdir(SAVE_DIR):
@@ -106,12 +129,32 @@ def main() -> None:
         return
 
     print(f"watching {SAVE_DIR}")
-    print(f"  end date {args.end}, polling every {args.every}s, one record per campaign.")
-    print("  Ctrl+C to stop.\n")
+    print(f"  end date {args.end}, one record per campaign, "
+          + ("polling always." if args.always else "active only while EU4 is running."))
     try:
+        # One sweep up front, so a run that finished while this was not running is
+        # still picked up rather than waiting for the next game.
+        sweep(end, args.verbose)
+        was_running = False
         while True:
-            sweep(end, args.verbose)
-            time.sleep(args.every)
+            if args.always:
+                sweep(end, args.verbose)
+                time.sleep(args.every)
+                continue
+            running = game_running()
+            if running:
+                if not was_running:
+                    print(f"[{stamp()}] EU4 started - watching for the end date.")
+                sweep(end, args.verbose)
+                time.sleep(args.every)
+            else:
+                if was_running:
+                    # Final sweep on exit: the last autosave may land as EU4 closes,
+                    # and once it is gone nothing would look at the save folder again.
+                    print(f"[{stamp()}] EU4 closed - final check.")
+                    sweep(end, args.verbose)
+                time.sleep(args.idle_every)
+            was_running = running
     except KeyboardInterrupt:
         print(f"\n[{stamp()}] stopped.")
 

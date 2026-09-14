@@ -1,138 +1,174 @@
 {
  "runs": [
   {
-   "run_id": "1840.1.1#autosave.eu4",
+   "run_id": "1850.1.1#autosave.eu4",
    "campaign": "a045bcbe-70f3-4c3f-b71a-986209550dcb",
-   "date": "1840.1.1",
+   "date": "1850.1.1",
    "source": "autosave.eu4",
-   "recorded": "2026-09-14T19:47:08",
+   "recorded": "2026-09-14T19:50:11",
    "label": "",
    "nations": [
     {
-     "tag": "SCO",
+     "tag": "ICE",
      "name": "",
-     "raw": 2651.0,
-     "dev": 2626.2,
-     "provinces": 138
+     "raw": 63.0,
+     "dev": 31.674,
+     "provinces": 4,
+     "overlord": "",
+     "parent": ""
     },
     {
      "tag": "AUH",
      "name": "",
-     "raw": 7232.0,
-     "dev": 7164.5,
-     "provinces": 285
+     "raw": 7743.0,
+     "dev": 7708.8,
+     "provinces": 302,
+     "overlord": "",
+     "parent": ""
     },
     {
      "tag": "SPA",
      "name": "",
-     "raw": 7020.0,
-     "dev": 6841.464,
-     "provinces": 394
+     "raw": 8816.0,
+     "dev": 8028.561,
+     "provinces": 475,
+     "overlord": "",
+     "parent": ""
     },
     {
      "tag": "RUS",
      "name": "",
-     "raw": 5021.0,
-     "dev": 4909.8,
-     "provinces": 372
+     "raw": 5124.0,
+     "dev": 5008.832,
+     "provinces": 375,
+     "overlord": "",
+     "parent": ""
     },
     {
      "tag": "ARB",
      "name": "",
-     "raw": 5778.0,
-     "dev": 5649.59,
-     "provinces": 451
+     "raw": 6150.0,
+     "dev": 6019.36,
+     "provinces": 469,
+     "overlord": "",
+     "parent": ""
     },
     {
      "tag": "OIR",
      "name": "",
-     "raw": 6718.0,
-     "dev": 5606.0,
-     "provinces": 522
+     "raw": 6826.0,
+     "dev": 5678.0,
+     "provinces": 526,
+     "overlord": "",
+     "parent": ""
     },
     {
      "tag": "HIN",
      "name": "",
-     "raw": 4337.0,
-     "dev": 4292.0,
-     "provinces": 279
+     "raw": 4427.0,
+     "dev": 4382.0,
+     "provinces": 279,
+     "overlord": "",
+     "parent": ""
     },
     {
      "tag": "C01",
      "name": "New Granada",
-     "raw": 1663.0,
-     "dev": 1660.6,
-     "provinces": 179
+     "raw": 1697.0,
+     "dev": 1694.6,
+     "provinces": 176,
+     "overlord": "SPA",
+     "parent": "SPA"
     },
     {
      "tag": "C03",
      "name": "Nova Scotia",
-     "raw": 1613.0,
-     "dev": 1607.4,
-     "provinces": 189
+     "raw": 1668.0,
+     "dev": 1662.4,
+     "provinces": 189,
+     "overlord": "ICE",
+     "parent": "ICE"
     },
     {
      "tag": "C04",
      "name": "Castilian La Plata",
-     "raw": 811.0,
-     "dev": 807.154,
-     "provinces": 77
+     "raw": 897.0,
+     "dev": 896.519,
+     "provinces": 80,
+     "overlord": "SPA",
+     "parent": "SPA"
     },
     {
      "tag": "C11",
      "name": "New Scotland",
-     "raw": 1808.0,
-     "dev": 1808.0,
-     "provinces": 157
+     "raw": 1856.0,
+     "dev": 1856.0,
+     "provinces": 157,
+     "overlord": "ICE",
+     "parent": "ICE"
     },
     {
      "tag": "C13",
      "name": "Tierra Austral",
-     "raw": 715.0,
-     "dev": 713.517,
-     "provinces": 55
+     "raw": 776.0,
+     "dev": 776.0,
+     "provinces": 55,
+     "overlord": "SPA",
+     "parent": "SPA"
     },
     {
      "tag": "C15",
      "name": "Spanish West Indies",
-     "raw": 414.0,
-     "dev": 410.944,
-     "provinces": 16
+     "raw": 440.0,
+     "dev": 437.97,
+     "provinces": 16,
+     "overlord": "SPA",
+     "parent": "SPA"
     },
     {
      "tag": "C16",
      "name": "Cuba",
-     "raw": 512.0,
-     "dev": 511.52,
-     "provinces": 22
+     "raw": 547.0,
+     "dev": 547.0,
+     "provinces": 22,
+     "overlord": "ICE",
+     "parent": "ICE"
     },
     {
      "tag": "C19",
      "name": "Scottish Louisiana",
      "raw": 69.0,
-     "dev": 68.582,
-     "provinces": 2
+     "dev": 68.62,
+     "provinces": 2,
+     "overlord": "ICE",
+     "parent": "ICE"
     },
     {
      "tag": "C21",
      "name": "Scottish Mexico",
-     "raw": 830.0,
-     "dev": 827.797,
-     "provinces": 79
+     "raw": 889.0,
+     "dev": 888.137,
+     "provinces": 79,
+     "overlord": "ICE",
+     "parent": "ICE"
     },
     {
      "tag": "C22",
      "name": "Russian California",
-     "raw": 201.0,
-     "dev": 200.475,
-     "provinces": 15
+     "raw": 251.0,
+     "dev": 251.0,
+     "provinces": 15,
+     "overlord": "RUS",
+     "parent": "RUS"
     },
     {
      "tag": "C23",
      "name": "Scottish Cascadia",
-     "raw": 341.0,
-     "dev": 340.37,
-     "provinces": 38
+     "raw": 387.0,
+     "dev": 387.0,
+     "provinces": 38,
+     "overlord": "ICE",
+     "parent": "ICE"
     }
    ]
   }

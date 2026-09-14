@@ -95,11 +95,19 @@ def parse(path: str) -> tuple[str, str, list[dict]]:
             mm = re.search(rf"^\t\t{field}=([\d.]+)", g, re.M)
             return float(mm.group(1)) if mm else 0.0
         nm = re.search(r'^\t\tname="([^"]*)"', g, re.M)
+        def tagfield(field):
+            mm = re.search(rf'^\t\t{field}="?([A-Z0-9-]{{3}})"?', g, re.M)
+            return mm.group(1) if mm else ""
         out.append(dict(tag=tag,
                         name=nm.group(1) if nm else "",
                         raw=num("raw_development"),
                         dev=num("development"),
-                        provinces=len(ids)))
+                        provinces=len(ids),
+                        # A colonial nation usually has BOTH. overlord is the live
+                        # relationship; colonial_parent outlives it (that is the
+                        # dangling reference that crashed the 1879 game).
+                        overlord=tagfield("overlord"),
+                        parent=tagfield("colonial_parent")))
     return date, campaign, out
 
 
@@ -171,27 +179,56 @@ def cmd_show(args) -> None:
 
     agg: dict[str, dict] = {}
     for r in runs:
+        # Credit every subject's development to the sovereign at the top of its chain.
+        # A colonial nation holding half a continent is its master's achievement, so
+        # the board ranks empires rather than the pieces they are made of.
+        by_tag = {n["tag"]: n for n in r["nations"]}
+
+        def sovereign(n: dict) -> dict:
+            seen, cur = set(), n
+            while True:
+                up = cur.get("overlord") or cur.get("parent") or ""
+                # Stop at: no master; a master that did not survive (a dangling
+                # colonial_parent, which this save format really does contain); or a
+                # cycle, which overlord graphs in these churned saves really do form.
+                if not up or up not in by_tag or up in seen:
+                    return cur
+                seen.add(cur["tag"])
+                cur = by_tag[up]
+
         for n in r["nations"]:
-            k = key_of(n)
-            a = agg.setdefault(k, dict(key=k, tag=n["tag"], name=n["name"],
-                                       total=0.0, best=0.0, runs=0, provinces=0))
+            owner = sovereign(n)
+            is_subject = owner is not n
+            k = key_of(owner)
+            a = agg.setdefault(k, dict(key=k, tag=owner["tag"], name=owner["name"],
+                                       total=0.0, best=0.0, runs=0, provinces=0,
+                                       subject_dev=0.0, per_run={}))
             a["total"] += n["raw"]
-            a["best"] = max(a["best"], n["raw"])
-            a["runs"] += 1
             a["provinces"] += n["provinces"]
-            if n["name"]:
-                a["name"] = n["name"]
+            if is_subject:
+                a["subject_dev"] += n["raw"]
+            if owner["name"]:
+                a["name"] = owner["name"]
+            # "best" must be the EMPIRE's total for that run, not one member of it
+            a["per_run"][r["run_id"]] = a["per_run"].get(r["run_id"], 0.0) + n["raw"]
+
+    for a in agg.values():
+        a["runs"] = len(a["per_run"])
+        a["best"] = max(a["per_run"].values())
+        del a["per_run"]
 
     rows = sorted(agg.values(), key=lambda a: -a["total"])[:args.n]
     print(f"\nALL-TIME LEADERBOARD   ({len(runs)} run{'s' if len(runs) != 1 else ''} recorded, "
           f"{len(agg)} nations seen)")
     print("score = total development summed across every run the nation survived\n")
-    print(f"  {'#':>3}  {'nation':<26} {'score':>10} {'runs':>5} {'best':>8} {'avg':>8}")
-    print("  " + "-" * 66)
+    print("subjects - colonial nations, vassals - are credited to their overlord\n")
+    print(f"  {'#':>3}  {'nation':<24} {'score':>10} {'runs':>5} {'best':>8} {'avg':>8} {'subj':>6}")
+    print("  " + "-" * 73)
     for i, a in enumerate(rows, 1):
-        label = f"{a['tag']}" + (f" {a['name'][:20]}" if a["name"] and a["name"] != a["tag"] else "")
-        print(f"  {i:>3}  {label:<26} {a['total']:>10,.0f} {a['runs']:>5} "
-              f"{a['best']:>8,.0f} {a['total']/a['runs']:>8,.0f}")
+        label = f"{a['tag']}" + (f" {a['name'][:18]}" if a["name"] and a["name"] != a["tag"] else "")
+        share = f"{100*a['subject_dev']/a['total']:.0f}%" if a["total"] else "-"
+        print(f"  {i:>3}  {label:<24} {a['total']:>10,.0f} {a['runs']:>5} "
+              f"{a['best']:>8,.0f} {a['total']/a['runs']:>8,.0f} {share:>6}")
     if len(runs) == 1:
         print("\n  (one run recorded - score and best are the same until you add more)")
 
