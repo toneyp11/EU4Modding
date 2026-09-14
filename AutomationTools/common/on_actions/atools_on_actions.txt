@@ -103,6 +103,12 @@ on_startup = {
 	# but had the hub ever gone unowned, all seven would have ticked the tools in the
 	# same month. Clearing first guarantees at most one.
 	every_country = { limit = { has_country_flag = atools_ticker } clr_country_flag = atools_ticker }
+
+	# Re-probe the engine's decolonize support on every load. The unify tool latches
+	# atools_decolonize_unsupported the first time the effect is refused, which stops it
+	# wasting attempts - but that verdict must not outlive the code that produced it, or
+	# a save would keep the route disabled after the mechanism is changed.
+	clr_global_flag = atools_decolonize_unsupported
 	if = {
 		limit = { NOT = { any_country = { owns = 1 } } }
 		random_country = {

@@ -765,6 +765,15 @@ atools_unify_attempt_effect = {
 		if = {
 			limit = {
 				num_of_cities = 1
+				# A nation with no neighbour is only actionable while the land-release route
+				# is believed to work. The probe below sets atools_decolonize_unsupported the
+				# first time the engine refuses, and from then on such nations are passed over
+				# rather than consuming a rung of the ladder every single interval. Measured
+				# before this guard existed: 32 intervals in one game did nothing at all.
+				OR = {
+					NOT = { has_global_flag = atools_decolonize_unsupported }
+					any_neighbor_country = { always = yes }
+				}
 				NOT = { has_country_flag = atools_skip_unify }
 				OR = {
 					NOT = { has_global_flag = atools_have_unify_target }
@@ -815,26 +824,30 @@ atools_unify_attempt_effect = {
 			# the province goes back to being unowned, which in EU4 is the same thing as
 			# uncolonised. The nation shrinks and, on its last province, ceases to exist.
 			#
-			# !! add_colonysize = -1000 IS AN UNPROVEN CALL ON A SETTLED CITY !!
-			# It is the only candidate the engine offers - there is no uncolonize,
-			# decolonize or remove_colony effect, and no way to clear an owner directly.
-			# Every vanilla use of it is guarded by is_colony = yes (see ideagroups.txt
-			# 1209.a), i.e. only ever applied to a province still in the colonial growth
-			# phase, so whether it touches a real city at all is untested. Rather than
-			# assume, the province is re-checked immediately afterwards and the answer is
-			# logged either way - one run settles it:
+			# MECHANISM: `decolonize`. This is NOT in any vanilla script file - the token
+			# was found in the engine binary, sitting in the script-token table directly
+			# beside remove_hegemon, which is a known effect. It is used here on the
+			# strength of that alone, so it stays instrumented.
+			#
+			# The previous attempt was add_colonysize = -1000, the only candidate visible
+			# from vanilla script. It is now PROVEN not to work on a settled city: 192
+			# attempts in one game, 192 refusals, zero successes. Every vanilla use of it is
+			# guarded by is_colony = yes, and that guard turns out to be load-bearing.
+			#
+			# The province is re-checked immediately afterwards and the answer logged:
 			#   unify E -> it worked, the land is unowned.
-			#   unify Y -> the engine kept the province; the nation is then skipped and the
-			#              next-smallest is tried, so the interval is still not wasted.
+			#   unify Y -> the engine kept it. The capability flag latches and neighbourless
+			#              nations stop being selected at all, so the ladder is not wasted.
 			if = {
 				limit = {
 					NOT = { has_global_flag = atools_unify_done }
 					NOT = { any_neighbor_country = { always = yes } }
+					NOT = { has_global_flag = atools_decolonize_unsupported }
 				}
 				random_owned_province = {
 					limit = { is_city = yes }
 					log = "ATOOLS unify D: no-neighbour, releasing land to nobody"
-					add_colonysize = -1000
+					decolonize = yes
 					if = {
 						limit = { NOT = { owned_by = event_target:atools_unify_target } }
 						# Strip the dead owner's core so the tag cannot be revived onto land
@@ -851,6 +864,13 @@ atools_unify_attempt_effect = {
 					if = {
 						limit = { owned_by = event_target:atools_unify_target }
 						log = "ATOOLS unify Y: DECOLONISE-UNSUPPORTED (engine kept the province)"
+						# LATCH. This is an engine capability, not a per-nation outcome: if it
+						# fails once it will fail for everyone, so record it and stop trying.
+						# The selection limit above then passes over neighbourless nations
+						# entirely instead of feeding them to a route that cannot work.
+						# Cleared on every load (see on_startup) so a change of approach
+						# re-probes rather than staying permanently disabled by an old save.
+						set_global_flag = atools_decolonize_unsupported
 					}
 				}
 			}
