@@ -345,3 +345,62 @@ custom_text_box = {
 	potential = { always = yes }
 	tooltip = ATOOLS_ABSORB_STATUS_TT
 }
+
+# === Tool: Split unstable #1 ================================================
+
+# On/off toggle -> contract flag atools_stab_enabled (frame 2 = on, 1 = off).
+custom_button = {
+	name = atools_toggle_stab
+	potential = { always = yes }
+	trigger = { always = yes }
+	effect = {
+		if = { limit = { has_global_flag = atools_stab_enabled } clr_global_flag = atools_stab_enabled }
+		else = { set_global_flag = atools_stab_enabled }
+	}
+	frame = { number = 2 trigger = { has_global_flag = atools_stab_enabled } }
+	frame = { number = 1 trigger = { always = yes } }
+	tooltip = ATOOLS_STAB_TT
+}
+
+# Interval selector -> contract var atools_stab_interval. Cycles 1 -> 6 -> 12 -> 24 months.
+custom_button = {
+	name = atools_stab_interval_cycle
+	potential = { always = yes }
+	trigger = { always = yes }
+	effect = {
+		1 = {
+			if = {
+				limit = { check_variable = { which = atools_stab_interval value = 1 } NOT = { check_variable = { which = atools_stab_interval value = 6 } } }
+				set_variable = { which = atools_stab_interval value = 6 }
+			}
+			else_if = {
+				limit = { check_variable = { which = atools_stab_interval value = 6 } NOT = { check_variable = { which = atools_stab_interval value = 12 } } }
+				set_variable = { which = atools_stab_interval value = 12 }
+			}
+			else_if = {
+				limit = { check_variable = { which = atools_stab_interval value = 12 } NOT = { check_variable = { which = atools_stab_interval value = 24 } } }
+				set_variable = { which = atools_stab_interval value = 24 }
+			}
+			else = { set_variable = { which = atools_stab_interval value = 1 } }
+		}
+	}
+	tooltip = ATOOLS_STAB_INTERVAL_CYCLE_TT
+}
+
+custom_text_box = {
+	name = atools_stab_status
+	potential = { always = yes }
+	tooltip = ATOOLS_STAB_STATUS_TT
+}
+
+custom_text_box = {
+	name = atools_stab_done
+	potential = { always = yes }
+	tooltip = ATOOLS_STAB_STATUS_TT
+}
+
+custom_text_box = {
+	name = atools_stab_failed
+	potential = { always = yes }
+	tooltip = ATOOLS_STAB_STATUS_TT
+}

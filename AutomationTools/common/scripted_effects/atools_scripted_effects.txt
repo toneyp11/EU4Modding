@@ -829,3 +829,97 @@ atools_unify_effect = {
 	every_country = { limit = { has_country_flag = atools_skip_unify } clr_country_flag = atools_skip_unify }
 	log = "ATOOLS unify: done"
 }
+
+# === Tool: Split unstable #1 ===============================================
+# Each interval, look at the world's most-developed nation and ask whether it is
+# running NEGATIVE stability. If it is, it shatters: every nation it can release is
+# released, and the new subjects are immediately granted independence - the same
+# mechanism the shrink tool uses as its primary route.
+#
+# ORDER MATTERS, and it is the literal reading of the rule: find the #1 FIRST, then
+# test its stability. It is NOT "the largest unstable nation" - filtering candidates
+# by stability during the search would pick a different (and far more frequently
+# firing) target. As written the tool is dormant most of the time and only bites when
+# the nation actually on top is in trouble, so expect the fail counter to climb.
+atools_stab_effect = {
+	log = "ATOOLS stab: start"
+	clr_global_flag = atools_stab_done
+	clr_global_flag = atools_have_stab_top
+
+	# #1 = the EXACT most-developed country (running maximum, the same idiom the shrink
+	# uses). num_of_cities = 2 keeps dead tags out.
+	every_country = {
+		if = {
+			limit = {
+				num_of_cities = 2
+				OR = {
+					NOT = { has_global_flag = atools_have_stab_top }
+					total_development = event_target:atools_stab_top
+				}
+			}
+			save_event_target_as = atools_stab_top
+			set_global_flag = atools_have_stab_top
+		}
+	}
+
+	if = {
+		limit = { has_global_flag = atools_have_stab_top }
+		event_target:atools_stab_top = {
+			if = {
+				limit = {
+					# `stability = 0` reads as ">= 0", so NOT{} is strictly negative.
+					NOT = { stability = 0 }
+					# Same guard the shrink uses: releasing FROM a colonial nation would make
+					# it the overlord of its own vassals while it is itself a subject of its
+					# colonial parent.
+					is_colonial_nation = no
+				}
+				log = "ATOOLS stab A: unstable-top"
+				# Mark the subjects that already existed, so we only free the NEW ones.
+				# Clear THEN set: a tag dead at clear time cannot be reached by the iterator,
+				# so a revived tag can return carrying a stale flag from a past life.
+				every_subject_country = { clr_country_flag = atools_preexisting_sub }
+				every_subject_country = { set_country_flag = atools_preexisting_sub }
+				# Reuses the shrink's two snapshot variables on purpose. EU4 has no
+				# clear_variable so every distinct name persists in the save forever, and this
+				# tool targets the same nation the shrink does - a second pair would double the
+				# footprint for nothing. The two tools run sequentially within one monthly
+				# tick, so the values can never interleave.
+				export_to_variable = { which = atools_td_before value = total_development }
+				release_all_possible_countries = yes
+				export_to_variable = { which = atools_td_after value = total_development }
+				log = "ATOOLS stab B: post-release_all_possible"
+
+				if = {
+					# Did anything actually come loose? Development leaving the nation catches
+					# an INDEPENDENT release (which creates no subject and would otherwise be
+					# invisible); a new subject catches a vassal-style release.
+					limit = {
+						OR = {
+							NOT = { check_variable = { which = atools_td_after which = atools_td_before } }
+							any_subject_country = { NOT = { has_country_flag = atools_preexisting_sub } }
+						}
+					}
+					every_subject_country = {
+						limit = {
+							NOT = { has_country_flag = atools_preexisting_sub }
+							is_colonial_nation = no
+						}
+						grant_independence = yes
+					}
+					log = "ATOOLS stab C: released-ok"
+					1 = { change_variable = { which = atools_stab_count value = 1 } }
+					set_global_flag = atools_stab_done
+				}
+			}
+		}
+	}
+
+	# Nothing happened: the #1 was stable (the common case), colonial, or had nothing
+	# releasable inside it. All three are ordinary outcomes, not faults.
+	if = {
+		limit = { NOT = { has_global_flag = atools_stab_done } }
+		1 = { change_variable = { which = atools_stab_fail_count value = 1 } }
+	}
+	log = "ATOOLS stab: done"
+}

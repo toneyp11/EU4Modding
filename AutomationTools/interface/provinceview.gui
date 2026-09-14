@@ -867,6 +867,56 @@ guiTypes = {
 					maxWidth = 70
 					maxHeight = 24
 				}
+
+				# Row 3, column 2: split an unstable #1.
+				guiButtonType = {
+					name = "atools_toggle_stab"
+					scripted = yes
+					position = { x = 272 y = 272 }
+					quadTextureSprite = "GFX_checkbox"
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "atools_toggle_stab_label"
+					position = { x = 302 y = 275 }
+					font = "vic_18"
+					text = "ATOOLS_STAB_LABEL"
+					maxWidth = 200
+					maxHeight = 24
+				}
+				guiButtonType = {
+					name = "atools_stab_interval_cycle"
+					scripted = yes
+					position = { x = 272 y = 304 }
+					quadTextureSprite = "button_type_8"
+					buttonText = "ATOOLS_STAB_INTERVAL_CYCLE"
+					buttonFont = "vic_18"
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "atools_stab_status"
+					scripted = yes
+					position = { x = 272 y = 346 }
+					font = "vic_18"
+					maxWidth = 88
+					maxHeight = 24
+				}
+				instantTextBoxType = {
+					name = "atools_stab_done"
+					scripted = yes
+					position = { x = 364 y = 346 }
+					font = "vic_18"
+					maxWidth = 70
+					maxHeight = 24
+				}
+				instantTextBoxType = {
+					name = "atools_stab_failed"
+					scripted = yes
+					position = { x = 436 y = 346 }
+					font = "vic_18"
+					maxWidth = 70
+					maxHeight = 24
+				}
 			}
 
 			### Core

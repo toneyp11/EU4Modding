@@ -103,7 +103,28 @@ candidates before bumping `atools_unify_fail_count`. The inner
 `any_neighbor_province` test, so a province that qualified can never fail to produce
 a receiver — the mismatch that wedged the shrink three times.
 
-## Read-outs (uniform across all five tools)
+## Tool: Split unstable #1 — WORKING
+
+Each interval, find the world's most-developed nation and test it for NEGATIVE
+stability (`NOT = { stability = 0 }` — `stability = N` reads as ">= N", so this is
+strictly below zero; 76 vanilla uses of the idiom). If it is unstable it shatters:
+`release_all_possible_countries` followed by `grant_independence` on the newly
+created subjects only — the same mechanism the shrink tool uses as its primary route.
+
+**Order matters and is the literal rule:** find the #1 *first*, then test stability.
+This is NOT "the largest unstable nation" — filtering candidates by stability during
+the search picks a different and far more frequently firing target. As written the
+tool is dormant whenever the leader is stable, so its fail counter climbing is the
+normal state, not a fault.
+
+Reuses the shrink's `atools_td_before` / `atools_td_after` snapshot variables
+deliberately: EU4 has no `clear_variable`, so every distinct name persists in the save
+forever, and this tool targets the same nation. The two run sequentially inside one
+monthly tick, so the values cannot interleave. It is dispatched AFTER the shrink, so
+if the shrink already released from this nation this month there is simply nothing
+left to free and this records a no-op rather than double-dipping.
+
+## Read-outs (uniform across all six tools)
 
 Every tool reports the same trio in the panel: **interval / done / fail**, backed by
 `atools_<tool>_interval`, `atools_<tool>_count` and `atools_<tool>_fail_count` on the hub.
