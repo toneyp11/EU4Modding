@@ -108,8 +108,28 @@ Route 2 fixes it: a coastal province's `any_neighbor_province` includes the adja
 SEA tiles (vanilla explicitly writes `is_sea = no` to exclude them, which proves they
 are returned), and those sea tiles have their own coastal neighbours. Walking
 **land → sea → land** is a real across-the-water adjacency built purely from engine
-primitives, so it holds on any map — no province ids, areas or regions. Route 1 (direct
-land border) is tried first; route 2 only runs if it produced nothing.
+primitives, so it holds on any map — no province ids, areas or regions.
+
+The search **widens one sea tile at a time** — hop 1, then 2, up to 6 — and stops the
+moment a nation is found. Route 1 (direct land border) is tried first, so the normal
+path costs nothing extra.
+
+**Why 6 and not unlimited:** EU4 script has no loops, and a scripted effect cannot call
+itself (effects are inlined at parse time, so self-reference expands forever). The
+levels are therefore unrolled by a generator and 6 is a hard ceiling, not a preference.
+It is a very long crossing — Iceland reaches Scotland or Norway in one hop.
+
+**It is a GUIDED walk, not a random one.** At each step the limit asserts the remaining
+path still exists (*"this sea tile has a sea neighbour that has a sea neighbour that
+touches foreign land"*), so it can never wander into open ocean and dead-end while a
+real route was available. A plain random walk would fail intermittently for no visible
+reason. Each limit is character-identical to the matching clause of the test that
+selected the previous step.
+
+**Cost:** an unmatched test at depth N explores the sea graph to depth N, which is
+exponential in N. The deep levels are only affordable *because* they are gated behind
+the shallow ones failing — do not hoist them out of their guards. Traces are
+`unify B2`…`unify B7`, one per hop level.
 
 The country-scope pre-filter for route 2 cannot exclude the island's own far coast —
 a country-scope limit has no way to refer to itself — so an island whose sea tiles only

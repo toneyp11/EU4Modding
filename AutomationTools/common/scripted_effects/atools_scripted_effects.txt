@@ -831,9 +831,29 @@ atools_unify_attempt_effect = {
 				}
 			}
 
-			# ROUTE 2 (islands): nothing touches foreign land, so hop one sea tile.
-			# land -> sea -> land. Each limit is CHARACTER-IDENTICAL to the corresponding
-			# clause of the test above it, so every step that qualifies has a next step.
+			# ROUTE 2 (islands and anything else cut off from foreign land): cross open water,
+			# widening the search ONE sea tile at a time and stopping the moment somebody is
+			# found. Hop 1 is a single sea tile between the two coasts, hop 2 crosses two open
+			# sea tiles, and so on.
+			#
+			# Why it is unrolled rather than looped: EU4 script has no loops, and a scripted
+			# effect cannot call ITSELF (effects are inlined at parse time, so self-reference
+			# expands forever). 6 hops is therefore a hard ceiling, not a preference. It is a
+			# very long ocean crossing - Iceland reaches Scotland or Norway in one or two - and
+			# each level only runs when every shorter one found nobody, so the normal cost is
+			# one hop.
+			#
+			# This is a GUIDED walk, not a random one. At every step the limit asserts that the
+			# remaining path still exists ("this sea tile has a sea neighbour that has a sea
+			# neighbour that touches foreign land"), so the walk can never wander into open
+			# ocean and dead-end while a real route was available. Each limit is
+			# character-identical to the matching clause of the test that selected the previous
+			# step - the discipline that the shrink needed three attempts to learn.
+			#
+			# Cost note: an unmatched test at depth N explores the sea graph to depth N, so the
+			# deep levels are only affordable BECAUSE they are gated behind the shallow ones
+			# failing. Do not hoist these out of their guards.
+			# --- 1 sea tile between us and the nearest other nation ---
 			if = {
 				limit = { NOT = { has_global_flag = atools_unify_done } }
 				random_owned_province = {
@@ -847,7 +867,7 @@ atools_unify_attempt_effect = {
 							}
 						}
 					}
-					log = "ATOOLS unify B2: province-picked (sea hop)"
+					log = "ATOOLS unify B2: province-picked (sea hop 1)"
 					random_neighbor_province = {
 						limit = {
 							is_sea = yes
@@ -864,6 +884,491 @@ atools_unify_attempt_effect = {
 							owner = {
 								save_event_target_as = atools_unify_receiver
 								set_global_flag = atools_have_unify_receiver
+							}
+						}
+					}
+					if = {
+						limit = { has_global_flag = atools_have_unify_receiver }
+						atools_unify_cede_effect = yes
+					}
+				}
+			}
+			# --- 2 sea tiles between us and the nearest other nation ---
+			if = {
+				limit = { NOT = { has_global_flag = atools_unify_done } }
+				random_owned_province = {
+					limit = {
+						is_city = yes
+						any_neighbor_province = {
+							is_sea = yes
+							any_neighbor_province = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_city = yes
+									NOT = { owned_by = event_target:atools_unify_target }
+								}
+							}
+						}
+					}
+					log = "ATOOLS unify B3: province-picked (sea hop 2)"
+					random_neighbor_province = {
+						limit = {
+							is_sea = yes
+							any_neighbor_province = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_city = yes
+									NOT = { owned_by = event_target:atools_unify_target }
+								}
+							}
+						}
+						random_neighbor_province = {
+							limit = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_city = yes
+									NOT = { owned_by = event_target:atools_unify_target }
+								}
+							}
+							random_neighbor_province = {
+								limit = {
+									is_city = yes
+									NOT = { owned_by = event_target:atools_unify_target }
+								}
+								owner = {
+									save_event_target_as = atools_unify_receiver
+									set_global_flag = atools_have_unify_receiver
+								}
+							}
+						}
+					}
+					if = {
+						limit = { has_global_flag = atools_have_unify_receiver }
+						atools_unify_cede_effect = yes
+					}
+				}
+			}
+			# --- 3 sea tiles between us and the nearest other nation ---
+			if = {
+				limit = { NOT = { has_global_flag = atools_unify_done } }
+				random_owned_province = {
+					limit = {
+						is_city = yes
+						any_neighbor_province = {
+							is_sea = yes
+							any_neighbor_province = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_city = yes
+										NOT = { owned_by = event_target:atools_unify_target }
+									}
+								}
+							}
+						}
+					}
+					log = "ATOOLS unify B4: province-picked (sea hop 3)"
+					random_neighbor_province = {
+						limit = {
+							is_sea = yes
+							any_neighbor_province = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_city = yes
+										NOT = { owned_by = event_target:atools_unify_target }
+									}
+								}
+							}
+						}
+						random_neighbor_province = {
+							limit = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_city = yes
+										NOT = { owned_by = event_target:atools_unify_target }
+									}
+								}
+							}
+							random_neighbor_province = {
+								limit = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_city = yes
+										NOT = { owned_by = event_target:atools_unify_target }
+									}
+								}
+								random_neighbor_province = {
+									limit = {
+										is_city = yes
+										NOT = { owned_by = event_target:atools_unify_target }
+									}
+									owner = {
+										save_event_target_as = atools_unify_receiver
+										set_global_flag = atools_have_unify_receiver
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = { has_global_flag = atools_have_unify_receiver }
+						atools_unify_cede_effect = yes
+					}
+				}
+			}
+			# --- 4 sea tiles between us and the nearest other nation ---
+			if = {
+				limit = { NOT = { has_global_flag = atools_unify_done } }
+				random_owned_province = {
+					limit = {
+						is_city = yes
+						any_neighbor_province = {
+							is_sea = yes
+							any_neighbor_province = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_city = yes
+											NOT = { owned_by = event_target:atools_unify_target }
+										}
+									}
+								}
+							}
+						}
+					}
+					log = "ATOOLS unify B5: province-picked (sea hop 4)"
+					random_neighbor_province = {
+						limit = {
+							is_sea = yes
+							any_neighbor_province = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_city = yes
+											NOT = { owned_by = event_target:atools_unify_target }
+										}
+									}
+								}
+							}
+						}
+						random_neighbor_province = {
+							limit = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_city = yes
+											NOT = { owned_by = event_target:atools_unify_target }
+										}
+									}
+								}
+							}
+							random_neighbor_province = {
+								limit = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_city = yes
+											NOT = { owned_by = event_target:atools_unify_target }
+										}
+									}
+								}
+								random_neighbor_province = {
+									limit = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_city = yes
+											NOT = { owned_by = event_target:atools_unify_target }
+										}
+									}
+									random_neighbor_province = {
+										limit = {
+											is_city = yes
+											NOT = { owned_by = event_target:atools_unify_target }
+										}
+										owner = {
+											save_event_target_as = atools_unify_receiver
+											set_global_flag = atools_have_unify_receiver
+										}
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = { has_global_flag = atools_have_unify_receiver }
+						atools_unify_cede_effect = yes
+					}
+				}
+			}
+			# --- 5 sea tiles between us and the nearest other nation ---
+			if = {
+				limit = { NOT = { has_global_flag = atools_unify_done } }
+				random_owned_province = {
+					limit = {
+						is_city = yes
+						any_neighbor_province = {
+							is_sea = yes
+							any_neighbor_province = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_city = yes
+												NOT = { owned_by = event_target:atools_unify_target }
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					log = "ATOOLS unify B6: province-picked (sea hop 5)"
+					random_neighbor_province = {
+						limit = {
+							is_sea = yes
+							any_neighbor_province = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_city = yes
+												NOT = { owned_by = event_target:atools_unify_target }
+											}
+										}
+									}
+								}
+							}
+						}
+						random_neighbor_province = {
+							limit = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_city = yes
+												NOT = { owned_by = event_target:atools_unify_target }
+											}
+										}
+									}
+								}
+							}
+							random_neighbor_province = {
+								limit = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_city = yes
+												NOT = { owned_by = event_target:atools_unify_target }
+											}
+										}
+									}
+								}
+								random_neighbor_province = {
+									limit = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_city = yes
+												NOT = { owned_by = event_target:atools_unify_target }
+											}
+										}
+									}
+									random_neighbor_province = {
+										limit = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_city = yes
+												NOT = { owned_by = event_target:atools_unify_target }
+											}
+										}
+										random_neighbor_province = {
+											limit = {
+												is_city = yes
+												NOT = { owned_by = event_target:atools_unify_target }
+											}
+											owner = {
+												save_event_target_as = atools_unify_receiver
+												set_global_flag = atools_have_unify_receiver
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = { has_global_flag = atools_have_unify_receiver }
+						atools_unify_cede_effect = yes
+					}
+				}
+			}
+			# --- 6 sea tiles between us and the nearest other nation ---
+			if = {
+				limit = { NOT = { has_global_flag = atools_unify_done } }
+				random_owned_province = {
+					limit = {
+						is_city = yes
+						any_neighbor_province = {
+							is_sea = yes
+							any_neighbor_province = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_sea = yes
+												any_neighbor_province = {
+													is_city = yes
+													NOT = { owned_by = event_target:atools_unify_target }
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					log = "ATOOLS unify B7: province-picked (sea hop 6)"
+					random_neighbor_province = {
+						limit = {
+							is_sea = yes
+							any_neighbor_province = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_sea = yes
+												any_neighbor_province = {
+													is_city = yes
+													NOT = { owned_by = event_target:atools_unify_target }
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+						random_neighbor_province = {
+							limit = {
+								is_sea = yes
+								any_neighbor_province = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_sea = yes
+												any_neighbor_province = {
+													is_city = yes
+													NOT = { owned_by = event_target:atools_unify_target }
+												}
+											}
+										}
+									}
+								}
+							}
+							random_neighbor_province = {
+								limit = {
+									is_sea = yes
+									any_neighbor_province = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_sea = yes
+												any_neighbor_province = {
+													is_city = yes
+													NOT = { owned_by = event_target:atools_unify_target }
+												}
+											}
+										}
+									}
+								}
+								random_neighbor_province = {
+									limit = {
+										is_sea = yes
+										any_neighbor_province = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_sea = yes
+												any_neighbor_province = {
+													is_city = yes
+													NOT = { owned_by = event_target:atools_unify_target }
+												}
+											}
+										}
+									}
+									random_neighbor_province = {
+										limit = {
+											is_sea = yes
+											any_neighbor_province = {
+												is_sea = yes
+												any_neighbor_province = {
+													is_city = yes
+													NOT = { owned_by = event_target:atools_unify_target }
+												}
+											}
+										}
+										random_neighbor_province = {
+											limit = {
+												is_sea = yes
+												any_neighbor_province = {
+													is_city = yes
+													NOT = { owned_by = event_target:atools_unify_target }
+												}
+											}
+											random_neighbor_province = {
+												limit = {
+													is_city = yes
+													NOT = { owned_by = event_target:atools_unify_target }
+												}
+												owner = {
+													save_event_target_as = atools_unify_receiver
+													set_global_flag = atools_have_unify_receiver
+												}
+											}
+										}
+									}
+								}
 							}
 						}
 					}
