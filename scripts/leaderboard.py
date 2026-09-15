@@ -23,6 +23,12 @@ SCORING
     base tax/production/manpower, the same number the mod's own tools rank on.
     Autonomy-adjusted `development` is recorded too but not scored, because a large
     colonial realm reads as much smaller under it.
+
+    COLONIAL nations are folded into their master's score - they are an extension of
+    it, not nations in their own right. Vassals, marches and personal unions are NOT:
+    those are real nations and keep their own entry. A colonial nation that won its
+    independence also keeps its own entry, even though it still carries a
+    colonial_parent field pointing at the master it broke away from.
 """
 from __future__ import annotations
 import io, json, os, re, sys, glob, argparse, datetime, zipfile
@@ -184,9 +190,11 @@ def cmd_show(args) -> None:
 
     agg: dict[str, dict] = {}
     for r in runs:
-        # Credit every subject's development to the sovereign at the top of its chain.
-        # A colonial nation holding half a continent is its master's achievement, so
-        # the board ranks empires rather than the pieces they are made of.
+        # Credit COLONIAL nations' development to their master. A colonial nation
+        # holding half a continent is its master's achievement and has no independent
+        # existence, so the board ranks the colonial empire as one thing. Other
+        # subjects - vassals, marches, personal unions - are real nations with their
+        # own history and keep their own entry.
         by_tag = {n["tag"]: n for n in r["nations"]}
 
         def sovereign(n: dict) -> dict:
@@ -236,7 +244,7 @@ def cmd_show(args) -> None:
     print(f"\nALL-TIME LEADERBOARD   ({len(runs)} run{'s' if len(runs) != 1 else ''} recorded, "
           f"{len(agg)} nations seen)")
     print("score = total development summed across every run the nation survived\n")
-    print("subjects - colonial nations, vassals - are credited to their overlord\n")
+    print("COLONIAL nations are credited to their overlord; vassals and unions stand alone\n")
     print(f"  {'#':>3}  {'nation':<24} {'score':>10} {'runs':>5} {'best':>8} {'avg':>8} {'subj':>6}")
     print("  " + "-" * 73)
     for i, a in enumerate(rows, 1):
