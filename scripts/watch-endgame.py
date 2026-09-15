@@ -64,6 +64,49 @@ def stamp() -> str:
     return datetime.datetime.now().strftime("%H:%M:%S")
 
 
+# A new game is a save from an era far earlier than the run we last recorded. 100 years
+# is the discriminator: autosave rotation spans a decade or so of the SAME run, while a
+# fresh game starts ~380 years before an 1821 finish. Anything in between does not occur.
+NEW_GAME_GAP_YEARS = 100
+
+
+def store_state() -> tuple[bool, int]:
+    """(armed, year of the last recorded run)."""
+    if not os.path.exists(STORE):
+        return True, 0
+    try:
+        with open(STORE, encoding="utf-8") as f:
+            db = json.load(f)
+        runs = db.get("runs", [])
+        last = int(runs[-1]["date"].split(".")[0]) if runs else 0
+        return bool(db.get("armed", True)), last
+    except (json.JSONDecodeError, OSError, ValueError, KeyError):
+        return True, 0
+
+
+def rearm_if_new_game(end: tuple[int, int, int]) -> None:
+    """Re-arm once a genuinely new game appears.
+
+    Needed because campaign_id is NOT stable: EU4 issues a new one when a save is
+    reloaded, so it cannot be trusted to tell "the run I already recorded" from "a new
+    run". Recording disarms; only a save from a much earlier era re-arms."""
+    armed, last_year = store_state()
+    if armed or not last_year:
+        return
+    for path in glob.glob(os.path.join(SAVE_DIR, "*.eu4")):
+        try:
+            date, _ = header(path)
+        except (OSError, SystemExit):
+            continue
+        y = as_tuple(date)[0]
+        if y and y <= last_year - NEW_GAME_GAP_YEARS:
+            print(f"[{stamp()}] new game detected ({os.path.basename(path)} at {date}, "
+                  f"last recorded run ended {last_year}) - re-arming.")
+            subprocess.run([sys.executable, os.path.join(HERE, "leaderboard.py"), "rearm"],
+                           capture_output=True, text=True, creationflags=NO_WINDOW)
+            return
+
+
 def sweep(end: tuple[int, int, int], verbose: bool) -> int:
     """Record one save per campaign: the EARLIEST one at or after the end date.
 
@@ -71,6 +114,7 @@ def sweep(end: tuple[int, int, int], verbose: bool) -> int:
     usually holds several rotated autosaves - taking the newest would record whatever
     the game had drifted to by the time this happened to look, which for a session
     already running past 1821 could be decades of extra play."""
+    rearm_if_new_game(end)
     done = recorded_campaigns()
     eligible: dict[str, tuple[tuple[int, int, int], str, str]] = {}
     for path in glob.glob(os.path.join(SAVE_DIR, "*.eu4")):

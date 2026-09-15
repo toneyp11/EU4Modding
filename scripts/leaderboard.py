@@ -60,10 +60,13 @@ def read_save(path: str) -> str:
 
 
 def header(path: str) -> tuple[str, str]:
-    """(date, campaign_id) read from the save header. campaign_id is a per-GAME uuid
-    that survives reloads and autosave rotation - the only reliable way to record one
-    run exactly once, since every autosave after 1821 would otherwise look like a new
-    finished game."""
+    """(date, campaign_id) read from the save header.
+
+    campaign_id groups the rotated autosaves of one sitting, which is what stops every
+    autosave after 1821 looking like another finished game. It does NOT survive a
+    reload, though - EU4 issues a fresh one, observed directly when a crash-and-reload
+    turned campaign 31af1474 into b7c5c58f mid-run - so it cannot be the only guard.
+    The armed latch in leaderboard.py is what actually enforces one record per run."""
     s = read_save(path)[:8000]
     d = re.search(r"^date=([0-9.]+)", s, re.M)
     c = re.search(r'^campaign_id="([^"]*)"', s, re.M)
@@ -132,6 +135,7 @@ def load() -> dict:
         db = json.load(f)
     db.setdefault("runs", [])
     db.setdefault("ignored", [])          # campaigns deliberately kept off the board
+    db.setdefault("armed", True)          # False once a run is recorded, until a new game
     return db
 
 
@@ -155,6 +159,16 @@ def cmd_record(args) -> None:
     run_id = f"{date}#{os.path.basename(path)}"
     if campaign and campaign in db["ignored"] and not args.force:
         sys.exit(f"campaign {campaign[:8]} is on the ignore list - not recording.")
+    # THE ARMED LATCH. campaign_id is NOT stable for a run: EU4 issues a new one when a
+    # save is reloaded, so a crash-and-reload past the end date would otherwise look
+    # like a second finished game and record the same run twice. Observed directly -
+    # 1720 and 1725 shared campaign 31af1474, the 1730 save after a reload had
+    # b7c5c58f. So recording also disarms, and only a genuinely NEW game re-arms
+    # (see rearm, which the watcher calls when it sees a save from a much earlier era).
+    if not db.get("armed", True) and not args.force:
+        last = db["runs"][-1]["date"] if db["runs"] else "?"
+        sys.exit(f"already recorded a run ending {last}, and no new game has started since. "
+                 f"Use --force to record anyway.")
     # Dedupe on CAMPAIGN, not on date+filename: every autosave after the end date
     # belongs to the same finished game and must not each count as a separate run.
     if campaign and any(r.get("campaign") == campaign for r in db["runs"]) and not args.force:
@@ -173,6 +187,7 @@ def cmd_record(args) -> None:
         "label": args.label or "",
         "nations": nations,
     })
+    db["armed"] = False
     save(db)
     nations.sort(key=lambda n: -n["raw"])
     print(f"recorded run {len(db['runs'])}: {date} from {os.path.basename(path)}"
@@ -290,11 +305,27 @@ def cmd_ignore(args) -> None:
         print(f"  also removed {before - len(db['runs'])} already-recorded run(s) for it")
 
 
+def cmd_rearm(args) -> None:
+    """Allow the next finished run to be recorded again.
+
+    Called by the watcher when it sees a save from an era far earlier than the last
+    recorded run - i.e. a genuinely new game rather than another rotated autosave of
+    the one just recorded. Safe to run by hand if a record was undone."""
+    db = load()
+    if db.get("armed", True):
+        print("already armed - the next finished run will be recorded")
+        return
+    db["armed"] = True
+    save(db)
+    print("re-armed - the next run to reach the end date will be recorded")
+
+
 def cmd_undo(args) -> None:
     db = load()
     if not db["runs"]:
         sys.exit("nothing to undo")
     r = db["runs"].pop()
+    db["armed"] = True          # undoing a record must make it recordable again
     save(db)
     print(f"removed run {r['run_id']}  ({len(db['runs'])} remaining)")
 
@@ -316,6 +347,7 @@ def main() -> None:
     p.set_defaults(func=cmd_show)
 
     sub.add_parser("runs", help="list recorded runs").set_defaults(func=cmd_runs)
+    sub.add_parser("rearm", help="allow the next finished run to be recorded").set_defaults(func=cmd_rearm)
 
     p = sub.add_parser("ignore", help="keep a campaign off the board for good")
     p.add_argument("save", nargs="?", help="save identifying the campaign (default: newest)")
