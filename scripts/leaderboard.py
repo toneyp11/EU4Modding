@@ -192,11 +192,21 @@ def cmd_show(args) -> None:
         def sovereign(n: dict) -> dict:
             seen, cur = set(), n
             while True:
-                up = cur.get("overlord") or cur.get("parent") or ""
-                # Stop at: no master; a master that did not survive (a dangling
-                # colonial_parent, which this save format really does contain); or a
-                # cycle, which overlord graphs in these churned saves really do form.
-                if not up or up not in by_tag or up in seen:
+                # COLONIAL subjects only. Two conditions, and both matter:
+                #   colonial_parent  -> it is a colonial nation, not a vassal, march or
+                #                       personal union. Those stay their own entry.
+                #   overlord         -> it is STILL a subject. A colonial nation that won
+                #                       its independence keeps colonial_parent forever
+                #                       (that field outlives the relationship - it is the
+                #                       same stale pointer that crashed the 1879 game), so
+                #                       without this check a free nation would still be
+                #                       credited to a master it broke away from.
+                if not (cur.get("parent") and cur.get("overlord")):
+                    return cur
+                up = cur["overlord"]
+                # Stop also at a master that did not survive, and at a cycle - overlord
+                # graphs in these churned saves really do form both.
+                if up not in by_tag or up in seen:
                     return cur
                 seen.add(cur["tag"])
                 cur = by_tag[up]
