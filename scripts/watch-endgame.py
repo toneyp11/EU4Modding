@@ -31,6 +31,12 @@ SAVE_DIR = (r"C:/Users/isaac/OneDrive/Documents/Paradox Interactive"
 sys.path.insert(0, HERE)
 from leaderboard import header  # noqa: E402  (same folder, shared save parsing)
 
+# Windows pops a console window for every console program a subprocess starts, even
+# when the parent is pythonw with no window of its own. This watcher shells out to
+# tasklist on every poll, so without this flag it flashes a cmd prompt at the user
+# once or twice a minute, forever. CREATE_NO_WINDOW suppresses it.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+
 
 def as_tuple(d: str) -> tuple[int, int, int]:
     parts = (d.split(".") + ["1", "1"])[:3]
@@ -87,14 +93,16 @@ def sweep(end: tuple[int, int, int], verbose: bool) -> int:
     for _, path, date in eligible.values():
         print(f"\n[{stamp()}] END DATE REACHED - {os.path.basename(path)} at {date}")
         r = subprocess.run([sys.executable, os.path.join(HERE, "leaderboard.py"),
-                            "record", path], capture_output=True, text=True)
+                            "record", path], capture_output=True, text=True,
+                           creationflags=NO_WINDOW)
         sys.stdout.write(r.stdout)
         if r.returncode != 0:
             sys.stderr.write(r.stderr)
         else:
             hits += 1
             sub = subprocess.run([sys.executable, os.path.join(HERE, "leaderboard.py"),
-                                  "show", "-n", "10"], capture_output=True, text=True)
+                                  "show", "-n", "10"], capture_output=True, text=True,
+                                 creationflags=NO_WINDOW)
             sys.stdout.write(sub.stdout)
     return hits
 
@@ -104,7 +112,8 @@ def game_running() -> bool:
     this runs unattended at logon and must not break because a package is missing."""
     try:
         out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq eu4.exe", "/NH"],
-                             capture_output=True, text=True, timeout=15)
+                             capture_output=True, text=True, timeout=15,
+                             creationflags=NO_WINDOW)
         return "eu4.exe" in out.stdout.lower()
     except (OSError, subprocess.SubprocessError):
         return True          # can't tell -> assume yes, so we never stop recording
