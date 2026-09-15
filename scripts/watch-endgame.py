@@ -118,6 +118,10 @@ def sweep(override_end: str | None, verbose: bool) -> int:
         else:
             hits += 1
             sys.stdout.write(lb("--profile", slug, "show", "-n", "10").stdout)
+            # Refresh the page so it is current the next time it is opened. The data is
+            # baked into the HTML (a file:// page cannot read a sibling .json), so it
+            # has to be rewritten rather than just re-read.
+            lb("html", "--quiet")
     return hits
 
 

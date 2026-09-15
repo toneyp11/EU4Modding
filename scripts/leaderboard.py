@@ -370,6 +370,40 @@ def cmd_profiles(args) -> None:
         print(f"      mods: {', '.join(db['mods']) or 'none (vanilla)'}")
 
 
+def cmd_html(args) -> None:
+    """Write a standalone page with the data baked in.
+
+    Baked in rather than fetched: a file:// page cannot read a sibling .json (the
+    browser blocks it as a cross-origin request), so a page that loaded the store at
+    runtime would silently show nothing. Regenerating is cheap and the watcher does it
+    automatically after every recorded run, so the page is current whenever it opens."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _html_tmpl import PAGE
+
+    profs = all_profiles()
+    if not profs:
+        sys.exit("no leaderboards yet - nothing to render")
+    payload = {"profiles": []}
+    for db in profs:
+        rows = aggregate(db["runs"])
+        runs = []
+        for i, r in enumerate(db["runs"], 1):
+            top = max(r["nations"], key=lambda n: n["raw"])
+            runs.append(dict(n=i, date=r["date"], winner=top["tag"],
+                             winner_dev=top["raw"], nations=len(r["nations"]),
+                             total=sum(x["raw"] for x in r["nations"])))
+        payload["profiles"].append(dict(slug=db["slug"], mods=db["mods"],
+                                        end_date=db["end_date"], rows=rows, runs=runs))
+    out = args.out or os.path.join(ROOT, "leaderboard.html")
+    html = (PAGE.replace("__DATA__", json.dumps(payload))
+                .replace("__STAMP__", datetime.datetime.now().strftime("%Y-%m-%d %H:%M")))
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(html)
+    if not args.quiet:
+        print(f"wrote {out}  ({len(profs)} profile(s), "
+              f"{sum(len(p['runs']) for p in payload['profiles'])} run(s))")
+
+
 def cmd_setend(args) -> None:
     db = resolve(args)
     old = db["end_date"]
@@ -444,6 +478,11 @@ def main() -> None:
     p.set_defaults(func=cmd_show)
 
     sub.add_parser("profiles", help="list every board").set_defaults(func=cmd_profiles)
+
+    p = sub.add_parser("html", help="write leaderboard.html")
+    p.add_argument("--out", help="output path (default: leaderboard.html in the repo)")
+    p.add_argument("--quiet", action="store_true")
+    p.set_defaults(func=cmd_html)
 
     p = sub.add_parser("setend", help="set this profile's end date")
     p.add_argument("date", help="e.g. 2000.1.1")

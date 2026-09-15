@@ -136,7 +136,10 @@ several things per run.
   all-time nation leaderboards, **one per mod setup**. A run is filed under the mods named
   in its own save, so vanilla, AutomationTools and a total conversion never share a board;
   each profile lives in `leaderboards/<slug>.json` with its **own end date** (`setend
-  2000.1.1`). `show --all` prints every board. **This has to be a script: EU4 mods cannot
+  2000.1.1`). `show --all` prints every board. `html` writes
+  `leaderboard.html` - a standalone page with the data baked in, since a `file://` page
+  cannot read a sibling `.json`; the watcher regenerates it after every recorded run, so
+  it is current whenever you open it. **This has to be a script: EU4 mods cannot
   write files, and `log` must never carry a `.GetValue`/`.GetName`, so the mod can neither
   emit nor store the data.** Scores on `raw_development` summed across runs, with colonial
   nations credited to their overlord (vassals and unions stand alone).
