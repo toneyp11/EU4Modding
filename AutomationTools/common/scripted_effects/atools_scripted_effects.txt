@@ -964,46 +964,71 @@ atools_unify_attempt_effect = {
 	# There is deliberately NO "must have somewhere to give it to" pre-filter. Every
 	# nation is actionable: one with neighbours cedes to one of them, one with none has
 	# its land released instead.
+	# EFFECTIVE DEVELOPMENT = a nation's own, PLUS every colonial nation still subject
+	# to it. A colonial empire is the master's strength even though none of it sits in
+	# the master's own development figure, and ranking on own development alone produces
+	# absurd targets: measured at 1695, Great Britain was the WEAKEST nation in the world
+	# on 15 development while controlling 1,286 development of colonies, and was being
+	# shrunk every interval because of it.
+	#
+	# The comparison has to happen inside ONE scope. `check_variable` has no `who` form
+	# anywhere in vanilla, so a variable cannot be read across scopes - but
+	# `export_to_variable = { ... who = X }` reads a game VALUE from another scope into
+	# the current one, and `change_variable = { which = A which = B }` adds one local
+	# variable to another (both are used in vanilla). So each candidate computes both its
+	# own effective development and the incumbent's, in its own scope, and compares them
+	# there. Cost is one pass plus the incumbent's colonial nations per candidate, which
+	# is a handful.
 	every_country = {
+		limit = {
+			# COLONIAL NATIONS ARE NOT INDEPENDENT NATIONS. They are an extension of their
+			# overlord and are skipped here entirely, losing land only when their MASTER is
+			# the weakest nation in the world (see route 3 below). Targeting one directly
+			# is unwinnable: its parent refills it continuously, because vanilla hands the
+			# parent's every new colony in that region straight to it.
+			is_colonial_nation = no
+			any_owned_province = { always = yes }
+			OR = {
+				NOT = { has_global_flag = atools_decolonize_unsupported }
+				any_neighbor_country = { always = yes }
+			}
+			NOT = { has_country_flag = atools_skip_unify }
+		}
+		save_event_target_as = atools_dev_cand
+		export_to_variable = { which = atools_eff_dev value = total_development }
+		every_subject_country = {
+			limit = { is_colonial_nation = yes }
+			save_event_target_as = atools_dev_sub
+			event_target:atools_dev_cand = {
+				export_to_variable = { which = atools_dev_tmp value = total_development who = event_target:atools_dev_sub }
+				change_variable = { which = atools_eff_dev which = atools_dev_tmp }
+			}
+		}
+		# The incumbent's effective development, computed INTO THIS candidate's scope so
+		# the running-minimum test below is a plain local comparison.
 		if = {
-			limit = {
-				# COLONIAL NATIONS ARE NOT INDEPENDENT NATIONS. They are an extension of their
-				# overlord and are skipped here entirely, losing land only when their MASTER is
-				# the weakest nation in the world (see route 3 below).
-				#
-				# Without this they are a permanent, unwinnable target. A colonial nation is
-				# continuously refilled by its parent: every province the parent colonises in
-				# that colonial region is handed to it automatically by vanilla EU4. Measured on
-				# the Thirteen Colonies, the weakest nation in the world for 10 straight years -
-				# 1675-1680 it lost provinces 926 and 2539 to the land-release route, then over
-				# 1680-1685 it gained 928 and 2533 fresh from GBR and 2539 BACK again after GBR
-				# recolonised the very tile we had just cleared. Net effect: 9 -> 8 -> 11
-				# provinces while being targeted every single interval. The tool cannot win that
-				# race, and the structural cases only get worse - a colonial nation holding all
-				# of Australia is guaranteed to sit at the bottom of the ranking forever.
-				is_colonial_nation = no
-				# `any_owned_province`, NOT `num_of_cities = 1`. num_of_cities counts CITIES, so
-				# a nation holding only unsettled COLONIES reports zero and vanishes from this
-				# iterator altogether - not skipped, never considered, leaving no trace in the
-				# log. Portugal hit this the moment its single city was taken.
-				any_owned_province = { always = yes }
-				# A nation with no neighbour is only actionable while the land-release route is
-				# believed to work. The probe in route 2 latches atools_decolonize_unsupported
-				# the first time the engine refuses, and such nations are then passed over rather
-				# than consuming a rung of the ladder every interval.
-				OR = {
-					NOT = { has_global_flag = atools_decolonize_unsupported }
-					any_neighbor_country = { always = yes }
-				}
-				NOT = { has_country_flag = atools_skip_unify }
-				OR = {
-					NOT = { has_global_flag = atools_have_unify_target }
-					NOT = { total_development = event_target:atools_unify_target }
+			limit = { has_global_flag = atools_have_unify_target }
+			export_to_variable = { which = atools_best_dev value = total_development who = event_target:atools_unify_target }
+			event_target:atools_unify_target = {
+				every_subject_country = {
+					limit = { is_colonial_nation = yes }
+					save_event_target_as = atools_dev_sub
+					event_target:atools_dev_cand = {
+						export_to_variable = { which = atools_dev_tmp value = total_development who = event_target:atools_dev_sub }
+						change_variable = { which = atools_best_dev which = atools_dev_tmp }
+					}
 				}
 			}
-			# TWO names for the same nation on purpose. atools_unify_target is what the take
-			# step acts on and gets RE-POINTED at a colonial nation by route 3; the skip flag
-			# must still land on the nation the running minimum actually chose.
+		}
+		# Running MINIMUM: check_variable is ">=", so NOT{} is strictly smaller and the
+		# first candidate seeds it. Same shape as before, on effective development.
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_global_flag = atools_have_unify_target }
+					NOT = { check_variable = { which = atools_eff_dev which = atools_best_dev } }
+				}
+			}
 			save_event_target_as = atools_unify_target
 			save_event_target_as = atools_unify_weakest
 			set_global_flag = atools_have_unify_target

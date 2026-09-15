@@ -42,6 +42,12 @@
 #   atools_absorb_months    absorb tick's elapsed-month counter (hub var)
 #   atools_unify_months     unify tick's elapsed-month counter (hub var)
 #   atools_stab_months      stability tick's elapsed-month counter (hub var)
+#
+#   COUNTRY variables written by the unify tool's weakest-nation search:
+#     atools_eff_dev / atools_best_dev / atools_dev_tmp - effective development
+#     (own + colonial nations) for the candidate and the incumbent. EU4 has no
+#     clear_variable, so these persist on every country that has ever been a
+#     candidate; three floats each, measured as negligible in the save-bloat audit.
 #   atools_have_top / atools_have_receiver : per-run guards inside the shrink effect
 #   event targets: atools_top_nation, atools_receiver, atools_unify_target,
 #                  atools_unify_receiver
