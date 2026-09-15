@@ -140,6 +140,223 @@
      "parent": "SPA"
     }
    ]
+  },
+  {
+   "run_id": "1821.1.3#Observer1821_01_03.eu4",
+   "campaign": "67147ef1-d6d9-4154-b614-4c0a5cb59599",
+   "date": "1821.1.3",
+   "source": "Observer1821_01_03.eu4",
+   "recorded": "2026-09-15T15:47:07",
+   "label": "",
+   "nations": [
+    {
+     "tag": "GBR",
+     "name": "",
+     "raw": 3302.0,
+     "dev": 3278.0,
+     "provinces": 260,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "PLC",
+     "name": "",
+     "raw": 5130.0,
+     "dev": 5094.768,
+     "provinces": 321,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "FRA",
+     "name": "",
+     "raw": 5200.0,
+     "dev": 5070.8,
+     "provinces": 269,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "HAB",
+     "name": "",
+     "raw": 3203.0,
+     "dev": 3195.311,
+     "provinces": 136,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "ITA",
+     "name": "",
+     "raw": 3492.0,
+     "dev": 3492.0,
+     "provinces": 128,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "ARB",
+     "name": "",
+     "raw": 5633.0,
+     "dev": 5506.76,
+     "provinces": 451,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "TRS",
+     "name": "",
+     "raw": 1922.0,
+     "dev": 1913.555,
+     "provinces": 168,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "WUU",
+     "name": "",
+     "raw": 3832.0,
+     "dev": 3792.4,
+     "provinces": 300,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "DLH",
+     "name": "",
+     "raw": 5359.0,
+     "dev": 5281.6,
+     "provinces": 355,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "C01",
+     "name": "New Granada",
+     "raw": 1405.0,
+     "dev": 1405.0,
+     "provinces": 171,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C03",
+     "name": "Newfoundland",
+     "raw": 1066.0,
+     "dev": 1066.0,
+     "provinces": 79,
+     "overlord": "GBR",
+     "parent": "GBR"
+    },
+    {
+     "tag": "C04",
+     "name": "British Mexico",
+     "raw": 1453.0,
+     "dev": 1450.6,
+     "provinces": 133,
+     "overlord": "GBR",
+     "parent": "GBR"
+    },
+    {
+     "tag": "C05",
+     "name": "Thirteen Colonies",
+     "raw": 1046.0,
+     "dev": 1046.0,
+     "provinces": 100,
+     "overlord": "GBR",
+     "parent": "GBR"
+    },
+    {
+     "tag": "C06",
+     "name": "British Louisiana",
+     "raw": 778.0,
+     "dev": 778.0,
+     "provinces": 55,
+     "overlord": "GBR",
+     "parent": "GBR"
+    },
+    {
+     "tag": "C08",
+     "name": "French La Plata",
+     "raw": 240.0,
+     "dev": 240.0,
+     "provinces": 22,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C09",
+     "name": "Pacifico Norte",
+     "raw": 567.0,
+     "dev": 567.0,
+     "provinces": 48,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C11",
+     "name": "Castilian Brazil",
+     "raw": 671.0,
+     "dev": 671.0,
+     "provinces": 61,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C12",
+     "name": "Castilian California",
+     "raw": 325.0,
+     "dev": 325.0,
+     "provinces": 20,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C17",
+     "name": "Terre Australe",
+     "raw": 608.0,
+     "dev": 608.0,
+     "provinces": 55,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C18",
+     "name": "British Columbia",
+     "raw": 168.0,
+     "dev": 166.912,
+     "provinces": 12,
+     "overlord": "GBR",
+     "parent": "GBR"
+    },
+    {
+     "tag": "C19",
+     "name": "Castilian Canada",
+     "raw": 417.0,
+     "dev": 417.0,
+     "provinces": 29,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C20",
+     "name": "Castilian Louisiana",
+     "raw": 314.0,
+     "dev": 314.0,
+     "provinces": 15,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C21",
+     "name": "Castilian West Indies",
+     "raw": 642.0,
+     "dev": 642.0,
+     "provinces": 33,
+     "overlord": "FRA",
+     "parent": "FRA"
+    }
+   ]
   }
  ],
  "ignored": [

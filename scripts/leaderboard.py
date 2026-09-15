@@ -248,7 +248,12 @@ def key_of(n: dict) -> str:
 
 def aggregate(runs: list[dict]) -> list[dict]:
     agg: dict[str, dict] = {}
-    for r in runs:
+    # Keyed by POSITION, not run_id. run_id is "<date>#<filename>", and two runs that
+    # both end on 1821.1.3 and are both saved under EU4's default name collide - which
+    # really happens, because the default name is derived from the date. The two runs
+    # then merged into one bucket: `runs` undercounted and `best` became their SUM
+    # rather than the better of the two. Position is unique by construction.
+    for idx, r in enumerate(runs):
         # Credit COLONIAL nations' development to their master: a colonial nation
         # holding half a continent is its master's achievement and has no independent
         # existence. Other subjects - vassals, marches, unions - are real nations and
@@ -283,7 +288,7 @@ def aggregate(runs: list[dict]) -> list[dict]:
             if owner["name"]:
                 a["name"] = owner["name"]
             # "best" is the EMPIRE's total for that run, not its best single member
-            a["per_run"][r["run_id"]] = a["per_run"].get(r["run_id"], 0.0) + n["raw"]
+            a["per_run"][idx] = a["per_run"].get(idx, 0.0) + n["raw"]
     for a in agg.values():
         a["runs"] = len(a["per_run"])
         a["best"] = max(a["per_run"].values())
@@ -311,7 +316,9 @@ def cmd_record(args) -> None:
         last = db["runs"][-1]["date"] if db["runs"] else "?"
         sys.exit(f"{db['slug']}: already recorded a run ending {last}, and no new game "
                  f"has started since. Use --force to record anyway.")
-    run_id = f"{date}#{os.path.basename(path)}"
+    # Include the campaign: date+filename alone collide, because EU4's default save
+    # name is derived from the date, so two runs ending on 1821.1.3 produce the same id.
+    run_id = f"{date}#{campaign[:8] or os.path.basename(path)}"
     if campaign and any(r.get("campaign") == campaign for r in db["runs"]) and not args.force:
         sys.exit(f"this campaign is already on {db['slug']} - not recording again.")
 
