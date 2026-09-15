@@ -132,11 +132,14 @@ several things per run.
   working idiom / to confirm a token exists (faster than manual greps).
 - `bash scripts/gui-diff.sh [file.gui]` — show ONLY our injections into an overridden
   `.gui` (vs the vanilla copy). Use for reviewing GUI edits and for patch migration.
-- `python scripts/leaderboard.py record|show|runs|undo` — all-time nation leaderboard
-  across many runs. `record` snapshots a finished game (>= 1821 by default) into
-  `leaderboard.json`; `show` prints the table. **This has to be a script: EU4 mods cannot
+- `python scripts/leaderboard.py record|show|profiles|setend|runs|undo|rearm|ignore` —
+  all-time nation leaderboards, **one per mod setup**. A run is filed under the mods named
+  in its own save, so vanilla, AutomationTools and a total conversion never share a board;
+  each profile lives in `leaderboards/<slug>.json` with its **own end date** (`setend
+  2000.1.1`). `show --all` prints every board. **This has to be a script: EU4 mods cannot
   write files, and `log` must never carry a `.GetValue`/`.GetName`, so the mod can neither
-  emit nor store the data.** Scores on `raw_development`, summed across runs.
+  emit nor store the data.** Scores on `raw_development` summed across runs, with colonial
+  nations credited to their overlord (vassals and unions stand alone).
 - `python scripts/watch-endgame.py` — polls the save folder and records a run
   automatically the moment it reaches EU4's end date (1821.1.3). **Starts itself**: a
   shortcut in the Windows Startup folder (`EU4 Leaderboard Watcher.lnk`) launches it at
