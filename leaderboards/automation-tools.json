@@ -4,9 +4,146 @@
   "Automation Tools"
  ],
  "end_date": "1821.1.3",
- "runs": [],
+ "runs": [
+  {
+   "run_id": "1821.1.3#Observer1821_01_03.eu4",
+   "campaign": "b7c5c58f-7a71-4a3e-bd12-477bb64f65ae",
+   "date": "1821.1.3",
+   "source": "Observer1821_01_03.eu4",
+   "recorded": "2026-09-15T13:28:32",
+   "label": "",
+   "nations": [
+    {
+     "tag": "AUH",
+     "name": "",
+     "raw": 7947.0,
+     "dev": 7850.95,
+     "provinces": 354,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "SPA",
+     "name": "",
+     "raw": 8721.0,
+     "dev": 6369.0,
+     "provinces": 657,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "RUS",
+     "name": "",
+     "raw": 7458.0,
+     "dev": 6759.294,
+     "provinces": 596,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "ARB",
+     "name": "",
+     "raw": 689.0,
+     "dev": 689.0,
+     "provinces": 58,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "YUE",
+     "name": "",
+     "raw": 8150.0,
+     "dev": 5422.0,
+     "provinces": 668,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "C01",
+     "name": "Castilian West Indies",
+     "raw": 506.0,
+     "dev": 506.0,
+     "provinces": 33,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C03",
+     "name": "Spanish Canada",
+     "raw": 1245.0,
+     "dev": 1245.0,
+     "provinces": 108,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C06",
+     "name": "Florida",
+     "raw": 823.0,
+     "dev": 823.0,
+     "provinces": 70,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C07",
+     "name": "New Spain",
+     "raw": 1333.0,
+     "dev": 1326.6,
+     "provinces": 157,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C09",
+     "name": "Spanish Louisiana",
+     "raw": 957.0,
+     "dev": 953.264,
+     "provinces": 89,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C11",
+     "name": "Spanish Peru",
+     "raw": 2222.0,
+     "dev": 2213.6,
+     "provinces": 249,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C15",
+     "name": "Tierra Austral",
+     "raw": 611.0,
+     "dev": 606.28,
+     "provinces": 55,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C16",
+     "name": "Spanish California",
+     "raw": 244.0,
+     "dev": 243.576,
+     "provinces": 21,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C17",
+     "name": "Pacifico Norte",
+     "raw": 295.0,
+     "dev": 293.595,
+     "provinces": 47,
+     "overlord": "SPA",
+     "parent": "SPA"
+    }
+   ]
+  }
+ ],
  "ignored": [
   "a045bcbe-70f3-4c3f-b71a-986209550dcb"
  ],
- "armed": true
+ "armed": false
 }

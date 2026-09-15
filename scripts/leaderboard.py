@@ -69,8 +69,28 @@ def newest_save() -> str:
     return max(files, key=os.path.getmtime)
 
 
+def read_meta(path: str) -> str:
+    """Just the header: date, campaign_id, mods_enabled_names.
+
+    A COMPRESSED save (manual saves and ironman) is a zip of `meta`, `gamestate` and
+    `ai`, and the header fields live only in `meta` - `gamestate` opens with
+    `gameplaysettings=` and has no date at all. Reading gamestate for the header
+    silently produced a blank date and an empty mod list, so every manual save looked
+    unparseable and was skipped. It is also 44 MB against meta's 1.4 KB, so reading the
+    right member is thousands of times cheaper on every poll."""
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+            if "meta" in names:
+                return z.read("meta").decode("latin-1", "ignore")
+            gs = next((n for n in names if n.endswith("gamestate")), None)
+            return z.read(gs)[:8000].decode("latin-1", "ignore") if gs else ""
+    return io.open(path, encoding="latin-1", errors="ignore").read(8000)
+
+
 def read_save(path: str) -> str:
-    if zipfile.is_zipfile(path):                      # ironman / compressed
+    """The full game state, for the country data."""
+    if zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as z:
             name = next((n for n in z.namelist() if n.endswith("gamestate")), None)
             if not name:
@@ -107,7 +127,7 @@ def header(path: str) -> tuple[str, str, list[str]]:
     reload - EU4 issues a fresh one, observed when a crash-and-reload turned campaign
     31af1474 into b7c5c58f mid-run - so it cannot be the only guard against recording a
     run twice. The armed latch below is what actually enforces one record per run."""
-    s = read_save(path)[:8000]
+    s = read_meta(path)
     d = re.search(r"^date=([0-9.]+)", s, re.M)
     c = re.search(r'^campaign_id="([^"]*)"', s, re.M)
     return (d.group(1) if d else ""), (c.group(1) if c else ""), mods_of(s)
@@ -115,14 +135,12 @@ def header(path: str) -> tuple[str, str, list[str]]:
 
 def parse(path: str) -> tuple[str, str, list[str], list[dict]]:
     """(date, campaign, mods, [nation, ...]) for every nation that still owns land."""
-    s = read_save(path)
-    m = re.search(r"^date=([0-9.]+)", s, re.M)
-    if not m:
+    # Header from meta, country data from gamestate. In a compressed save these are
+    # different zip members and the header simply is not present in gamestate.
+    date, campaign, mods = header(path)
+    if not date:
         sys.exit(f"{os.path.basename(path)} does not look like an EU4 save (no date=)")
-    date = m.group(1)
-    cm = re.search(r'^campaign_id="([^"]*)"', s, re.M)
-    campaign = cm.group(1) if cm else ""
-    mods = mods_of(s[:8000])
+    s = read_save(path)
 
     cs = s.find("\ncountries={")
     # active_advisors also holds TAG={ blocks at the same depth; stopping here keeps
