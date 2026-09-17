@@ -54,3 +54,24 @@ There is no UI to read, so use the log (`scripts/read-logs.sh`, or grep `game.lo
 
 Counters still accumulate on province 1 and are readable in a save
 (`atools_unify_count`, `atools_cede_fail_count`, …) even with no panel to show them.
+
+## Kill switch: disable the land-release route
+
+```
+set_flag atools_no_decolonize     # never decolonise; neighbourless nations are skipped
+clr_flag atools_no_decolonize     # allow it again
+```
+
+`decolonize` appears in **no vanilla script file** — the token was found in the engine
+binary — and it is the one thing common to every crash so far. Two crashes had causes
+that were identified and fixed (a dangling `colonial_parent`, and ownerless forts); two
+did not, and those two share a fault address, so they are the same code site.
+
+Unlike `atools_decolonize_unsupported` (which the engine-support probe sets and
+`on_startup` clears on every load), this flag is **not** cleared on load, so an
+experiment survives a restart. Set it, play a long run, and if the crashes stop then
+`decolonize` is confirmed.
+
+Cost of leaving it on: a nation that borders nobody can no longer be shrunk at all, so
+islands and wilderness-ringed minors become immortal and the map will not converge to a
+single survivor.

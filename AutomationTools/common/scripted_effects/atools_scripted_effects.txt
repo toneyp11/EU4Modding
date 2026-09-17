@@ -929,6 +929,18 @@ atools_unify_take_effect = {
 				limit = {
 					NOT = { has_global_flag = atools_unify_done }
 					NOT = { has_global_flag = atools_decolonize_unsupported }
+					# USER KILL SWITCH, settable from the console with
+					#   set_flag atools_no_decolonize
+					# `decolonize` has zero vanilla usage - the token was found in the engine
+					# binary - and it is the one thing common to all four crashes so far. Two
+					# of those had identifiable causes that are now fixed and holding; two
+					# did not, and those two share a fault address, so they are the same
+					# code site. Setting this flag disables the land-release route entirely:
+					# a nation bordering nobody is simply passed over. If the crashes stop,
+					# decolonize is confirmed as the cause. Unlike
+					# atools_decolonize_unsupported this is NOT cleared on load, so the
+					# experiment survives a restart.
+					NOT = { has_global_flag = atools_no_decolonize }
 				}
 				# Deliberately unfiltered: any owned province will do, colony or city. See the
 				# note on route 1 - gating this on is_city is what left Portugal alive.
@@ -1005,7 +1017,10 @@ atools_unify_attempt_effect = {
 			is_colonial_nation = no
 			any_owned_province = { always = yes }
 			OR = {
-				NOT = { has_global_flag = atools_decolonize_unsupported }
+				AND = {
+					NOT = { has_global_flag = atools_decolonize_unsupported }
+					NOT = { has_global_flag = atools_no_decolonize }
+				}
 				any_neighbor_country = { always = yes }
 			}
 			NOT = { has_country_flag = atools_skip_unify }
