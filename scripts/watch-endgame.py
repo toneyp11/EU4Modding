@@ -31,7 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SAVE_DIR = (r"C:/Users/isaac/OneDrive/Documents/Paradox Interactive"
             r"/Europa Universalis IV/save games")
 sys.path.insert(0, HERE)
-from leaderboard import header, slug_of, load_profile, as_tuple  # noqa: E402
+from leaderboard import header, load_profile, profile_for, as_tuple  # noqa: E402
 
 # Windows pops a console window for every console program a subprocess starts, even
 # when the parent is pythonw with no window of its own. This shells out to tasklist on
@@ -59,13 +59,17 @@ def scan() -> list[tuple[str, str, str, str, dict]]:
     out = []
     for path in glob.glob(os.path.join(SAVE_DIR, "*.eu4")):
         try:
-            date, campaign, mods = header(path)
+            date, campaign, _mods = header(path)
+            # The end date is READ FROM THE MODS: vanilla keeps it in
+            # common/defines.lua and a mod overrides it in common/defines/*.lua. So a
+            # board for a timeline mod is right the first time without being told -
+            # Voltaire's Nightmare declares 1871.5.11, Extended Timeline 9999.12.31.
+            slug, mods, end, src = profile_for(path)
         except (OSError, SystemExit, ValueError):
             continue                                   # mid-write; try again next poll
         if not date:
             continue
-        slug = slug_of(mods)
-        out.append((path, date, campaign, slug, load_profile(slug, mods)))
+        out.append((path, date, campaign, slug, load_profile(slug, mods, end, src)))
     return out
 
 

@@ -47,7 +47,10 @@ LB_DIR = os.path.join(ROOT, "leaderboards")
 LEGACY_STORE = os.path.join(ROOT, "leaderboard.json")
 SAVE_DIR = (r"C:/Users/isaac/OneDrive/Documents/Paradox Interactive"
             r"/Europa Universalis IV/save games")
-DEFAULT_END = "1821.1.3"                  # EU4's own end date
+DEFAULT_END = "1821.1.3"                  # only a fallback; see detect_end_date
+GAME_DIR = r"C:/Program Files (x86)/Steam/steamapps/common/Europa Universalis IV"
+MOD_DIR = (r"C:/Users/isaac/OneDrive/Documents/Paradox Interactive"
+           r"/Europa Universalis IV/mod")
 # Colonial nations get an arbitrary tag from a recycled pool (C01, C02, ...), so the
 # same tag is a different nation in a different run. Key those by NAME instead.
 DYNAMIC_TAG = re.compile(r"^[CDKE]\d{2}$")
@@ -108,6 +111,96 @@ def mods_of(text: str) -> list[str]:
     if not m:
         return []
     return sorted(set(re.findall(r'^\s*name="([^"]*)"', m.group(1), re.M)))
+
+
+def mod_entries_of(text: str) -> list[tuple[str, str]]:
+    """[(descriptor filename, display name), ...] from a save header, IN LOAD ORDER.
+
+    Order matters here and must not be sorted: when two mods both set END_DATE the
+    later one wins, exactly as the game resolves it."""
+    m = re.search(r"mods_enabled_names=\{(.*?)\n\}", text, re.S)
+    if not m:
+        return []
+    out = []
+    for blk in re.finditer(r"\{(.*?)\}", m.group(1), re.S):
+        fn = re.search(r'^\s*filename="([^"]*)"', blk.group(1), re.M)
+        nm = re.search(r'^\s*name="([^"]*)"', blk.group(1), re.M)
+        if nm:
+            out.append((fn.group(1) if fn else "", nm.group(1)))
+    return out
+
+
+def _lua_end_date(texts) -> str | None:
+    """Last END_DATE found in a mod's defines files."""
+    best = None
+    for rel, get in texts:
+        r = rel.replace("\\", "/").lower()
+        if not r.endswith(".lua"):
+            continue
+        if "common/defines" not in r:
+            continue
+        mm = re.search(r'END_DATE\s*=\s*"([0-9.]+)"', get())
+        if mm:
+            best = mm.group(1)
+    return best
+
+
+_END_CACHE: dict[tuple, tuple[str, str]] = {}
+
+
+def detect_end_date(entries: list[tuple[str, str]]) -> tuple[str, str]:
+    """(end date, where it came from) for a mod set, read from the mods themselves.
+
+    EU4 keeps the end date in defines - vanilla in common/defines.lua, and a mod
+    overrides it by dropping a .lua into common/defines/. So the right end date for a
+    playset can simply be READ rather than configured by hand, which is what makes a
+    board for a timeline mod correct by default. Voltaire's Nightmare declares
+    1871.5.11 in common/defines/Staufens_defines.lua; Extended Timeline 9999.12.31.
+
+    Later mods in the save's load order win, matching how the game resolves defines."""
+    key = tuple(f for f, _ in entries)
+    if key in _END_CACHE:
+        return _END_CACHE[key]
+    result = (DEFAULT_END, "fallback")
+    # vanilla first, so any mod overrides it
+    van = os.path.join(GAME_DIR, "common", "defines.lua")
+    if os.path.exists(van):
+        mm = re.search(r'END_DATE\s*=\s*"([0-9.]+)"',
+                       io.open(van, encoding="latin-1", errors="ignore").read())
+        if mm:
+            result = (mm.group(1), "vanilla defines")
+    for fn, name in entries:
+        desc = os.path.join(MOD_DIR, os.path.basename(fn)) if fn else ""
+        if not fn or not os.path.exists(desc):
+            continue
+        try:
+            t = io.open(desc, encoding="latin-1", errors="ignore").read()
+            path = (re.search(r'^path\s*=\s*"([^"]*)"', t, re.M) or [None, None])[1]
+            arch = (re.search(r'^archive\s*=\s*"([^"]*)"', t, re.M) or [None, None])[1]
+            found = None
+            if path and os.path.isdir(path):
+                files = glob.glob(os.path.join(path, "common", "defines.lua")) +                         glob.glob(os.path.join(path, "common", "defines", "**", "*.lua"), recursive=True)
+                found = _lua_end_date([(f, (lambda f=f: io.open(f, encoding="latin-1", errors="ignore").read()))
+                                       for f in files])
+            elif arch and os.path.exists(arch) and zipfile.is_zipfile(arch):
+                z = zipfile.ZipFile(arch)
+                found = _lua_end_date([(n, (lambda n=n: z.read(n).decode("latin-1", "ignore")))
+                                       for n in z.namelist()])
+            if found:
+                result = (found, name)
+        except (OSError, zipfile.BadZipFile):
+            continue
+    _END_CACHE[key] = result
+    return result
+
+
+def profile_for(path: str) -> tuple[str, list[str], str, str]:
+    """(slug, mods, end date, end-date source) for a save."""
+    s = read_meta(path)
+    entries = mod_entries_of(s)
+    mods = sorted({n for _f, n in entries})
+    end, src = detect_end_date(entries)
+    return slug_of(mods), mods, end, src
 
 
 def slug_of(mods: list[str]) -> str:
@@ -179,7 +272,8 @@ def profile_path(slug: str) -> str:
     return os.path.join(LB_DIR, f"{slug}.json")
 
 
-def load_profile(slug: str, mods: list[str] | None = None) -> dict:
+def load_profile(slug: str, mods: list[str] | None = None,
+                 end: str | None = None, end_src: str = "") -> dict:
     p = profile_path(slug)
     db = {}
     if os.path.exists(p):
@@ -187,7 +281,10 @@ def load_profile(slug: str, mods: list[str] | None = None) -> dict:
             db = json.load(f)
     db.setdefault("slug", slug)
     db.setdefault("mods", mods if mods is not None else [])
-    db.setdefault("end_date", DEFAULT_END)
+    # A NEW profile takes the end date read from its own mods. An EXISTING one keeps
+    # whatever it has, so a deliberate `setend` is never silently overwritten.
+    db.setdefault("end_date", end or DEFAULT_END)
+    db.setdefault("end_source", end_src or "fallback")
     db.setdefault("runs", [])
     db.setdefault("ignored", [])
     db.setdefault("armed", True)
@@ -236,8 +333,8 @@ def resolve(args) -> dict:
     if getattr(args, "profile", None):
         return load_profile(args.profile)
     p = getattr(args, "save", None) or newest_save()
-    _, _, mods = header(p)
-    return load_profile(slug_of(mods), mods)
+    slug, mods, end, src = profile_for(p)
+    return load_profile(slug, mods, end, src)
 
 
 def key_of(n: dict) -> str:
@@ -302,7 +399,8 @@ def cmd_record(args) -> None:
     date, campaign, mods, nations = parse(path)
     if not nations:
         sys.exit("no surviving nations found - is this a valid save?")
-    db = load_profile(args.profile or slug_of(mods), mods)
+    slug, _m, end, src = profile_for(path)
+    db = load_profile(args.profile or slug, mods, end, src)
 
     if as_tuple(date) < as_tuple(db["end_date"]) and not args.force:
         sys.exit(f"save is {date}, before {db['slug']}'s end date {db['end_date']}. "
@@ -340,7 +438,8 @@ def print_board(db: dict, n: int) -> None:
     runs = db["runs"]
     print(f"\n=== {db['slug']} ===")
     print(f"  mods: {', '.join(db['mods']) or 'none (vanilla)'}")
-    print(f"  end date {db['end_date']}   {len(runs)} run(s) recorded")
+    print(f"  end date {db['end_date']} ({db.get('end_source','?')})   "
+          f"{len(runs)} run(s) recorded")
     if not runs:
         print("  (nothing recorded yet)")
         return
@@ -373,7 +472,7 @@ def cmd_profiles(args) -> None:
     print(f"\n{len(profs)} leaderboard(s):\n")
     for db in profs:
         print(f"  {db['slug']:<34} end {db['end_date']:<11} {len(db['runs']):>3} run(s)   "
-              f"armed={str(db['armed']).lower()}")
+              f"armed={str(db['armed']).lower()}   [{db.get('end_source','?')}]")
         print(f"      mods: {', '.join(db['mods']) or 'none (vanilla)'}")
 
 
@@ -414,9 +513,14 @@ def cmd_html(args) -> None:
 def cmd_setend(args) -> None:
     db = resolve(args)
     old = db["end_date"]
-    db["end_date"] = args.date
+    if args.detect:
+        p = args.save or newest_save()
+        _slug, _mods, end, src = profile_for(p)
+        db["end_date"], db["end_source"] = end, src
+    else:
+        db["end_date"], db["end_source"] = args.date, "set by hand"
     save_profile(db)
-    print(f"[{db['slug']}] end date {old} -> {args.date}")
+    print(f"[{db['slug']}] end date {old} -> {db['end_date']}  ({db['end_source']})")
 
 
 def cmd_runs(args) -> None:
@@ -436,7 +540,8 @@ def cmd_ignore(args) -> None:
     date, campaign, mods = header(path)
     if not campaign:
         sys.exit(f"{os.path.basename(path)} has no campaign_id - nothing to ignore")
-    db = load_profile(args.profile or slug_of(mods), mods)
+    slug, _m, end, src = profile_for(path)
+    db = load_profile(args.profile or slug, mods, end, src)
     before = len(db["runs"])
     db["runs"] = [r for r in db["runs"] if r.get("campaign") != campaign]
     if campaign not in db["ignored"]:
@@ -492,7 +597,10 @@ def main() -> None:
     p.set_defaults(func=cmd_html)
 
     p = sub.add_parser("setend", help="set this profile's end date")
-    p.add_argument("date", help="e.g. 2000.1.1")
+    p.add_argument("date", nargs="?", help="e.g. 2000.1.1")
+    p.add_argument("--detect", action="store_true",
+                   help="re-read it from the mods instead of giving a date")
+    p.add_argument("save", nargs="?", help=argparse.SUPPRESS)
     p.set_defaults(func=cmd_setend)
 
     p = sub.add_parser("ignore", help="keep a campaign off the board")

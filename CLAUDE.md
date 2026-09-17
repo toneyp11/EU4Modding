@@ -135,8 +135,11 @@ several things per run.
 - `python scripts/leaderboard.py record|show|profiles|setend|runs|undo|rearm|ignore` —
   all-time nation leaderboards, **one per mod setup**. A run is filed under the mods named
   in its own save, so vanilla, AutomationTools and a total conversion never share a board;
-  each profile lives in `leaderboards/<slug>.json` with its **own end date** (`setend
-  2000.1.1`). `show --all` prints every board. `html` writes
+  each profile lives in `leaderboards/<slug>.json` with its **own end date, read from the
+  mods themselves** — EU4 keeps `END_DATE` in `common/defines.lua` and a mod overrides it
+  in `common/defines/*.lua`, so a timeline mod's board is correct the first time without
+  being configured (Voltaire's Nightmare 1871.5.11, Extended Timeline 9999.12.31). Later
+  mods in load order win. `setend <date>` overrides by hand, `setend --detect` re-reads. `show --all` prints every board. `html` writes
   `leaderboard.html` - a standalone page with the data baked in, since a `file://` page
   cannot read a sibling `.json`; the watcher regenerates it after every recorded run, so
   it is current whenever you open it. **This has to be a script: EU4 mods cannot

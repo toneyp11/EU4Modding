@@ -357,10 +357,652 @@
      "parent": "FRA"
     }
    ]
+  },
+  {
+   "run_id": "1821.1.3#d790a46d",
+   "campaign": "d790a46d-8778-416f-b56d-c73d90bf89fe",
+   "date": "1821.1.3",
+   "source": "Observer1821_01_03.eu4",
+   "recorded": "2026-09-15T19:22:44",
+   "label": "",
+   "nations": [
+    {
+     "tag": "SCA",
+     "name": "",
+     "raw": 3597.0,
+     "dev": 3561.8,
+     "provinces": 261,
+     "overlord": "AUH",
+     "parent": ""
+    },
+    {
+     "tag": "BRZ",
+     "name": "",
+     "raw": 1589.0,
+     "dev": 1586.6,
+     "provinces": 127,
+     "overlord": "",
+     "parent": "SPA"
+    },
+    {
+     "tag": "MEX",
+     "name": "",
+     "raw": 1145.0,
+     "dev": 1143.885,
+     "provinces": 130,
+     "overlord": "",
+     "parent": "SPA"
+    },
+    {
+     "tag": "USA",
+     "name": "",
+     "raw": 570.0,
+     "dev": 570.0,
+     "provinces": 49,
+     "overlord": "",
+     "parent": "SPA"
+    },
+    {
+     "tag": "ILI",
+     "name": "",
+     "raw": 2014.0,
+     "dev": 1991.322,
+     "provinces": 222,
+     "overlord": "",
+     "parent": "SPA"
+    },
+    {
+     "tag": "FRA",
+     "name": "",
+     "raw": 6179.0,
+     "dev": 5022.303,
+     "provinces": 343,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "AUH",
+     "name": "",
+     "raw": 5257.0,
+     "dev": 5231.8,
+     "provinces": 279,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "SPA",
+     "name": "",
+     "raw": 6645.0,
+     "dev": 5353.0,
+     "provinces": 524,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "TIM",
+     "name": "",
+     "raw": 3531.0,
+     "dev": 3451.604,
+     "provinces": 320,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "WUU",
+     "name": "",
+     "raw": 5166.0,
+     "dev": 5147.1,
+     "provinces": 427,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "DEC",
+     "name": "",
+     "raw": 3294.0,
+     "dev": 3266.8,
+     "provinces": 229,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "C10",
+     "name": "Newfoundland",
+     "raw": 573.0,
+     "dev": 573.0,
+     "provinces": 49,
+     "overlord": "AUH",
+     "parent": "AUH"
+    },
+    {
+     "tag": "C11",
+     "name": "Spanish La Plata",
+     "raw": 655.0,
+     "dev": 651.79,
+     "provinces": 67,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C13",
+     "name": "Spanish Peru",
+     "raw": 517.0,
+     "dev": 512.317,
+     "provinces": 50,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C17",
+     "name": "Spanish California",
+     "raw": 196.0,
+     "dev": 195.838,
+     "provinces": 14,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C19",
+     "name": "Pacifico Norte",
+     "raw": 254.0,
+     "dev": 253.512,
+     "provinces": 37,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C20",
+     "name": "Timurid Australia",
+     "raw": 305.0,
+     "dev": 303.302,
+     "provinces": 22,
+     "overlord": "TIM",
+     "parent": "TIM"
+    },
+    {
+     "tag": "C21",
+     "name": "Deccani Australia",
+     "raw": 146.0,
+     "dev": 144.968,
+     "provinces": 15,
+     "overlord": "DEC",
+     "parent": "DEC"
+    },
+    {
+     "tag": "C22",
+     "name": "Terre Australe",
+     "raw": 188.0,
+     "dev": 186.68,
+     "provinces": 18,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C24",
+     "name": "Cuba",
+     "raw": 118.0,
+     "dev": 37.0,
+     "provinces": 6,
+     "overlord": "SPA",
+     "parent": "SPA"
+    }
+   ]
+  },
+  {
+   "run_id": "1821.1.3#e5a12c3b",
+   "campaign": "e5a12c3b-3413-4fc8-9317-34e71e578873",
+   "date": "1821.1.3",
+   "source": "Observer1821_01_03.eu4",
+   "recorded": "2026-09-16T14:01:14",
+   "label": "",
+   "nations": [
+    {
+     "tag": "SCO",
+     "name": "",
+     "raw": 2273.0,
+     "dev": 2236.6,
+     "provinces": 165,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "PLC",
+     "name": "",
+     "raw": 5777.0,
+     "dev": 5747.3,
+     "provinces": 310,
+     "overlord": "FRA",
+     "parent": ""
+    },
+    {
+     "tag": "FRA",
+     "name": "",
+     "raw": 7754.0,
+     "dev": 5369.755,
+     "provinces": 431,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "CAS",
+     "name": "",
+     "raw": 3514.0,
+     "dev": 3360.515,
+     "provinces": 273,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "PER",
+     "name": "",
+     "raw": 5162.0,
+     "dev": 4937.9,
+     "provinces": 377,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "YUE",
+     "name": "",
+     "raw": 2190.0,
+     "dev": 2168.51,
+     "provinces": 156,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "HIN",
+     "name": "",
+     "raw": 8252.0,
+     "dev": 6884.9,
+     "provinces": 709,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "C02",
+     "name": "New Granada",
+     "raw": 530.0,
+     "dev": 487.129,
+     "provinces": 65,
+     "overlord": "CAS",
+     "parent": "CAS"
+    },
+    {
+     "tag": "C03",
+     "name": "Scottish West Indies",
+     "raw": 524.0,
+     "dev": 524.0,
+     "provinces": 33,
+     "overlord": "SCO",
+     "parent": "SCO"
+    },
+    {
+     "tag": "C05",
+     "name": "Florida",
+     "raw": 578.0,
+     "dev": 571.807,
+     "provinces": 38,
+     "overlord": "CAS",
+     "parent": "CAS"
+    },
+    {
+     "tag": "C06",
+     "name": "French Canada",
+     "raw": 882.0,
+     "dev": 882.0,
+     "provinces": 86,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C07",
+     "name": "Castilian Peru",
+     "raw": 411.0,
+     "dev": 409.762,
+     "provinces": 44,
+     "overlord": "CAS",
+     "parent": "CAS"
+    },
+    {
+     "tag": "C09",
+     "name": "Scottish Mexico",
+     "raw": 1180.0,
+     "dev": 1175.8,
+     "provinces": 129,
+     "overlord": "SCO",
+     "parent": "SCO"
+    },
+    {
+     "tag": "C10",
+     "name": "Scottish Louisiana",
+     "raw": 737.0,
+     "dev": 737.0,
+     "provinces": 65,
+     "overlord": "SCO",
+     "parent": "SCO"
+    },
+    {
+     "tag": "C11",
+     "name": "New Scotland",
+     "raw": 575.0,
+     "dev": 575.0,
+     "provinces": 52,
+     "overlord": "SCO",
+     "parent": "SCO"
+    },
+    {
+     "tag": "C12",
+     "name": "Nouvelle-Flandre",
+     "raw": 321.0,
+     "dev": 321.0,
+     "provinces": 32,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C16",
+     "name": "Scottish Colombia",
+     "raw": 100.0,
+     "dev": 100.0,
+     "provinces": 5,
+     "overlord": "SCO",
+     "parent": "SCO"
+    },
+    {
+     "tag": "C17",
+     "name": "Castilian California",
+     "raw": 218.0,
+     "dev": 217.244,
+     "provinces": 22,
+     "overlord": "CAS",
+     "parent": "CAS"
+    },
+    {
+     "tag": "C18",
+     "name": "Pacifico Norte",
+     "raw": 299.0,
+     "dev": 299.0,
+     "provinces": 43,
+     "overlord": "CAS",
+     "parent": "CAS"
+    },
+    {
+     "tag": "C19",
+     "name": "Scottish California",
+     "raw": 137.0,
+     "dev": 136.875,
+     "provinces": 13,
+     "overlord": "SCO",
+     "parent": "SCO"
+    },
+    {
+     "tag": "C20",
+     "name": "Scottish Brazil",
+     "raw": 670.0,
+     "dev": 666.913,
+     "provinces": 64,
+     "overlord": "SCO",
+     "parent": "SCO"
+    },
+    {
+     "tag": "C21",
+     "name": "Castilian Brazil",
+     "raw": 49.0,
+     "dev": 43.912,
+     "provinces": 7,
+     "overlord": "CAS",
+     "parent": "CAS"
+    },
+    {
+     "tag": "C22",
+     "name": "Scottish Australia",
+     "raw": 255.0,
+     "dev": 254.292,
+     "provinces": 27,
+     "overlord": "SCO",
+     "parent": "SCO"
+    },
+    {
+     "tag": "C23",
+     "name": "Castilian La Plata",
+     "raw": 601.0,
+     "dev": 601.0,
+     "provinces": 61,
+     "overlord": "CAS",
+     "parent": "CAS"
+    },
+    {
+     "tag": "C24",
+     "name": "Terre Australe",
+     "raw": 323.0,
+     "dev": 322.698,
+     "provinces": 28,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C25",
+     "name": "French Peru",
+     "raw": 46.0,
+     "dev": 45.696,
+     "provinces": 6,
+     "overlord": "FRA",
+     "parent": "FRA"
+    }
+   ]
+  },
+  {
+   "run_id": "1821.1.3#a73a88f9",
+   "campaign": "a73a88f9-014b-4028-82ee-4e9e562afd1d",
+   "date": "1821.1.3",
+   "source": "Observer1821_01_03.eu4",
+   "recorded": "2026-09-16T15:57:05",
+   "label": "",
+   "nations": [
+    {
+     "tag": "PLC",
+     "name": "",
+     "raw": 5160.0,
+     "dev": 5092.5,
+     "provinces": 362,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "FRA",
+     "name": "",
+     "raw": 21.0,
+     "dev": 21.0,
+     "provinces": 1,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "HAB",
+     "name": "",
+     "raw": 4129.0,
+     "dev": 4098.4,
+     "provinces": 174,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "POR",
+     "name": "",
+     "raw": 5087.0,
+     "dev": 4999.069,
+     "provinces": 354,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "SPA",
+     "name": "",
+     "raw": 5524.0,
+     "dev": 5406.987,
+     "provinces": 438,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "ITA",
+     "name": "",
+     "raw": 3842.0,
+     "dev": 3818.6,
+     "provinces": 211,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "QIC",
+     "name": "",
+     "raw": 2766.0,
+     "dev": 2751.6,
+     "provinces": 206,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "BNG",
+     "name": "",
+     "raw": 5064.0,
+     "dev": 4655.167,
+     "provinces": 401,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "DLH",
+     "name": "",
+     "raw": 3504.0,
+     "dev": 3467.1,
+     "provinces": 279,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "C00",
+     "name": "Portuguese Brazil",
+     "raw": 556.0,
+     "dev": 556.0,
+     "provinces": 62,
+     "overlord": "POR",
+     "parent": "POR"
+    },
+    {
+     "tag": "C01",
+     "name": "Castilian West Indies",
+     "raw": 619.0,
+     "dev": 619.0,
+     "provinces": 33,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C02",
+     "name": "Portuguese Colombia",
+     "raw": 1296.0,
+     "dev": 1296.0,
+     "provinces": 121,
+     "overlord": "POR",
+     "parent": "POR"
+    },
+    {
+     "tag": "C04",
+     "name": "Spanish La Plata",
+     "raw": 587.0,
+     "dev": 587.0,
+     "provinces": 55,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C05",
+     "name": "Portuguese Louisiana",
+     "raw": 2236.0,
+     "dev": 2165.347,
+     "provinces": 259,
+     "overlord": "POR",
+     "parent": "POR"
+    },
+    {
+     "tag": "C07",
+     "name": "Spanish Peru",
+     "raw": 658.0,
+     "dev": 658.0,
+     "provinces": 66,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C09",
+     "name": "New Portugal",
+     "raw": 923.0,
+     "dev": 923.0,
+     "provinces": 83,
+     "overlord": "POR",
+     "parent": "POR"
+    },
+    {
+     "tag": "C11",
+     "name": "Tierra Austral",
+     "raw": 706.0,
+     "dev": 705.64,
+     "provinces": 55,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C13",
+     "name": "French Mexico",
+     "raw": 358.0,
+     "dev": 352.13,
+     "provinces": 43,
+     "overlord": "FRA",
+     "parent": "FRA"
+    },
+    {
+     "tag": "C14",
+     "name": "Spanish California",
+     "raw": 273.0,
+     "dev": 272.528,
+     "provinces": 18,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C15",
+     "name": "Pacifico Norte",
+     "raw": 227.0,
+     "dev": 224.91,
+     "provinces": 26,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C16",
+     "name": "Spanish Canada",
+     "raw": 4.0,
+     "dev": 4.0,
+     "provinces": 1,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C17",
+     "name": "Lavrador",
+     "raw": 71.0,
+     "dev": 70.37,
+     "provinces": 11,
+     "overlord": "POR",
+     "parent": "POR"
+    }
+   ]
   }
  ],
  "ignored": [
   "a045bcbe-70f3-4c3f-b71a-986209550dcb"
  ],
- "armed": true
+ "armed": false
 }
