@@ -727,8 +727,13 @@ atools_absorb_effect = {
 # note in atools_on_actions.txt.
 
 # --- Shared step: strip every building from THIS province ---------------------
-# GENERATED from the game's common/buildings/*.txt - regenerate for a total conversion
-# that changes the building set (check-mod.sh verifies this list against the install).
+# GENERATED from the UNION of the game's common/buildings/*.txt and those of the map
+# mods this is played with. A superset on purpose: a building this playset does not
+# define costs at most a line in error.log, while a building we FAIL to list survives
+# decolonisation and leaves an ownerless fort, which is a hard crash (see below).
+# Voltaire's Nightmare alone adds 11, including fort_14th.
+# Regenerate with scripts/gen-building-strip.py after adding a mod that defines
+# buildings; check-mod.sh fails if the list stops covering the base game.
 #
 # WHY THIS EXISTS. `decolonize` clears a province's OWNER but leaves its BUILDINGS
 # standing, garrison and all. An ownerless fort is a degenerate state the engine is not
@@ -742,24 +747,32 @@ atools_absorb_effect = {
 # remove_building on a building that is not there is a no-op, so this can be fired
 # blind rather than testing each slot first.
 atools_strip_buildings_effect = {
+	remove_building = armory
+	remove_building = arsenal
+	remove_building = artisan
 	remove_building = barracks
 	remove_building = cathedral
 	remove_building = coastal_defence
+	remove_building = college
 	remove_building = conscription_center
 	remove_building = counting_house
 	remove_building = courthouse
+	remove_building = customs_house
 	remove_building = dock
 	remove_building = drydock
 	remove_building = farm_estate
+	remove_building = fort_14th
 	remove_building = fort_15th
 	remove_building = fort_16th
 	remove_building = fort_17th
 	remove_building = fort_18th
 	remove_building = furnace
 	remove_building = grand_shipyard
+	remove_building = harbour
 	remove_building = impressment_offices
 	remove_building = marketplace
 	remove_building = mills
+	remove_building = monument
 	remove_building = native_ceremonial_fire_pit
 	remove_building = native_earthwork
 	remove_building = native_fortified_house
@@ -772,8 +785,10 @@ atools_strip_buildings_effect = {
 	remove_building = native_three_sisters_field
 	remove_building = naval_battery
 	remove_building = plantations
+	remove_building = post_office
 	remove_building = ramparts
 	remove_building = regimental_camp
+	remove_building = road_network
 	remove_building = shipyard
 	remove_building = soldier_households
 	remove_building = state_house
@@ -785,6 +800,7 @@ atools_strip_buildings_effect = {
 	remove_building = tradecompany
 	remove_building = training_fields
 	remove_building = university
+	remove_building = watchman
 	remove_building = weapons
 	remove_building = wharf
 	remove_building = workshop

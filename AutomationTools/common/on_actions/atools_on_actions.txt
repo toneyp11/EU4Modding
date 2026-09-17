@@ -206,6 +206,31 @@ on_monthly_pulse = {
 			change_variable = { which = atools_unify_months value = 1 }
 			change_variable = { which = atools_stab_months value = 1 }
 
+			# CONSOLE ESCAPE HATCH - for playsets where the panel does not exist.
+			# `interface/*.gui` files REPLACE wholesale, so a map mod that ships its own
+			# provinceview.gui (Voltaire's Nightmare does, differing from vanilla by ~1,300
+			# lines) wins or loses on load order: either our panel is gone, or that mod's
+			# province view is. Losing the panel is usually the better trade, but then the
+			# tools have no controls.
+			#
+			# The on/off flags are already reachable - `set_flag atools_unify_enabled` and
+			# so on work from the console for free, since they are plain global flags. The
+			# INTERVALS are not: they are hub variables, and the console cannot set a
+			# variable. Without this they would sit at the on_startup defaults forever.
+			#
+			# `set_flag atools_fast` runs everything monthly (convert stays on a slow
+			# cadence - it is a drift, not an action); `clr_flag atools_fast` releases it
+			# and the panel takes over again where one exists.
+			if = {
+				limit = { has_global_flag = atools_fast }
+				set_variable = { which = atools_cede_interval value = 1 }
+				set_variable = { which = atools_grow_interval value = 1 }
+				set_variable = { which = atools_absorb_interval value = 1 }
+				set_variable = { which = atools_unify_interval value = 1 }
+				set_variable = { which = atools_stab_interval value = 1 }
+				set_variable = { which = atools_convert_interval value = 12 }
+			}
+
 			# Anti-snowball shrink tool.
 			if = {
 				limit = {

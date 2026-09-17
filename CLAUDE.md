@@ -66,6 +66,16 @@ several things per run.
 - **Known fragility (see backlog to harden):** province 1 is hard-coded as the state
   "hub" (all global vars + the atools.1 timer) — robust for map-expansion mods (province
   ID 1 exists in every map) but would break under a total conversion.
+- **Playing under a map mod that replaces `provinceview.gui`** (Voltaire's Nightmare
+  does): load order decides whose province view survives. Losing our panel is usually the
+  better trade — the tools are fully drivable from the console
+  (`set_flag atools_unify_enabled`, `set_flag atools_fast` for monthly cadence). See
+  [docs/console-control.md](docs/console-control.md).
+- **The building strip list is a deliberate SUPERSET** of the base game, covering map
+  mods too (VN adds 11 including `fort_14th`). Regenerate with
+  `python scripts/gen-building-strip.py --only "<mod name>"`; `check-mod.sh` fails only if
+  the list stops covering the base game, since a MISSED building survives decolonisation
+  as an ownerless fort and that is a hard crash.
 - **No console shortcut for the panel.** Mods cannot add console commands (the list is
   hardcoded), and scripted GUI only renders inside its host window - so there is no way to
   pop the panel open from the console. The panel is reached from the province view.

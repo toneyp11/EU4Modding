@@ -150,15 +150,28 @@ else echo "  warn  vanilla provinceview.gui not found - skipped additive check";
 section "Generated building list (strip-before-decolonize)"
 GAME_B=$(grep -hoE '^[a-z_0-9]+ = \{' "$GAME_DIR/common/buildings/"*.txt 2>/dev/null | sed 's/ = {//' | grep -v '^manufactory$' | sort -u)
 MOD_B=$(grep -oE '^[[:space:]]*remove_building = [a-z_0-9]+' "$MOD/common/scripted_effects/atools_scripted_effects.txt" 2>/dev/null | awk '{print $3}' | sort -u)
+# The list is deliberately a SUPERSET: it also covers buildings added by map mods we
+# play with (Voltaire's Nightmare adds 11, including fort_14th). A building this
+# playset does not define costs a line in error.log; one we FAIL to list survives
+# decolonisation as an ownerless fort, which is a hard crash. So only MISSING base-game
+# buildings are a failure - extras are expected and reported for information.
+MISSING=$(comm -23 <(echo "$GAME_B") <(echo "$MOD_B"))
+EXTRA=$(comm -13 <(echo "$GAME_B") <(echo "$MOD_B"))
 if [ -z "$GAME_B" ]; then
   printf "  WARN  %s
 " "game common/buildings not readable - skipped"; warn=1
-elif [ "$GAME_B" = "$MOD_B" ]; then
-  printf "  OK    %s
-" "atools_strip_buildings_effect matches the game's building set"
-else
+elif [ -n "$MISSING" ]; then
   printf "  FAIL  %s
-" "atools_strip_buildings_effect is stale vs common/buildings - regenerate it"; fail=1
+" "atools_strip_buildings_effect is missing base-game buildings:"
+  echo "$MISSING" | sed 's/^/          /'
+  printf "        %s
+" "regenerate with: python scripts/gen-building-strip.py"; fail=1
+else
+  printf "  OK    %s
+" "atools_strip_buildings_effect covers the base game ($(echo "$MOD_B" | wc -l | tr -d ' ') entries)"
+  [ -n "$EXTRA" ] && printf "        %s
+" "plus $(echo "$EXTRA" | wc -l | tr -d ' ') from map mods: $(echo $EXTRA | tr '
+' ' ')"
 fi
 
 section "Deployment & external tooling"
