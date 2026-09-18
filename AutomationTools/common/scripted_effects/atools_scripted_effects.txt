@@ -947,8 +947,25 @@ atools_unify_take_effect = {
 				random_owned_province = {
 					log = "ATOOLS unify D: no-neighbour, releasing land to nobody"
 					# Buildings MUST come down before the owner goes - see the effect's header.
+					# remove_building needs an owner, so this is the only moment it can work.
 					atools_strip_buildings_effect = yes
-					decolonize = yes
+					# REFUSE to release a province that still has a garrison. An ownerless
+					# province carrying one is the state common to every crash so far, and
+					# once the owner is gone there is no way left to clear it - the repair in
+					# on_startup has to re-settle the province just to get rid of it. If the
+					# garrison is still here after the fort came off, leave the province
+					# alone: the nation simply is not shrunk this interval, which costs
+					# nothing, and the run does not end in a crash.
+					# A garrison must NOT be released with the province. Skipping here is a
+					# separate outcome from the engine refusing decolonize - if it fell
+					# through to the Y branch below it would latch
+					# atools_decolonize_unsupported and kill the whole route for the session
+					# on the first garrisoned province.
+					if = {
+						limit = { garrison = 1 }
+						log = "ATOOLS unify W: garrison present - not releasing this province"
+					}
+					else = { decolonize = yes }
 					if = {
 						limit = { NOT = { owned_by = event_target:atools_unify_target } }
 						# Strip the dead owner's core so the tag cannot be revived onto land
@@ -963,7 +980,10 @@ atools_unify_take_effect = {
 						set_global_flag = atools_unify_done
 					}
 					if = {
-						limit = { owned_by = event_target:atools_unify_target }
+						limit = {
+							owned_by = event_target:atools_unify_target
+							NOT = { garrison = 1 }          # we tried; the engine refused
+						}
 						log = "ATOOLS unify Y: DECOLONISE-UNSUPPORTED (engine kept the province)"
 						# LATCH. This is an engine capability, not a per-nation outcome: if it
 						# fails once it will fail for everyone, so record it and stop trying.
