@@ -116,13 +116,48 @@ on_startup = {
 	# a save would keep the route disabled after the mechanism is changed.
 	clr_global_flag = atools_decolonize_unsupported
 
-	# REPAIR existing saves. Land released before the building strip existed is still
-	# sitting there ownerless with its buildings - forts and garrisons included - which
-	# is the degenerate state that crashes the engine. Clear it on load. is_empty covers
-	# exactly the unowned land provinces; seas and wastelands are not matched.
-	every_province = {
-		limit = { is_empty = yes }
-		atools_strip_buildings_effect = yes
+	# REPAIR existing saves: an OWNERLESS FORT is the state that crashes the engine.
+	# Land released before the building strip existed still sits there with its fort and
+	# garrison, and a save carrying one crashes on a loop - measured on 18 Sept, province
+	# 2312 'Iarmhi' held fort_15th and a garrison of 2000 across every autosave, and the
+	# game died within a minute of each load.
+	#
+	# The obvious repair does NOT work: `remove_building` needs an OWNER. Buildings
+	# belong to a country, and every vanilla use removes one from an owned province, so
+	# calling it on an empty province silently does nothing - which is exactly the
+	# province it was written for. An earlier version of this block did just that and
+	# repaired nothing across three reloads.
+	#
+	# So give the province an owner first. create_colony is the vanilla way to settle an
+	# empty province (colonial events use it that way) and it colonises for the COUNTRY
+	# in scope, hence the random_country wrapper. Once owned, the fort can be removed.
+	# The province is deliberately LEFT owned afterwards rather than released again: an
+	# ordinary owned province is a state the engine is built for, and the tools will pick
+	# it up normally on the next tick.
+	#
+	# Only FORTS are repaired. They are the dangerous leftover - they project zone of
+	# control, are drawn, and are walked by siege code that assumes an owner. Other
+	# leftovers are inert, and touching 166 provinces to chase them would be far more
+	# disruptive than the problem. Self-limiting: once repaired nothing matches, so this
+	# is a no-op on every later load.
+	random_country = {
+		limit = { num_of_cities = 2 }
+		every_province = {
+			limit = {
+				is_empty = yes
+				OR = {
+					has_building = fort_14th
+					has_building = fort_15th
+					has_building = fort_16th
+					has_building = fort_17th
+					has_building = fort_18th
+				}
+			}
+			log = "ATOOLS repair A: ownerless fort found"
+			create_colony = 1000
+			atools_strip_buildings_effect = yes
+			log = "ATOOLS repair B: owner given and fort stripped"
+		}
 	}
 	if = {
 		limit = { NOT = { any_country = { owns = 1 } } }
