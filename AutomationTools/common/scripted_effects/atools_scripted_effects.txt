@@ -956,14 +956,35 @@ atools_unify_take_effect = {
 					# garrison is still here after the fort came off, leave the province
 					# alone: the nation simply is not shrunk this interval, which costs
 					# nothing, and the run does not end in a crash.
-					# A garrison must NOT be released with the province. Skipping here is a
-					# separate outcome from the engine refusing decolonize - if it fell
-					# through to the Y branch below it would latch
-					# atools_decolonize_unsupported and kill the whole route for the session
-					# on the first garrisoned province.
+					# Release unless the fort is STILL standing, which would mean the strip
+					# above failed and we are about to create the ownerless-fort state.
+					#
+					# This used to test `garrison = 1` and that was badly wrong. An OWNED
+					# province reports a garrison as a matter of course - 32% of owned
+					# provinces in a 1480 save, median 1000, and 21% of those have no fort at
+					# all - so the test was true essentially always and blocked every single
+					# release: 2,473 skips, zero releases, 396 intervals wasted six candidates
+					# deep. Meanwhile all 791 released provinces in that save had NO garrison,
+					# so on the vanilla map the problem it guarded against does not even
+					# occur; the garrisons seen earlier were specific to Voltaire's Nightmare.
+					# Checking for a leftover FORT is both precise and impossible to trigger
+					# accidentally, and the on_startup repair still cleans up any ownerless
+					# garrison that does appear.
+					#
+					# Kept distinct from the engine refusing decolonize: if this fell through
+					# to the Y branch it would latch atools_decolonize_unsupported and kill
+					# the whole route for the session.
 					if = {
-						limit = { garrison = 1 }
-						log = "ATOOLS unify W: garrison present - not releasing this province"
+						limit = {
+							OR = {
+								has_building = fort_14th
+								has_building = fort_15th
+								has_building = fort_16th
+								has_building = fort_17th
+								has_building = fort_18th
+							}
+						}
+						log = "ATOOLS unify W: fort survived the strip - not releasing this province"
 					}
 					else = { decolonize = yes }
 					if = {
@@ -982,7 +1003,16 @@ atools_unify_take_effect = {
 					if = {
 						limit = {
 							owned_by = event_target:atools_unify_target
-							NOT = { garrison = 1 }          # we tried; the engine refused
+							# we actually tried - the fort check above let us through
+							NOT = {
+								OR = {
+									has_building = fort_14th
+									has_building = fort_15th
+									has_building = fort_16th
+									has_building = fort_17th
+									has_building = fort_18th
+								}
+							}
 						}
 						log = "ATOOLS unify Y: DECOLONISE-UNSUPPORTED (engine kept the province)"
 						# LATCH. This is an engine capability, not a per-nation outcome: if it
