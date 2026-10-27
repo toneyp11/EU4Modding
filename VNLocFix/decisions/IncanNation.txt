@@ -3,7 +3,10 @@ country_decisions = {
 	incan_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = INC }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = INC }
+			}
 			is_random_new_world = no
 			was_never_end_game_tag_trigger = yes
 			normal_or_historical_nations = yes

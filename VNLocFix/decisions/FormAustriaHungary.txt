@@ -3,7 +3,10 @@ country_decisions = {
 	form_austria_hungary = {
 		major = yes
 		potential = {
-			NOT = { was_tag = AUH }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = AUH }
+			}
 			OR = {
 				is_free_or_tributary_trigger = yes
 				ai = no

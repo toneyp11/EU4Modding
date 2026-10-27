@@ -2,7 +2,10 @@ country_decisions = {
 	spanish_nation_diplomatically_tutorial = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SPA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SPA }
+			}
 			is_tutorial_active = yes
 			tag = CAS
 			owns = 219

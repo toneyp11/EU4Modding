@@ -3,7 +3,10 @@ country_decisions = {
 	manchu_nation_1 = {
 		major = yes
 		potential = {
-			NOT = { was_tag = MCH }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = MCH }
+			}
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
 			NOT = { has_country_flag = formed_manchu_flag }
@@ -189,7 +192,10 @@ country_decisions = {
 	form_manchu_dynasty = {
 		major = yes
 		potential = {
-			NOT = { was_tag = QNG }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = QNG }
+			}
 			tag = MCH
 			was_never_end_game_tag_trigger = yes
 			normal_or_historical_nations = yes

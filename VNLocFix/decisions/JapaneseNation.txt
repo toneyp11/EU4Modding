@@ -4,7 +4,10 @@ country_decisions = {
 	unite_japan = {
 		major = yes
 		potential = {
-			NOT = { was_tag = JAP }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = JAP }
+			}
 			NOT = { tag = JAP }
 			NOT = { has_country_flag = formed_japan_flag }
 			was_never_end_game_tag_trigger = yes
@@ -97,7 +100,10 @@ country_decisions = {
 	united_japan = {
 		major = yes
 		potential = {
-			NOT = { was_tag = JAP }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = JAP }
+			}
 			has_reform = shogunate
 			NOT = { has_country_flag = formed_japan_flag }
 			was_never_end_game_tag_trigger = yes
@@ -165,7 +171,10 @@ country_decisions = {
 	united_japan_daimyo = {
 		major = yes
 		potential = {
-			NOT = { was_tag = JAP }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = JAP }
+			}
 			NOT = { tag = JAP }
 			NOT = { has_country_flag = formed_japan_flag }
 			was_never_end_game_tag_trigger = yes

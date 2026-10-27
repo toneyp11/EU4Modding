@@ -3,7 +3,10 @@ country_decisions = {
 	usa_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = USA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = USA }
+			}
 			OR = {
 				tag = TEX
 				tag = FLO

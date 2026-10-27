@@ -65,7 +65,10 @@ country_decisions = {
 	lanfang_decision_formation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = LFA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = LFA }
+			}
 			tag = SMB
 			owns = 4802
 			normal_or_historical_nations = yes

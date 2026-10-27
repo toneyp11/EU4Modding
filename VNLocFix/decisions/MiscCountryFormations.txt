@@ -3,7 +3,10 @@ country_decisions = {
 	hannoverian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = HAN }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = HAN }
+			}
 			OR = {
 				primary_culture = hannoverian
 				primary_culture = eastphalian
@@ -117,7 +120,10 @@ country_decisions = {
 	westfalian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = WES }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = WES }
+			}
 			OR = {
 				primary_culture = hannoverian #Westphalian
 				primary_culture = hessian
@@ -244,7 +250,10 @@ country_decisions = {
 	greek_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = GRE }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = GRE }
+			}
 			OR = {
 				primary_culture = greek
 				primary_culture = maniot

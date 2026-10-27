@@ -3,7 +3,10 @@ country_decisions = {
 	ruthenian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = UKR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = UKR }
+			}
 			OR = {
 				primary_culture = byelorussian
 				primary_culture = ruthenian

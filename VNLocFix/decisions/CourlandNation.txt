@@ -3,7 +3,10 @@ country_decisions = {
 	couronian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = KUR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = KUR }
+			}
 			normal_or_historical_nations = yes
 			OR = {
 				ai = no
@@ -102,7 +105,10 @@ country_decisions = {
 	couronian_nation_baltic_german = {
 		major = yes
 		potential = {
-			NOT = { was_tag = KUR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = KUR }
+			}
 			primary_culture = baltic_german
 			NOT = {
 				OR = {

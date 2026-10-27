@@ -2,7 +2,10 @@ country_decisions = {
 	scottish_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SCO }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SCO }
+			}
 			OR = {
 				primary_culture = scottish
 				primary_culture = highland_scottish

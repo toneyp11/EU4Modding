@@ -3,7 +3,10 @@ country_decisions = {
 	form_kingdom_of_prussia = {
 		major = yes
 		potential = {
-			NOT = { was_tag = PRU }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = PRU }
+			}
 			tag = BRA
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
@@ -196,7 +199,10 @@ country_decisions = {
 	prussian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = PTH }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = PTH }
+			}
 			OR = {
 				primary_culture = prussian
 				primary_culture = pruthenian
@@ -395,7 +401,10 @@ country_decisions = {
 	prussian_nation_general = {
 		major = yes
 		potential = {
-			NOT = { was_tag = PRU }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = PRU }
+			}
 			OR = {
 				primary_culture = pommeranian
 				primary_culture = central_margravian

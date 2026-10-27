@@ -3,7 +3,10 @@ country_decisions = {
 	romanian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = RMN }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = RMN }
+			}
 			culture_group = vlach
 			NOT = { tag = AVI }
 			NOT = { tag = PAP }

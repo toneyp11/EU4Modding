@@ -46,7 +46,15 @@ SOURCES = [
     (r"C:/Program Files (x86)/Steam/steamapps/common/Europa Universalis IV", "vanilla"),
     (r"C:/Program Files (x86)/Steam/steamapps/workshop/content/236850/684459310", "VN"),
 ]
-GUARD = "\t\t\tNOT = {{ was_tag = {tag} }}\t# VNLocFix: no re-forming a tag we once held\n"
+# The guard is overridable from the console with `set_flag vnfix_allow_reform`.
+# A nation already caught in a loop has BOTH tags in its history, so the guard freezes
+# it on whichever side it happened to be on when the fix landed - which may not be the
+# one you want. Set the flag, let the formation fire, clear it again, and it locks on
+# the tag you chose. Loops can resume while it is set, so clear it promptly.
+GUARD = ("\t\t\tOR = {{\t# VNLocFix: no re-forming a tag we once held\n"
+         "\t\t\t\thas_global_flag = vnfix_allow_reform\n"
+         "\t\t\t\tNOT = {{ was_tag = {tag} }}\n"
+         "\t\t\t}}\n")
 
 
 def block_end(text: str, start: int) -> int:
@@ -75,7 +83,7 @@ def patch(text: str) -> tuple[str, int]:
         if not pot:
             continue
         # already guarded for this tag? (idempotent)
-        if re.search(rf"was_tag = {tag}\s*\}}\s*#\s*VNLocFix", blk):
+        if re.search(rf"VNLocFix[\s\S]{{0,140}}?was_tag = {tag}\b", blk):
             continue
         edits.append((m.end() + pot.end(), GUARD.format(tag=tag)))
     for pos, ins in sorted(edits, reverse=True):

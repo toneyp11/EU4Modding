@@ -3,7 +3,10 @@ country_decisions = {
 	egyptian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = EGY }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = EGY }
+			}
 			OR = {
 				primary_culture = al_misr_arabic
 				primary_culture = old_egyptian
@@ -131,7 +134,10 @@ country_decisions = {
 	adopt_mamluk_government = {
 		major = yes
 		potential = {
-			NOT = { was_tag = MAM }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = MAM }
+			}
 			is_year = 1250
 			or = {
 				has_reform = iqta

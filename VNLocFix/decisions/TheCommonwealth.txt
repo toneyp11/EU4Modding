@@ -3,7 +3,10 @@ country_decisions = {
 	pol_commonwealth = {
 		major = yes
 		potential = {
-			NOT = { was_tag = PLC }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = PLC }
+			}
 			tag = POL
 			LIT = { exists = yes }
 			NOT = { exists = PLC }
@@ -132,7 +135,10 @@ country_decisions = {
 	lit_commonwealth = {
 		major = yes
 		potential = {
-			NOT = { was_tag = PLC }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = PLC }
+			}
 			tag = LIT
 			POL = {
 				exists = yes
@@ -271,7 +277,10 @@ country_decisions = {
 	commonwealth_enforced = {
 		major = yes
 		potential = {
-			NOT = { was_tag = PLC }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = PLC }
+			}
 			OR = {
 				tag = LIT
 				tag = POL

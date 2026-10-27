@@ -3,7 +3,10 @@ country_decisions = {
 	british_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = GBR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = GBR }
+			}
 			OR = {
 				culture_group = british
 				primary_culture = welsh
@@ -137,7 +140,10 @@ country_decisions = {
 	british_nation_diplomatically = {
 		major = yes
 		potential = {
-			NOT = { was_tag = GBR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = GBR }
+			}
 			OR = {
 				AND = {
 					tag = ENG
@@ -273,7 +279,10 @@ country_decisions = {
 	force_british_union_debate = {
 		major = yes
 		potential = {
-			NOT = { was_tag = GBR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = GBR }
+			}
 			has_government_attribute = english_parliament
 			ai = no
 			normal_or_historical_nations = yes
@@ -354,7 +363,10 @@ country_decisions = {
 	force_french_union_debate = {
 		major = yes
 		potential = {
-			NOT = { was_tag = AVE }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = AVE }
+			}
 			has_government_attribute = english_parliament
 			ai = no
 			normal_or_historical_nations = yes

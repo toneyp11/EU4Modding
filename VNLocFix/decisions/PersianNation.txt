@@ -2,7 +2,10 @@ country_decisions = {
 	persian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = PER }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = PER }
+			}
 			# if = {
 			# 	limit = { has_dlc = "King of Kings" }
 			# 	OR = {

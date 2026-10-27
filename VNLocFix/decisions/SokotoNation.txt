@@ -3,7 +3,10 @@ country_decisions = {
 	sokoto_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SOK }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SOK }
+			}
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
 			NOT = { has_country_flag = formed_sokoto_flag }

@@ -2,7 +2,10 @@ country_decisions = {
 	bavaria_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BAV }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BAV }
+			}
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
 			was_never_german_regional_tag_trigger = yes
@@ -184,7 +187,10 @@ country_decisions = {
 	pomerania_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = POM }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = POM }
+			}
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
 			was_never_german_regional_tag_trigger = yes
@@ -382,7 +388,10 @@ country_decisions = {
 	franconia_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = FKN }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = FKN }
+			}
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
 			was_never_german_regional_tag_trigger = yes
@@ -531,7 +540,10 @@ country_decisions = {
 	swabia_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SWA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SWA }
+			}
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
 			was_never_german_regional_tag_trigger = yes
@@ -678,7 +690,10 @@ country_decisions = {
 	saxony_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SAX }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SAX }
+			}
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
 			was_never_german_regional_tag_trigger = yes
@@ -827,7 +842,10 @@ country_decisions = {
 	hannoverian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = HAN }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = HAN }
+			}
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
 			was_never_german_regional_tag_trigger = yes
@@ -967,7 +985,10 @@ country_decisions = {
 	westfalian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = WES }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = WES }
+			}
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
 			was_never_german_regional_tag_trigger = yes

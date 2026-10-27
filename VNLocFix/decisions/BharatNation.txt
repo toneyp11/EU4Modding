@@ -3,7 +3,10 @@ country_decisions = {
 	bharat_nation_dravidian = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BHA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BHA }
+			}
 			normal_or_historical_nations = yes
 			NOT = { has_country_flag = formed_india_flag }
 			was_never_end_game_tag_trigger = yes
@@ -166,7 +169,10 @@ country_decisions = {
 	bharat_nation_western_aryan = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BHA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BHA }
+			}
 			normal_or_historical_nations = yes
 			NOT = { has_country_flag = formed_india_flag }
 			was_never_end_game_tag_trigger = yes
@@ -329,7 +335,10 @@ country_decisions = {
 	bharat_nation_hindusthani = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BHA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BHA }
+			}
 			normal_or_historical_nations = yes
 			NOT = { has_country_flag = formed_india_flag }
 			was_never_end_game_tag_trigger = yes
@@ -492,7 +501,10 @@ country_decisions = {
 	bharat_nation_eastern_aryan = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BHA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BHA }
+			}
 			normal_or_historical_nations = yes
 			NOT = { has_country_flag = formed_india_flag }
 			was_never_end_game_tag_trigger = yes
@@ -655,7 +667,10 @@ country_decisions = {
 	bharat_nation_central_indic = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BHA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BHA }
+			}
 			normal_or_historical_nations = yes
 			NOT = { has_country_flag = formed_india_flag }
 			was_never_end_game_tag_trigger = yes

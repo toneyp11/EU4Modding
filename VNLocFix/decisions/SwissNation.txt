@@ -2,7 +2,10 @@ country_decisions = {
 	switzerland_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SWI }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SWI }
+			}
 			OR = {
 				primary_culture = swiss
 				primary_culture = romansch

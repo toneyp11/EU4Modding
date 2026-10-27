@@ -3,7 +3,10 @@ country_decisions = {
 	alaska_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = ALA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = ALA }
+			}
 			NOT = { has_country_flag = changed_from_colonial_nation }
 			was_never_end_game_tag_trigger = yes
 			is_nomad = no

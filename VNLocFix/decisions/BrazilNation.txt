@@ -3,7 +3,10 @@ country_decisions = {
 	brazil_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BRZ }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BRZ }
+			}
 			NOT = { has_country_flag = changed_from_colonial_nation }
 			was_never_end_game_tag_trigger = yes
 			is_nomad = no
@@ -126,7 +129,10 @@ country_decisions = {
 	por_flee_to_brazil = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BRZ }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BRZ }
+			}
 			NOT = { has_country_flag = changed_from_colonial_nation }
 			NOT = { has_country_flag = fled_to_brazil }
 			was_never_end_game_tag_trigger = yes

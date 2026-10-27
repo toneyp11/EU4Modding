@@ -3,7 +3,10 @@ country_decisions = {
 	georgia_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = GEO }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = GEO }
+			}
 			culture_group = caucasian
 			NOT = { tag = GEO }
 			normal_or_historical_nations = yes

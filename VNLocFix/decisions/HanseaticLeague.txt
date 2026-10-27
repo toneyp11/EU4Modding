@@ -2,7 +2,10 @@ country_decisions = {
 	declare_hanseatic_league = {
 		major = yes
 		potential = {
-			NOT = { was_tag = HSA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = HSA }
+			}
 			owns = 13
 			OR = {
 				culture_group = germanic

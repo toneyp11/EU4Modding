@@ -3,7 +3,10 @@ country_decisions = {
 	armenia_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = ARM }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = ARM }
+			}
 			culture_group = armenian_group
 			NOT = { tag = ARM }
 			NOT = { tag = PAP }

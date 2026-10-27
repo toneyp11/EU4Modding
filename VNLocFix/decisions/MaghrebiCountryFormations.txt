@@ -3,7 +3,10 @@ country_decisions = {
 	moroccan_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = MOR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = MOR }
+			}
 			OR = {
 				primary_culture = moroccan
 				AND = {
@@ -146,7 +149,10 @@ country_decisions = {
 	algiers_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = ALG }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = ALG }
+			}
 			OR = {
 				primary_culture = algerian
 				AND = {
@@ -276,7 +282,10 @@ country_decisions = {
 	tunisian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = TUN }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = TUN }
+			}
 			OR = {
 				primary_culture = tunisian
 				AND = {
@@ -402,7 +411,10 @@ country_decisions = {
 	tripoli_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = TRP }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = TRP }
+			}
 			OR = {
 				primary_culture = tunisian
 				culture_group = maghrebi

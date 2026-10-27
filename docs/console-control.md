@@ -98,3 +98,26 @@ get through a run, then clear it for the endgame.
 
 Check it is in effect with `ATOOLS unify P` in the log - that trace now covers both a
 held colonial parent and a held last province.
+
+## Choosing which nation a tag loop settles on (VNLocFix)
+
+VNLocFix stops formation loops by adding `NOT = { was_tag = <target> }` to every
+formation decision, so a nation cannot re-form a tag it has previously held. Loops
+stop; legitimate progression (Swabia then Germany later) still works, because the
+guard only names the tag that decision forms.
+
+A nation ALREADY caught in a loop has both tags in its history, so the guard freezes
+it on whichever side it was on when the fix landed. Observed: Swabia had swapped 128
+times and settled as SWA, with the Süddeutscher Bund then permanently blocked.
+
+To move it to the other tag once:
+
+```
+set_flag vnfix_allow_reform     # formations may re-form a previously held tag
+                                # ... wait for the decision to fire (AI checks yearly)
+clr_flag vnfix_allow_reform     # locks it on the tag it is now on
+```
+
+Loops can resume while the flag is set, so clear it as soon as the formation happens.
+Watch for the country changing name on the map, or check the save: the tag with
+provinces is the live one.

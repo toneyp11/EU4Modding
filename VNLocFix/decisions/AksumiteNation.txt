@@ -2,7 +2,10 @@ country_decisions = {
 	aksumite_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = AKS }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = AKS }
+			}
 			normal_or_historical_nations = yes
 			if = {
 				limit = {

@@ -716,7 +716,10 @@ country_decisions = {
 	form_brandenburg = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BRA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BRA }
+			}
 			primary_culture = central_margravian
 			NOT = { exists = BRA }
 			NOT = { exists = PRU }
@@ -1142,7 +1145,10 @@ country_decisions = {
 	form_israel = {
 		major = yes
 		potential = {
-			NOT = { was_tag = ISR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = ISR }
+			}
 			religion = jewish
 			NOT = { exists = ISR }
 			NOT = { tag = KOJ }

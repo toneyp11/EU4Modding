@@ -3,7 +3,10 @@ country_decisions = {
 	turkish_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = RUM }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = RUM }
+			}
 			primary_culture = turkish
 			NOT = { tag = TUR }
 			NOT = { tag = SJK }

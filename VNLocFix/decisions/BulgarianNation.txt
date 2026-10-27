@@ -2,7 +2,10 @@ country_decisions = {
 	bulgaria_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BUL }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BUL }
+			}
 			primary_culture = bulgarian
 			NOT = { tag = BUL }
 			NOT = { tag = HLR }

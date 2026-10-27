@@ -2,7 +2,10 @@ country_decisions = {
 	livonian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = LVA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = LVA }
+			}
 			OR = {
 				tag = RIG
 				tag = RGS
@@ -117,7 +120,10 @@ country_decisions = {
 	livonian_nation_batlic_german = {
 		major = yes
 		potential = {
-			NOT = { was_tag = LVA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = LVA }
+			}
 			primary_culture = baltic_german
 			NOT = { exists = LVA }
 			NOT = {

@@ -3,7 +3,10 @@ country_decisions = {
 	polish_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = POL }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = POL }
+			}
 			OR = {
 				primary_culture = polish
 				primary_culture = schlesian

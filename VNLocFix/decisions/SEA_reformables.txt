@@ -2,7 +2,10 @@ country_decisions = {
 	restore_dai_viet = {
 		major = yes
 		potential = {
-			NOT = { was_tag = DAI }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = DAI }
+			}
 			normal_or_historical_nations = yes
 			NOT = { has_country_flag = formed_dai_viet_flag }
 			was_never_end_game_tag_trigger = yes
@@ -113,7 +116,10 @@ country_decisions = {
 	restore_lan_xang = {
 		major = yes
 		potential = {
-			NOT = { was_tag = LXA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = LXA }
+			}
 			normal_or_historical_nations = yes
 			NOT = { has_country_flag = formed_lan_xang_flag }
 			was_never_end_game_tag_trigger = yes

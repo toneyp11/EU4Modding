@@ -3,7 +3,10 @@ country_decisions = {
 	sardinia_piedmont_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SPI }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SPI }
+			}
 			normal_or_historical_nations = yes
 			OR = {
 				ai = no
@@ -106,7 +109,10 @@ country_decisions = {
 	sardinia_piedmont_nation_inherit = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SPI }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SPI }
+			}
 			OR = {
 				AND = {
 					tag = SAV

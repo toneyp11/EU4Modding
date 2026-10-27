@@ -3,7 +3,10 @@ country_decisions = {
 	yugoslav_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = MGF }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = MGF }
+			}
 			culture_group = south_slavic
 			NOT = { exists = MGF }
 			NOT = { tag = BYZ }
@@ -84,7 +87,10 @@ country_decisions = {
 	arpitan_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = XAP }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = XAP }
+			}
 			OR = {
 				primary_culture = arpitan
 				primary_culture = vivaro_alpine
@@ -180,7 +186,10 @@ country_decisions = {
 	lbv_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = LBV }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = LBV }
+			}
 			OR = {
 				primary_culture = lombard
 				primary_culture = langobardic
@@ -264,7 +273,10 @@ country_decisions = {
 	wurttemberg_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = WUR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = WUR }
+			}
 			OR = {
 				tag = URC
 				tag = SGT
@@ -335,7 +347,10 @@ country_decisions = {
 	lotharingian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = LOT }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = LOT }
+			}
 			primary_culture = lorrainian
 			NOT = { exists = LOT }
 			OR = {
@@ -420,7 +435,10 @@ country_decisions = {
 	swabian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SWA }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SWA }
+			}
 			OR = {
 				primary_culture = swabian
 				primary_culture = boden_alemannic
@@ -533,7 +551,10 @@ country_decisions = {
 	franconian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = FKN }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = FKN }
+			}
 			OR = {
 				primary_culture = franconian
 				primary_culture = moselle_franconian
@@ -640,7 +661,10 @@ country_decisions = {
 	lombardian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = XKK }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = XKK }
+			}
 			OR = {
 				culture_group = latin
 				primary_culture = langobardic
@@ -750,7 +774,10 @@ country_decisions = {
 	sicilian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SIC }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SIC }
+			}
 			OR = {
 				culture_group = latin
 				primary_culture = langobardic
@@ -857,7 +884,10 @@ country_decisions = {
 	romagna_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = RMG }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = RMG }
+			}
 			OR = {
 				primary_culture = romagnan
 				tag = BLG
@@ -920,7 +950,10 @@ country_decisions = {
 	belgian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BGU }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BGU }
+			}
 			OR = {
 				primary_culture = wallonian
 				primary_culture = flemish
@@ -1016,7 +1049,10 @@ country_decisions = {
 	slovenian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SLV }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SLV }
+			}
 			primary_culture = slovenian
 			NOT = { tag = AVI }
 			NOT = { tag = PAP }
@@ -1081,7 +1117,10 @@ country_decisions = {
 	sgc_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SGC }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SGC }
+			}
 			culture_group = germanic
 			capital_scope = {
 				superregion = germanysouth_superregion
@@ -1186,7 +1225,10 @@ country_decisions = {
 	ngc_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = NGC }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = NGC }
+			}
 			culture_group = germanic
 			capital_scope = {
 				superregion = germanynorth_superregion
@@ -1291,7 +1333,10 @@ country_decisions = {
 	mecklenburg_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = MKL }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = MKL }
+			}
 			primary_culture = pommeranian
 			OR = {
 				tag = SWX
@@ -1384,7 +1429,10 @@ country_decisions = {
 	holstein_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SHL }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SHL }
+			}
 			primary_culture = lower_saxon
 			OR = {
 				tag = RSB
@@ -1461,7 +1509,10 @@ country_decisions = {
 	palatine_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = PAL }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = PAL }
+			}
 			dynasty = "von Wittelsbach"
 			OR = {
 				tag = UPA
@@ -1533,7 +1584,10 @@ country_decisions = {
 	brunswick_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BRU }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BRU }
+			}
 			primary_culture = eastphalian
 			OR = {
 				tag = CLB
@@ -1606,7 +1660,10 @@ country_decisions = {
 	pomerania_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = POM }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = POM }
+			}
 			primary_culture = pommeranian
 			normal_or_historical_nations = yes
 			NOT = { exists = POM }
@@ -1686,7 +1743,10 @@ country_decisions = {
 	bavaria_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BAV }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BAV }
+			}
 			primary_culture = bavarian
 			NOT = { exists = BAV }
 			was_never_end_game_tag_trigger = yes
@@ -1756,7 +1816,10 @@ country_decisions = {
 	silesia_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SIL }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SIL }
+			}
 			primary_culture = schlesian
 			NOT = { exists = SIL }
 			NOT = { tag = BOH }
@@ -1834,7 +1897,10 @@ country_decisions = {
 	alsace_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = ALS }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = ALS }
+			}
 			primary_culture = boden_alemannic
 			capital_scope = { region = alsace_region }
 			NOT = { tag = AVI }
@@ -1917,7 +1983,10 @@ country_decisions = {
 	eastfrisia_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = EFR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = EFR }
+			}
 			primary_culture = east_frisian
 			capital_scope = {
 				OR = {
@@ -2022,7 +2091,10 @@ country_decisions = {
 	westfrisia_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = FRI }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = FRI }
+			}
 			primary_culture = east_frisian
 			capital_scope = {
 				OR = {
@@ -2126,7 +2198,10 @@ country_decisions = {
 	aquitaine_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = AQT }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = AQT }
+			}
 			OR = {
 				primary_culture = occitain
 				primary_culture = gascon
@@ -2231,7 +2306,10 @@ country_decisions = {
 	frankish_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = FKE }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = FKE }
+			}
 			owns = 2995
 			OR = {
 				culture_group = french
@@ -2390,7 +2468,10 @@ country_decisions = {
 	welsh_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = WLS }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = WLS }
+			}
 			primary_culture = welsh
 			NOT = { exists = WLS }
 			NOT = { tag = ASE }
@@ -2466,7 +2547,10 @@ country_decisions = {
 	sardinian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SAR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SAR }
+			}
 			primary_culture = sardinian
 			NOT = { tag = SIC }
 			NOT = { tag = SPI }
@@ -2566,7 +2650,10 @@ country_decisions = {
 	moldovan_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = MOL }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = MOL }
+			}
 			primary_culture = moldovan
 			NOT = { exists = MOL }
 			NOT = { tag = RMN }
@@ -2655,7 +2742,10 @@ country_decisions = {
 	wallachian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = WAL }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = WAL }
+			}
 			normal_or_historical_nations = yes
 			primary_culture = wallachian
 			was_never_end_game_tag_trigger = yes
@@ -2742,7 +2832,10 @@ country_decisions = {
 	serbian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SER }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SER }
+			}
 			normal_or_historical_nations = yes
 			primary_culture = serbian
 			was_never_end_game_tag_trigger = yes
@@ -2837,7 +2930,10 @@ country_decisions = {
 	albanian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = ALB }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = ALB }
+			}
 			normal_or_historical_nations = yes
 			primary_culture = albanian
 			was_never_end_game_tag_trigger = yes
@@ -2923,7 +3019,10 @@ country_decisions = {
 	macedonian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = MXD }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = MXD }
+			}
 			normal_or_historical_nations = yes
 			culture_group = south_slavic
 			OR = {
@@ -3101,7 +3200,10 @@ country_decisions = {
 	dalmatian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = DLM }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = DLM }
+			}
 			normal_or_historical_nations = yes
 			primary_culture = dalmatian
 			was_never_end_game_tag_trigger = yes
@@ -3328,7 +3430,10 @@ country_decisions = {
 	austrian_empire = {
 		major = yes
 		potential = {
-			NOT = { was_tag = EAH }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = EAH }
+			}
 			normal_or_historical_nations = yes
 			tag = HAB
 			primary_culture = austrian
@@ -3443,7 +3548,10 @@ country_decisions = {
 	lithuanian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = LIT }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = LIT }
+			}
 			normal_or_historical_nations = yes
 			OR = {
 				primary_culture = lithuanian
@@ -3549,7 +3657,10 @@ country_decisions = {
 	african_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = IFQ }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = IFQ }
+			}
 			OR = {
 				primary_culture = tunisian
 				primary_culture = algerian
@@ -3674,7 +3785,10 @@ country_decisions = {
 	iraqi_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = IRQ }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = IRQ }
+			}
 			primary_culture = al_iraqiya_arabic
 			NOT = { tag = ILK }
 			NOT = { tag = GLH }
@@ -3767,7 +3881,10 @@ country_decisions = {
 	syrian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SYR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SYR }
+			}
 			primary_culture = al_suryah_arabic
 			NOT = { tag = ILK }
 			NOT = { tag = GLH }
@@ -3869,7 +3986,10 @@ country_decisions = {
 	assyrian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = ASY }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = ASY }
+			}
 			OR = {
 				religion = nestorian
 				religion = mandaeism
@@ -3981,7 +4101,10 @@ country_decisions = {
 	circassian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = CIR }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = CIR }
+			}
 			culture_group = abkhazian_group
 			NOT = { tag = ILK }
 			NOT = { tag = GLH }
@@ -4055,7 +4178,10 @@ country_decisions = {
 	finnish_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = FIN }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = FIN }
+			}
 			OR = {
 				primary_culture = finnish
 				primary_culture = tavastian
@@ -4149,7 +4275,10 @@ country_decisions = {
 	estonian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = EST }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = EST }
+			}
 			OR = {
 				primary_culture = estonian
 				primary_culture = livlander
@@ -4246,7 +4375,10 @@ country_decisions = {
 	letonian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = LTG }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = LTG }
+			}
 			OR = {
 				primary_culture = latvian
 				primary_culture = semigallian
@@ -4349,7 +4481,10 @@ country_decisions = {
 	mazovian_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = MAZ }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = MAZ }
+			}
 			primary_culture = mazovian
 			NOT = { exists = MAZ }
 			NOT = { tag = POL }
@@ -4436,7 +4571,10 @@ country_decisions = {
 	piedmontese_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = PIE }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = PIE }
+			}
 			primary_culture = piedmontese
 			NOT = { exists = PIE }
 			NOT = { exists = SPI }
@@ -4510,7 +4648,10 @@ country_decisions = {
 	breton_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = BRI }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = BRI }
+			}
 			primary_culture = breton
 			NOT = { exists = BRI }
 			was_never_end_game_tag_trigger = yes
@@ -4588,7 +4729,10 @@ country_decisions = {
 	latin_empire = {
 		major = yes
 		potential = {
-			NOT = { was_tag = LAE }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = LAE }
+			}
 			OR = {
 				owns = 2233
 				AND = {
@@ -4720,7 +4864,10 @@ country_decisions = {
 	kurdish_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = KRD }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = KRD }
+			}
 			culture_group = iranian_tribal
 			NOT = { tag = IRQ }
 			NOT = { tag = TUR }
@@ -4869,7 +5016,10 @@ country_decisions = {
 	macedonian_empire_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = MCD }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = MCD }
+			}
 			owns = 2398
 			culture_group = byzantine
 			NOT = { tag = HLR }
@@ -5043,7 +5193,10 @@ country_decisions = {
 	khorasan_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = KHO }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = KHO }
+			}
 			primary_culture = khorasani
 			NOT = { tag = SJK }
 			NOT = { tag = PER }
@@ -5134,7 +5287,10 @@ country_decisions = {
 	saxon_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SAX }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SAX }
+			}
 			primary_culture = saxon
 			NOT = { exists = SAX }
 			was_never_end_game_tag_trigger = yes
@@ -5209,7 +5365,10 @@ country_decisions = {
 	altsaxon_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = SXN }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = SXN }
+			}
 			primary_culture = lower_saxon
 			NOT = { tag = AVI }
 			NOT = { tag = PAP }

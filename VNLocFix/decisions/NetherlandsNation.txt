@@ -3,7 +3,10 @@ country_decisions = {
 	netherlands_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = NED }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = NED }
+			}
 			culture_group = dutch_group
 			NOT = { tag = NED }
 			NOT = { tag = BGU }

@@ -3,7 +3,10 @@ country_decisions = {
 	tatar_nation = {
 		major = yes
 		potential = {
-			NOT = { was_tag = GLH }	# VNLocFix: no re-forming a tag we once held
+			OR = {	# VNLocFix: no re-forming a tag we once held
+				has_global_flag = vnfix_allow_reform
+				NOT = { was_tag = GLH }
+			}
 			culture_group = oghuz
 			NOT = { primary_culture = turkish }
 			NOT = { primary_culture = azerbaijani }
