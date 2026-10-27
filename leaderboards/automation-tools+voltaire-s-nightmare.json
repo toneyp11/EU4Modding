@@ -16,8 +16,8 @@
    "label": "",
    "nations": [
     {
-     "tag": "CRO",
-     "name": "",
+     "tag": "MGF",
+     "name": "Yugoslavia",
      "raw": 4318.0,
      "dev": 4152.4,
      "provinces": 847,
@@ -84,7 +84,7 @@
      "raw": 2482.0,
      "dev": 2467.81,
      "provinces": 466,
-     "overlord": "CRO",
+     "overlord": "MGF",
      "parent": ""
     },
     {
@@ -122,6 +122,13 @@
      "provinces": 1092,
      "overlord": "",
      "parent": ""
+    }
+   ],
+   "edits": [
+    {
+     "when": "2026-10-27T18:13:24",
+     "what": "CRO -> MGF (Croatia -> Yugoslavia)",
+     "why": "the VNLocFix formation guard settles this loop on Yugoslavia; this run was recorded before the guard existed and froze on Croatia"
     }
    ]
   },
