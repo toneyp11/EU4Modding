@@ -1,0 +1,288 @@
+country_decisions = {
+	persian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = PER }	# VNLocFix: no re-forming a tag we once held
+			# if = {
+			# 	limit = { has_dlc = "King of Kings" }
+			# 	OR = {
+			# 		culture_group = iranian
+			# 		primary_culture = azerbaijani
+			# 	}
+			# }
+			#else = {
+				OR = {
+					culture_group = iranian
+					primary_culture = azerbaijani
+					tag = AKK
+				}
+			#}
+			OR = {
+				ai = no
+				NOT = { exists = PER }
+			}
+			NOT = { tag = SJK }
+			NOT = { tag = ERS }
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = { tag = PAP }
+			NOT = { tag = TUR }
+			NOT = { tag = BYZ }
+			NOT = { tag = ARB }
+			NOT = { tag = AVI }
+			NOT = { tag = FKE }
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_persia_flag }
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			OR = {
+				ai = no
+				NOT = { exists = PER }
+			}
+			# if = {
+			# 	limit = {
+			# 		OR = {
+			# 			tag = QAR
+			# 			was_tag = QAR
+			# 			tag = AKK
+			# 			was_tag = AKK
+			# 		}
+			# 		has_dlc = "King of Kings"
+			# 	}
+			# 	has_country_flag = turkoman_can_form_persia
+			# }
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				and = {
+					root = { tag = TIM }
+					or = {
+						owned_by = FRS
+						owned_by = KHO
+						owned_by = QOM
+						owned_by = LRI
+						owned_by = ARD
+					}
+				}
+				province_id = 7533		# Hamadan
+				province_id = 7554		# Isfahan
+				province_id = 7415		# Yazd
+				province_id = 7574		# Qom
+				province_id = 7645		# Qazvin
+				AND = {
+					province_id = 7611
+					ROOT = { NOT = { owns_core_province = 7448 } }
+				}
+				AND = {
+					province_id = 7448
+					ROOT = { NOT = { owns_core_province = 7611 } }
+				}
+				AND = {
+					province_id = 7693
+					ROOT = { NOT = { owns_core_province = 7382 } }
+					ROOT = { NOT = { owns_core_province = 7334 } }
+				}
+				AND = {
+					province_id = 7382
+					ROOT = { NOT = { owns_core_province = 7693 } }
+					ROOT = { NOT = { owns_core_province = 7334 } }
+				}
+				AND = {
+					province_id = 7334
+					ROOT = { NOT = { owns_core_province = 7693 } }
+					ROOT = { NOT = { owns_core_province = 7382 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 7533		# Hamadan
+			owns_core_province = 7554		# Isfahan
+			owns_core_province = 7415		# Yazd
+			owns_core_province = 7574		# Qom
+			owns_core_province = 7645		# Qazvin
+			OR = {
+				owns_core_province = 7611		# Amol
+				owns_core_province = 7448		# Shiraz
+			}
+			OR = {
+				owns_core_province = 7693		# Tabriz
+				owns_core_province = 7382		# Kerman
+				owns_core_province = 7334		# Mashhad
+			}
+			NOT = { exists = PER }
+			NOT = { exists = ERS }
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			is_tribal = no
+			if = {
+				limit = {
+					tag = TIM
+				}
+				not = { exists = FRS }
+				not = { exists = KHO }
+				not = { exists = QOM }
+				not = { exists = LRI }
+				not = { exists = ARD }
+			}
+		}
+		effect = {
+			change_tag = PER
+			#swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+					is_revolutionary = no
+				}
+				change_government = monarchy
+			}
+			set_government_rank = 6
+			if = {
+				limit = { is_revolutionary = no NOT = { religion = zoroastrian } }
+				add_government_reform = persian_government_reform
+			}
+			if = {
+				limit = { is_revolutionary = no religion = zoroastrian }
+				add_government_reform = zoroastrian_persian_government_reform
+			}
+			if = {
+				limit = {
+					has_reform = states_general_reform
+				}
+				remove_government_reform = states_general_reform
+			}
+			persia_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = PER
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 25
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_dlc = "King of Kings" }
+						NOT = { primary_culture = mazandarani }
+					}
+					NOT = { primary_culture = persian }
+				}
+				change_primary_culture = persian
+			}
+			set_country_flag = formed_persia_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			# if = {
+			# 	limit = { has_dlc = "King of Kings" }
+			# 	unlock_estate = {
+			# 		estate = estate_qizilbash
+			# 	}
+			# }
+			
+			# if = {
+			# 	limit = {
+			# 		has_country_modifier = TIM_dev_cost_until_persia_formation
+			# 	}
+			# 	custom_tooltip = " "
+			# 	remove_country_modifier = TIM_dev_cost_until_persia_formation
+			# }
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = {
+					calc_true_if = {
+						owns_core_province = 7533		# Hamadan
+						owns_core_province = 7554		# Isfahan
+						owns_core_province = 7415		# Yazd
+						owns_core_province = 7574		# Qom
+						owns_core_province = 7645		# Qazvin
+						OR = {
+							owns_core_province = 7611		# Amol
+							owns_core_province = 7448		# Shiraz
+						}
+						OR = {
+							owns_core_province = 7693		# Tabriz
+							owns_core_province = 7382		# Kerman
+							owns_core_province = 7334		# Mashhad
+						}
+						amount = 5
+					}
+				}
+			}
+		}
+		ai_importance = 400
+	}
+	rename_to_iran = {
+		potential = {
+			or = {
+				tag = ERS
+				tag = PER
+			}
+			is_revolutionary = yes
+			NOT = { has_country_flag = is_revolutionary_iran_flag }
+		}
+		allow = {
+			is_at_war = no
+		}
+		effect = {
+			restore_country_name = yes
+			override_country_name = REV_IRAN_STRING
+			set_country_flag = is_revolutionary_iran_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 0
+	}
+	rename_to_iran_non_rev = {
+		potential = {
+			or = {
+				tag = ERS
+				tag = PER
+			}
+			is_revolutionary = no
+			NOT = { has_country_flag = is_iran_flag }
+		}
+		allow = {
+			is_at_war = no
+		}
+		effect = {
+			restore_country_name = yes
+			override_country_name = IRAN_STRING
+			set_country_flag = is_iran_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 0
+	}
+}

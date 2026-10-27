@@ -1,0 +1,166 @@
+country_decisions = {
+
+	restore_byzantine_empire = {
+		major = yes
+		potential = {
+			NOT = { was_tag = BYZ }	# VNLocFix: no re-forming a tag we once held
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = BYZ }
+			OR = {
+				was_never_end_game_tag_trigger = yes
+				AND = {
+					was_tag = BYZ
+					tag = MOE
+					has_country_flag = BYZ_accepted_ottoman_threat
+				}
+				tag = NKA
+			}
+			culture_group = byzantine
+			religion = orthodox
+		}
+		provinces_to_highlight = {
+			if = {
+				limit = { ROOT = { tag = NKA } }
+				OR = {
+					province_id = 2233
+					province_id = 573
+					province_id = 1060
+					province_id = 1051
+					province_id = 355
+					province_id = 1054
+					province_id = 2318
+				}
+			}
+			else = {
+				OR = {
+					province_id = 2233
+					province_id = 573
+					province_id = 1060
+					province_id = 1051
+					province_id = 355
+					province_id = 1054
+					province_id = 2318
+					province_id = 708
+					province_id = 611
+					province_id = 2066
+					province_id = 2398
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			2233 = { is_state = yes }
+			owns = 2233 # Constantinople
+			owns = 573	# Edirne
+			owns = 1060	# Bithynia
+			owns = 1051	# Bursa
+			owns = 355	# Smyrna
+			owns = 1054	# Biga
+			owns = 2318 # Philadelphia
+			OR = {
+				tag = NKA
+				AND = {
+					owns = 708	# Kozani
+					owns = 611	# Morea
+					owns = 2066 # Macedonia
+					owns = 2398 # Salonica
+				}
+			}
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+		}
+		effect = {
+			change_tag = BYZ
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			give_area_claims = { group = anatolia_superregion tag = BYZ }
+			give_area_claims = { group = albania_region tag = BYZ }
+			give_area_claims = { group = bulgaria_region tag = BYZ }
+			give_area_claims = { group = hellas_region tag = BYZ }
+			give_area_claims = { group = furthergreece_region tag = BYZ }
+			give_area_claims = { group = macedonia_region tag = BYZ }
+			give_area_claims = { group = thrace_region tag = BYZ }
+			give_area_claims = { group = greekislands_region tag = BYZ }
+			random_owned_province = {
+				limit = { culture = greek }
+				add_base_tax = 1
+			}
+			random_owned_province = {
+				limit = { culture = greek }
+				add_base_tax = 1
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+			BYZ = {
+				set_capital = 2233 # Constantinople
+				add_core = 2233 # Constantinople
+			}
+			if = {
+				limit = {
+					is_part_of_hre = yes
+				}
+				every_owned_province = {
+					limit = {
+						is_part_of_hre = yes
+					}
+					set_in_empire = no
+				}
+			}
+			if = {
+				limit = { has_global_flag = hagia_sophia_now_mosque }
+				clr_global_flag = hagia_sophia_now_mosque
+				show_ambient_object = hagia_sophia
+				hide_ambient_object = hagia_sophia_minarets
+			}
+			if = {
+				limit = { NOT = { government = monarchy } }
+				change_government = monarchy
+			}
+			if = {
+				limit = { has_not_locked_first_tier_reform = yes }
+				add_government_reform = byzantine_autocracy_reform
+			}
+			set_government_rank = 6
+			if = {
+				limit = {
+					has_custom_ideas = no
+					NOT = { tag = NKA }
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			if = {
+				limit = {
+					has_country_flag = BYZ_accepted_ottoman_threat
+				}
+				clr_country_flag = BYZ_accepted_ottoman_threat 
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 10
+				OR = {
+					tag = NKA
+					tag = EPI
+					tag = TRE
+				}
+			}
+		}
+	}
+}

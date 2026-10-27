@@ -1,0 +1,134 @@
+country_decisions = {
+
+	tatar_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = GLH }	# VNLocFix: no re-forming a tag we once held
+			culture_group = oghuz
+			NOT = { primary_culture = turkish }
+			NOT = { primary_culture = azerbaijani }
+			has_reform = steppe_horde
+			is_year = 1245
+			NOT = { exists = GLH }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_golden_horde_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}	
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+			OR = {
+				ai = no
+				num_of_cities = 20
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					OR = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					OR = {
+						province_id = 3092 #Crimea
+						province_id = 6562 #Tambov
+						province_id = 3785 #Astrakhan
+						province_id = 3797 #Nogai
+						province_id = 6530 #Sarai
+						province_id = 6444 #Kazan
+						province_id = 6696 #Qasim
+						province_id = 3965 #Mansur
+					}
+				}
+				AND = {
+					NOT = { country_or_non_sovereign_subject_holds = ROOT }
+					OR = {
+						province_id = 3807
+						province_id = 6594
+						province_id = 6611
+						province_id = 6692
+						province_id = 6577
+						province_id = 6569
+					}
+				}
+			}
+		}
+		allow = {
+			NOT = { exists = GLH }
+			has_reform = steppe_horde
+			owns_or_non_sovereign_subject_of = 3092 #Crimea
+			owns_or_non_sovereign_subject_of = 6562 #Tambov
+			owns_or_non_sovereign_subject_of = 3785 #Astrakhan
+			owns_or_non_sovereign_subject_of = 3797 #Nogai
+			owns_or_non_sovereign_subject_of = 6530 #Sarai
+			owns_or_non_sovereign_subject_of = 6444 #Kazan
+			owns_or_non_sovereign_subject_of = 6696 #Qasim
+			owns_or_non_sovereign_subject_of = 3965 #Mansur
+			3807 = { #Tver
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			6594 = { #Moscow
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			6611 = { #Ryazan
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			6692 = { #Vladimir
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			6577 = { #Yaroslavl
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			6569 = { #Suzdal
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			num_of_cities = 30
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+		}
+		effect = {
+			change_tag = GLH
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { NOT = { government_rank = 5 } }
+				set_government_rank = 5
+			}
+			if = {
+				limit = {
+					has_custom_ideas = no
+				}
+				set_country_flag = formed_golden_horde_flag
+				country_event = { id = ideagroups.1 }
+			}
+			central_asia_superregion = {
+				add_permanent_claim = GLH
+			}
+			pontic_steppe_superregion = {
+				add_permanent_claim = GLH
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 25
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+}

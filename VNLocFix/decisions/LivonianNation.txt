@@ -1,0 +1,234 @@
+country_decisions = {
+	livonian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = LVA }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				tag = RIG
+				tag = RGS
+				tag = LIV
+				tag = DPT
+				tag = OSL
+			}
+			NOT = { exists = LVA }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_livonia_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				ai = no
+				is_religion_enabled = protestant
+				is_religion_enabled = anabaptist
+				is_religion_enabled = reformed
+				is_religion_enabled = hussite
+				is_religion_enabled = anglican
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 5830	# Koknese
+				province_id = 5811	# Dünaburg
+				province_id = 5831	# Wenden
+				province_id = 5875	# Tartu
+				province_id = 5889	# Tallinn
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 5830	# Koknese
+			owns_core_province = 5811	# Dünaburg
+			owns_core_province = 5831	# Wenden
+			owns_core_province = 5875	# Tartu
+			owns_core_province = 5889	# Tallinn
+			5831 = {
+				is_state = yes
+			}
+			adm_tech = 40
+			is_nomad = no			
+			is_at_war = no
+			OR = {
+				religion = protestant
+				religion = anabaptist
+				religion = reformed
+				religion = hussite
+				religion = anglican
+			}
+		}
+		effect = {
+			5831 = {
+				move_capital_effect = yes
+			}
+			change_tag = LVA
+			on_change_tag_effect = yes
+			if = {
+				limit = {
+					NOT = { accepted_culture = latvian }
+				}
+				add_accepted_culture = latvian
+			}
+			if = {
+				limit = {
+					NOT = { accepted_culture = estonian }
+				}
+				add_accepted_culture = estonian
+			}
+			restore_country_name_effect = yes
+			swap_non_generic_missions = yes
+			add_prestige = 10	
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 3650
+			}
+			if = {
+				limit = {
+					government = theocracy
+				}
+				change_government = monarchy
+				every_neighbor_country = {
+					limit = { government = monarchy }
+					add_opinion = { who = ROOT modifier = secularized_monastic_order }
+				}
+			}
+			set_country_flag = formed_livonia_flag
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { owns_core_province = 5830 }
+				NOT = { owns_core_province = 5811 }
+				NOT = { owns_core_province = 5831 }
+				NOT = { owns_core_province = 5875 }
+				NOT = { owns_core_province = 5889 }
+			}
+		}
+	}
+
+	livonian_nation_batlic_german = {
+		major = yes
+		potential = {
+			NOT = { was_tag = LVA }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = baltic_german
+			NOT = { exists = LVA }
+			NOT = {
+				OR = {
+					tag = RIG
+					tag = RGS
+					tag = LIV
+					tag = DPT
+					tag = OSL
+				}
+			}
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_livonia_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				ai = no
+				is_religion_enabled = protestant
+				is_religion_enabled = anabaptist
+				is_religion_enabled = reformed
+				is_religion_enabled = hussite
+				is_religion_enabled = anglican
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 5830	# Koknese
+				province_id = 5811	# Dünaburg
+				province_id = 5831	# Wenden
+				province_id = 5875	# Tartu
+				province_id = 5889	# Tallinn
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			adm_tech = 40
+			is_nomad = no			
+			is_at_war = no
+			OR = {
+				religion = protestant
+				religion = anabaptist
+				religion = reformed
+				religion = hussite
+				religion = anglican
+			}
+			owns_core_province = 5830	# Koknese
+			owns_core_province = 5811	# Dünaburg
+			owns_core_province = 5831	# Wenden
+			owns_core_province = 5875	# Tartu
+			owns_core_province = 5889	# Tallinn
+			5831 = {
+				is_state = yes
+			}
+		}
+		effect = {
+			5831 = {
+				move_capital_effect = yes
+			}
+			change_tag = LVA
+			on_change_tag_effect = yes
+			if = {
+				limit = {
+					NOT = { accepted_culture = latvian }
+				}
+				add_accepted_culture = latvian
+			}
+			if = {
+				limit = {
+					NOT = { accepted_culture = estonian }
+				}
+				add_accepted_culture = estonian
+			}
+			restore_country_name_effect = yes
+			swap_non_generic_missions = yes
+			add_prestige = 10	
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 3650
+			}
+			if = {
+				limit = {
+					government = theocracy
+				}
+				change_government = monarchy
+				every_neighbor_country = {
+					limit = { government = monarchy }
+					add_opinion = { who = ROOT modifier = secularized_monastic_order }
+				}
+			}
+			set_country_flag = formed_livonia_flag
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { owns_core_province = 5830 }
+				NOT = { owns_core_province = 5811 }
+				NOT = { owns_core_province = 5831 }
+				NOT = { owns_core_province = 5875 }
+				NOT = { owns_core_province = 5889 }
+			}
+		}
+	}
+}

@@ -1,0 +1,120 @@
+country_decisions = {
+
+	polish_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = POL }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = polish
+				primary_culture = schlesian
+				primary_culture = mazovian
+			}
+			NOT = { exists = PLC }
+			NOT = { tag = POL }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			
+			OR = {
+				ai = no
+				AND = {
+					NOT = { exists = POL }
+					num_of_cities = 10
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2419
+				province_id = 1138
+				province_id = 4052
+				province_id = 593
+				province_id = 1993
+				province_id = 2016
+				province_id = 2266
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2419	# Krakow
+			owns_core_province = 4052	# Poznan
+			owns_core_province = 593	# Kalish
+			owns_core_province = 1993	# Sieradz
+			owns_core_province = 2266	# Leczyca
+			OR = {
+				owns_core_province = 1138	# Warszawa
+				owns_core_province = 2016	# Sandomierz
+			}
+			NOT = { exists = POL }
+			is_at_war = no
+			is_nomad = no
+			is_free_or_tributary_trigger = yes
+		}
+		effect = {
+			change_tag = POL
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { NOT = { government_rank = 5 } }
+				set_government_rank = 5
+			}
+			if = {
+				limit = { 
+					NOT = { government = monarchy }
+					is_revolutionary = no
+				}
+				change_government = monarchy
+			}
+			if = {
+				limit = { is_revolutionary = no }
+				add_government_reform = polish_great_sejm
+			}
+			poland_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = POL
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			if = {
+				limit = {
+					NOT = { primary_culture = polish }
+				}
+				change_primary_culture = polish
+			}
+			add_prestige = 25
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400 #If there is no Poland then Polish minors will prioritize reforming it.
+	}
+	
+}

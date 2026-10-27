@@ -1,0 +1,111 @@
+country_decisions = {
+	two_sicilies_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = TTS }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = neapolitan
+				primary_culture = sicilian
+			}
+			NOT = { exists = TTS }
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_two_sicilies_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				OR = {
+					province_id = 564
+					province_id = 2041
+				}
+				OR = {
+					AND = {
+						OR = {
+							culture = sicilian
+							culture = neapolitan
+						}
+						ROOT = {
+							NOT = {
+								num_of_owned_provinces_with = {
+									value = 50
+									OR = {
+										culture = sicilian
+										culture = neapolitan
+									}
+									superregion = sicily_superregion
+									owned_by = ROOT
+								}
+							}
+							owns_core_province = 564
+							owns_core_province = 2041
+						}
+					}
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 564
+			owns_core_province = 2041
+			adm_tech = 40
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			num_of_owned_provinces_with = {
+				OR = {
+					culture = sicilian
+					culture = neapolitan
+				}
+				superregion = sicily_superregion
+				value = 50
+			}
+		}
+		effect = {
+			change_tag = TTS
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = {
+						government_rank = 5
+					}
+				}
+				set_government_rank = 5
+			}
+			set_country_flag = formed_two_sicilies_flag
+			add_prestige = 10
+			if = {
+				limit = {
+					has_custom_ideas = no
+					NOT = { has_idea_group = SIC_ideas }
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+}

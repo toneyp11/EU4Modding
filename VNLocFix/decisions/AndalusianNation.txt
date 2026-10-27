@@ -1,0 +1,155 @@
+country_decisions = {
+
+	andalusian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = ADU }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = andalucian
+			religion_group = muslim
+			NOT = { tag = ADU }
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			was_never_end_game_tag_trigger = yes
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+			OR = {
+				ai = no
+				AND = {
+					NOT = { exists = ADU }
+					num_of_cities = 10
+					any_owned_province = { region = andalusia_region }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 267
+				province_id = 443
+				province_id = 1867
+				province_id = 2670
+				province_id = 761
+				province_id = 74
+				province_id = 2920
+				province_id = 1212
+				province_id = 403
+				AND = {
+					OR = {
+						province_id = 1121
+						province_id = 1126
+					}
+					ROOT = { NOT = { owns_core_province = 2336 } }
+					ROOT = { NOT = { owns_core_province = 2024 } }
+				}
+				AND = {
+					OR = {
+						province_id = 2336
+						province_id = 2024
+					}
+					ROOT = { NOT = { owns_core_province = 1121 } }
+					ROOT = { NOT = { owns_core_province = 1126 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 267			# Murcia
+			owns_core_province = 443			# Granada
+			owns_core_province = 1867			# Andalucia
+			owns_core_province = 2670			# Cordoba
+			owns_core_province = 761			# Gibraltar
+			owns_core_province = 74				# Jaen
+			owns_core_province = 2920			# Cadiz
+			owns_core_province = 1212			# Badajoz
+			owns_core_province = 403			# Almeria
+			OR = {
+				AND = {
+					owns_core_province = 1121			# Algarve
+					owns_core_province = 1126			# Alentejo
+				}
+				AND = {
+					owns_core_province = 2336			# Alicante
+					owns_core_province = 2024			# Valencia
+				}
+			}
+			2670 = { is_state = yes }
+			NOT = { exists = ADU }
+			NOT = { has_country_modifier = parias_modifier }
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			is_tribal = no
+		}
+		effect = {
+			change_tag = ADU
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			add_prestige = 25
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_country_modifier = {
+				name = centralization_modifier
+				duration = 3650
+			}
+			if = {
+				limit = {
+					NOT = { tag = MOR }
+				}
+				set_capital = 2670 # Cordoba
+			}
+			if = {
+				limit = { 
+					NOT = { government = monarchy }
+					is_revolutionary = no
+				}
+				change_government = monarchy
+			}
+			if = {
+				limit = { is_revolutionary = no }
+				add_government_reform = al_andalusia_government
+			}
+			andalusia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ADU
+			}
+			toledan_region = {
+				limit = {
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				add_permanent_claim = ADU
+			}
+		}
+		ai_will_do = {
+			factor = 400
+		}
+	}
+}

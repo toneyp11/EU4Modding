@@ -1,0 +1,585 @@
+country_decisions = {
+
+	form_kingdom_of_prussia = {
+		major = yes
+		potential = {
+			NOT = { was_tag = PRU }	# VNLocFix: no re-forming a tag we once held
+			tag = BRA
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_prussia_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			NOT = { has_reform = celestial_empire } 
+			OR = {
+				NOT = { exists = PRU }
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 402
+				province_id = 2199
+				province_id = 4854
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			tag = BRA
+			NOT = { exists = PRU }
+			OR = {
+				AND = {
+					owns_core_province = 402	# Danzig
+					owns_core_province = 2199	# Stolp
+					owns_core_province = 4854	# Königsberg
+				}
+				PTH = {
+					years_in_union_under = {
+						who = ROOT
+						years = 50
+					}
+					NOT = { num_of_cities = 31 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = can_form_prussia_earlier } }
+				adm_tech = 40
+			}
+			if = {
+				limit = { NOT = { has_country_flag = can_form_prussia_as_catholic } }
+				OR = {
+					religion = protestant
+					religion = reformed
+					religion = hussite
+					religion = anglican
+					religion = anabaptist
+				}
+			}
+			is_at_war = no
+		}
+		effect = {
+			change_tag = PRU
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = western
+				change_unit_type = western
+			}
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_dlc = "Emperor" }
+						NOT = { hre_size = 1 }
+					}
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			if = {
+				limit = {
+					has_custom_ideas = no
+					NOT = { has_idea_group = PRU_ideas }
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			random_owned_province = {
+				limit = {
+					OR = {
+						culture = pommeranian
+						culture = central_margravian
+						culture = prussian
+					}
+				}
+				add_base_tax = 1
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 3650
+			}
+			if =  {
+				limit = {
+					is_revolutionary = no
+					NOT = { government = republic }
+					NOT = { government = theocracy }
+					has_dlc = "Domination"
+				}
+				change_government = monarchy
+				add_government_reform = prussian_monarchy
+			}
+			else_if =  {
+				limit = {
+					is_revolutionary = no
+					NOT = { government = republic }
+					NOT = { government = theocracy }
+					NOT = { has_dlc = "Domination" }
+				}
+				change_government = monarchy
+				add_government_reform = prussian_monarchy_base
+			}
+			else_if = {
+				limit = {
+					government = republic
+					is_revolutionary = no
+				}
+				add_government_reform = prussian_republic_reform
+			}
+			else_if = {
+				limit = {
+					government = theocracy
+					is_revolutionary = no
+				}
+				add_government_reform = prussian_theocratic_reform
+			}
+			if = {
+				limit = {
+					has_reform = states_general_reform
+				}
+				remove_government_reform = states_general_reform
+			}
+			if = {
+				limit = {
+					senior_union_with = PTH
+				}
+				inherit = PTH
+			}
+			add_prestige = 5
+			change_primary_culture = prussian
+			PRU = {
+				random_owned_province = {
+					limit = { 
+						is_capital = no 
+						OR = {
+							culture = central_margravian
+							culture = pommeranian
+						}
+					} 
+					change_culture = prussian
+				}
+			}
+			westpreussen_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = PRU
+			}
+			ostpreussen_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = PRU
+			}
+			capital_scope = {
+				change_culture = prussian
+			}
+			set_country_flag = formed_prussia_flag
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { num_of_cities = 31 }
+				NOT = { owns_core_province = 4854 }
+			}
+		}
+		ai_importance = 1000
+	}
+	
+	prussian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = PTH }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = prussian
+				primary_culture = pruthenian
+			}
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_pruthenia_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			#tag = TEU
+			NOT = { exists = PRU }
+			NOT = { has_reform = celestial_empire } 
+			OR = {
+				NOT = { exists = PTH }
+				ai = no
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 4854
+				province_id = 4861
+				province_id = 4847
+				province_id = 4834
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 4854 # Königsberg
+			owns_core_province = 4861 #Mamonovo
+			owns_core_province = 4846 #Soldau
+			owns_core_province = 4834 #Ragnit
+			4854 = {
+				is_state = yes
+			}
+			NOT = { exists = PTH }
+			if = {
+				limit = { NOT = { has_country_flag = can_form_prussia_earlier } }
+				adm_tech = 14
+			}
+			is_at_war = no
+			if = {
+				limit = { NOT = { has_country_flag = can_form_prussia_as_catholic } }
+				OR = {
+					religion = protestant
+					religion = reformed
+					religion = hussite
+					religion = anglican
+					religion = anabaptist
+				}
+			}
+		}
+		effect = {
+			4854 = {
+				move_capital_effect = yes
+			}
+			change_tag = PTH
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			# if = {
+			# 	limit = {
+			# 		has_dlc = "Lions of the North"
+			# 		has_mission = teu_defeat_the_poles
+			# 		NOT = { mission_completed = teu_defeat_the_poles }
+			# 	}
+			# 	custom_tooltip = teu_select_automatically_prussian_path_tt
+			# 	hidden_effect = {
+			# 		complete_mission = teu_defeat_the_poles
+			# 		add_power_projection = {
+			# 			type = mission_rewards_power_projection
+			# 			amount = 25
+			# 		}
+			# 		set_country_flag = teu_prussian_path
+			# 		clr_country_flag = teu_crusader_path
+			# 		swap_non_generic_missions = yes
+			# 		update_mission_previews = yes
+			# 	}
+			# }
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = western
+				change_unit_type = western
+			}
+			ostpreussen_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = PTH
+			}
+			add_prestige = 25
+			hidden_effect = {
+				# if = {
+				# 	limit = {
+				# 		has_dlc = "Lions of the North"
+				# 		has_country_flag = teu_prussian_path
+				# 	}
+					unlock_government_reform = {
+						government_reform = prussian_monarchy_base
+					}
+					unlock_government_reform = {
+						government_reform = prussian_republic_reform
+					}
+					unlock_government_reform = {
+						government_reform = prussian_theocratic_reform
+					}
+				# }
+			}
+			if =  {
+				limit = {
+					is_revolutionary = no
+					NOT = { government = republic }
+				}
+				change_government = monarchy
+				#if = {
+					#limit = { 
+						#has_dlc = "Lions of the North"
+						#has_country_flag = teu_prussian_path
+					#}
+					unlock_government_reform = {
+						government_reform = prussian_monarchy_base
+					}
+				#}
+				add_government_reform = prussian_monarchy_base
+			}
+			else_if = {
+				limit = {
+					government = republic
+					is_revolutionary = no
+				}
+				#if = {
+					#limit = { 
+						#has_dlc = "Lions of the North"
+						#has_country_flag = teu_prussian_path
+					#}
+					unlock_government_reform = {
+						government_reform = prussian_republic_reform
+					}
+				#}
+				add_government_reform = prussian_republic_reform
+			}
+			if = {
+				limit = {
+					has_reform = states_general_reform
+				}
+				remove_government_reform = states_general_reform
+			}
+			if = {
+				limit = {
+					has_custom_ideas = no
+					NOT = { has_idea_group = PTH_ideas }
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 3650
+			}
+			if = {
+				limit = {
+					#OR = {
+						#is_part_of_hre = no
+						#is_elector = yes
+					#}
+					#is_free_or_tributary_trigger = yes
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			set_country_flag = formed_pruthenia_flag
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { num_of_cities = 31 }
+				NOT = { owns_core_province = 4854 }
+			}
+		}
+		ai_importance = 1000
+	}
+	
+	prussian_nation_general = {
+		major = yes
+		potential = {
+			NOT = { was_tag = PRU }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = pommeranian
+				primary_culture = central_margravian
+				primary_culture = prussian
+				tag = PTH
+			}
+			NOT = { tag = PRU }
+			NOT = { tag = GER }
+			NOT = { tag = HLR }
+			NOT = { tag = BRA }
+			NOT = { tag = TEU }
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_prussia_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			
+			OR = {
+				NOT = { exists = PRU }
+				ai = no
+			}
+			NOT = { has_reform = celestial_empire } 
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 4854
+				province_id = 4826
+				province_id = 402
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 4854			# Königsberg
+			owns_core_province = 4826			# Warmia
+			owns_core_province = 402			# Danzig
+			NOT = { exists = PRU }
+			if = {
+				limit = { NOT = { has_country_flag = can_form_prussia_earlier } }
+				adm_tech = 40
+			}
+			if = {
+				limit = { NOT = { has_country_flag = can_form_prussia_as_catholic } }
+				OR = {
+					religion = protestant
+					religion = reformed
+					religion = hussite
+					religion = anglican
+					religion = anabaptist
+				}
+			}
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+		}
+		effect = {
+			change_tag = PRU
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = western
+				change_unit_type = western
+			}
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_dlc = "Emperor" }
+						NOT = { hre_size = 1 }
+					}
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			ostpreussen_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = PRU
+			}
+			westpreussen_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = PRU
+			}
+			if =  {
+				limit = {
+					is_revolutionary = no
+					NOT = { government = republic }
+					NOT = { government = theocracy }
+					has_dlc = "Domination"
+				}
+				change_government = monarchy
+				add_government_reform = prussian_monarchy
+			}
+			else_if =  {
+				limit = {
+					is_revolutionary = no
+					NOT = { government = republic }
+					NOT = { government = theocracy }
+					NOT = { has_dlc = "Domination" }
+				}
+				change_government = monarchy
+				add_government_reform = prussian_monarchy_base
+			}
+			else_if = {
+				limit = {
+					government = republic
+					is_revolutionary = no
+				}
+				add_government_reform = prussian_republic_reform
+			}
+			else_if = {
+				limit = {
+					government = theocracy
+					is_revolutionary = no
+				}
+				add_government_reform = prussian_theocratic_reform
+			}
+			if = {
+				limit = {
+					has_reform = states_general_reform
+				}
+				remove_government_reform = states_general_reform
+			}
+			add_prestige = 25
+			change_primary_culture = prussian
+			capital_scope = {
+				change_culture = prussian
+			}
+			random_owned_province = {
+				limit = { 
+					is_capital = no 
+					OR = {
+						culture = central_margravian
+						culture = pommeranian
+					}
+				} 
+				change_culture = prussian
+			}
+			if = {
+				limit = {
+					has_custom_ideas = no
+					NOT = { has_idea_group = PRU_ideas }
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 3650
+			}
+			set_country_flag = formed_prussia_flag
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { is_religion_enabled = protestant }
+			}
+			modifier = {
+				factor = 0
+				NOT = { num_of_cities = 31 }
+			}
+			modifier = {
+				factor = 0.1
+				any_ally = {
+					OR = {
+						owns = 4854
+						owns = 4826
+						owns = 402
+					}
+				}
+			}
+		}
+		ai_importance = 100
+	}
+}

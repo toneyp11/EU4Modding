@@ -1,0 +1,183 @@
+country_decisions = {
+
+	armenia_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = ARM }	# VNLocFix: no re-forming a tag we once held
+			culture_group = armenian_group
+			NOT = { tag = ARM }
+			NOT = { tag = PAP }
+			NOT = { tag = AVI }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_armenia_flag }
+			
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			OR = {
+				ai = no
+				AND = {
+					NOT = { exists = ARM }
+					num_of_cities = 5
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 6255	# Cilicia
+				province_id = 3540	# Yerevan
+				province_id = 3583	# Melikates
+				province_id = 3511	# Lomsia
+				province_id = 3528	# Manzikert
+				AND = {
+                    province_id = 3463
+                    ROOT = { NOT = { owns_core_province = 3515 } }
+                }
+				AND = {
+                    province_id = 3515
+                    ROOT = { NOT = { owns_core_province = 3463 } }
+                }
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 6255	# Cilicia
+			owns_core_province = 3540	# Yerevan
+			owns_core_province = 3583	# Melikates
+			owns_core_province = 3511	# Lomsia
+			owns_core_province = 3528	# Manzikert
+			OR = {
+				owns_core_province = 3515 #Mush
+				owns_core_province = 3463 #Van
+			}
+			NOT = { exists = ARM }
+			religion = coptic
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+		}
+		effect = {
+			add_prestige = 25
+			change_tag = ARM
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { NOT = { government_rank = 5 } }
+				set_government_rank = 5
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			if = {
+				limit = {
+					has_custom_ideas = no
+					NOT = { has_idea_group = ARM_ideas }
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			set_country_flag = formed_armenia_flag
+			# if = {
+			# 	limit = { has_dlc = "King of Kings" }
+			# 	swap_non_generic_missions = yes
+			# }
+			armenia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ARM
+			}
+			corduene_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ARM
+			}
+			sophene_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ARM
+			}
+			cilicia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ARM
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400 #
+	}
+	
+	armenia_tigranakert = {
+		major = yes
+		potential = {
+			OR = {
+				tag = MLK
+				was_tag = MLK
+				tag = ARM
+				was_tag = ARM
+				tag = CLC
+				was_tag = CLC
+				primary_culture = armenian
+			}
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = arm_moved_capital }
+			has_country_flag = arm_capital_tigranakert
+		}
+		allow = {
+			is_core = 3671
+			owns = 3671
+			NOT = { capital = 3671 }
+			is_at_war = no
+		}
+		provinces_to_highlight = {
+			province_id = 3671
+		}
+		effect = {
+			set_country_flag = arm_moved_capital
+			3671 = {
+				move_capital_effect = yes
+			}
+			3671 = {
+				add_base_tax = 1
+				add_base_production = 1
+				add_base_manpower = 1
+			}
+			3671 = {
+				add_province_modifier = {
+					name = "arm_new_capital"
+					duration = 7300
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

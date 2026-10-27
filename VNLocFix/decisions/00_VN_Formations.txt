@@ -1,0 +1,5293 @@
+country_decisions = {
+
+	yugoslav_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = MGF }	# VNLocFix: no re-forming a tag we once held
+			culture_group = south_slavic
+			NOT = { exists = MGF }
+			NOT = { tag = BYZ }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 539
+				province_id = 2066
+				province_id = 137
+				province_id = 2236
+				province_id = 2433
+				province_id = 2118
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 539 #Belgrade
+			owns_core_province = 2066 #Skopje
+			owns_core_province = 137 #Dubrovnik
+			owns_core_province = 2236 #Zagreb
+			owns_core_province = 2433 #Bobovac
+			owns_core_province = 2118 #Zeta
+			if = {
+				limit = { NOT = { has_country_flag = can_form_yugoslavia_earlier } }
+				adm_tech = 56
+			}
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = BYZ }
+		}
+		effect = {
+			change_tag = MGF
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			balkans_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MGF
+			}
+			add_prestige = 25
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { adm_tech = 56 }
+			}
+		}
+		ai_importance = 100
+	}
+
+	arpitan_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = XAP }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = arpitan
+				primary_culture = vivaro_alpine
+				primary_culture = provencal
+			}
+			NOT = { tag = SAV }
+			NOT = { exists = XAP }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2050
+				province_id = 541
+				province_id = 800
+				province_id = 2058
+				province_id = 989
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2050 #Grenoble
+			owns_core_province = 541 #Lyon
+			owns_core_province = 800 #Embrun
+			owns_core_province = 2058 #Valence
+			owns_core_province = 989 #arles
+			adm_tech = 14
+			NOT = { exists = XAP }
+			NOT = { exists = SAV }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = XAP
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			dauphine_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = XAP
+			}
+			provence_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = XAP
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 4 }
+				}
+				set_government_rank = 4
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = ARP_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			if = {
+				limit = {
+					NOT = { is_part_of_hre = yes }
+				}
+				hidden_effect = {
+					every_owned_province = {
+						set_in_empire = no
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 100
+	}
+
+	lbv_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = LBV }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = lombard
+				primary_culture = langobardic
+				primary_culture = venetian
+			}
+			NOT = { exists = LBV }
+			NOT = { tag = XKK }
+			NOT = { tag = SIC }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1818
+				province_id = 112
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 1818 #milan
+			owns_core_province = 112 #venice
+			adm_tech = 56
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = LBV }
+			NOT = { exists = XKK }
+		}
+		effect = {
+			change_tag = LBV
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			lombardy_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = LBV
+			}
+			treviso_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = LBV
+			}
+			add_prestige = 20
+			change_government = monarchy
+			add_government_reform = feudalism_reform
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { adm_tech = 56 }
+			}
+		}
+		ai_importance = 400
+	}
+
+	wurttemberg_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = WUR }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				tag = URC
+				tag = SGT
+			}
+			primary_culture = swabian
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				NOT = { exists = WUR }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2458
+				province_id = 351
+				province_id = 350
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2458 #stuttgart
+			owns_core_province = 351 #urach
+			owns_core_province = 350 #calw
+			NOT = { exists = WUR }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = WUR
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			wurttemburg_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = WUR
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	lotharingian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = LOT }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = lorrainian
+			NOT = { exists = LOT }
+			OR = {
+				was_never_end_game_tag_trigger = yes
+				tag = XAP
+			}
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1959
+				province_id = 34
+				province_id = 1930
+				province_id = 2511
+				province_id = 1951
+				province_id = 869
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 1959 #strasbourg
+			owns_core_province = 34 #metz
+			owns_core_province = 1930 #verdun
+			owns_core_province = 2511 #trier
+			owns_core_province = 1951 #cologne
+			owns_core_province = 869 #nanzig
+			adm_tech = 14
+			num_of_cities = 20
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = LOT
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			lorraine_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { owned_by = FRA }
+				}
+				add_permanent_claim = LOT
+			}
+			add_prestige = 25
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	swabian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SWA }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = swabian
+				primary_culture = boden_alemannic
+			}
+			NOT = { exists = SWA }
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				tag = ALS
+				NOT = { capital_scope = { region = alsace_region } }
+			}
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 69
+				province_id = 2956
+				province_id = 58
+				province_id = 1771
+				province_id = 632
+				province_id = 543
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 69 #konstanz
+			owns_core_province = 2956 #augsburg
+			owns_core_province = 58 #ulm
+			owns_core_province = 1771 #stgallen
+			owns_core_province = 632 #furstenberg
+			owns_core_province = 543 #freiburg
+			adm_tech = 14
+			num_of_cities = 20
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = SWA
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			baden_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SWA
+			}
+			swabia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SWA
+			}
+			wurttemburg_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SWA
+			}
+			add_prestige = 15
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = SWA_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			if = {
+				limit = {
+					NOT = { is_part_of_hre = yes }
+				}
+				hidden_effect = {
+					every_owned_province = {
+						set_in_empire = no
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	franconian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = FKN }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = franconian
+				primary_culture = moselle_franconian
+				primary_culture = pfalzish
+				primary_culture = hessian
+			}
+			NOT = { exists = FKN }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2523
+				province_id = 2544
+				province_id = 151
+				province_id = 2962
+				province_id = 762
+				province_id = 1943
+				province_id = 3
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2523 #wurzburg
+			owns_core_province = 2544 #bamberg
+			owns_core_province = 151 #speyer
+			owns_core_province = 2962 #worms
+			owns_core_province = 762 #mainz
+			owns_core_province = 1943 #frankfirt
+			owns_core_province = 3 #fulda
+			adm_tech = 14
+			num_of_cities = 20
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = FKN
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			palatinate_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FKN
+			}
+			nurnburg_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FKN
+			}
+			add_prestige = 15
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			if = {
+				limit = {
+					NOT = { is_part_of_hre = yes }
+				}
+				hidden_effect = {
+					every_owned_province = {
+						set_in_empire = no
+					}
+				}
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = FKN_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	lombardian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = XKK }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				culture_group = latin
+				primary_culture = langobardic
+			}
+			NOT = { exists = XKK }
+			capital_scope = { superregion = italy_superregion }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1818
+				province_id = 1798
+				province_id = 1012
+				province_id = 2742
+				province_id = 500
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 1818 #milano
+			owns_core_province = 1798 #masserano
+			owns_core_province = 1012 #pavia
+			owns_core_province = 2742 #brescia
+			owns_core_province = 500 #lodi
+			adm_tech = 40
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = XKK
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			# custom_tooltip = langobardic_culture_provinces_tooltip
+			# hidden_effect = {
+			# 	every_owned_province = {
+			# 		limit = {
+			# 			culture_group = ROOT
+			# 		}
+			# 		change_culture = langobardic
+			# 	}
+			# }
+			# change_primary_culture = langobardic
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			lombardy_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = XKK
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = KLK_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			if = {
+				limit = {
+					NOT = { is_part_of_hre = yes }
+				}
+				hidden_effect = {
+					every_owned_province = {
+						set_in_empire = no
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { adm = 5 }
+				NOT = { dip = 5 }
+				NOT = { mil = 5 }
+			}
+		}
+	}
+
+	sicilian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SIC }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				culture_group = latin
+				primary_culture = langobardic
+			}
+			NOT = { tag = LBV }
+			OR = {
+				NOT = { exists = SIC }
+				tag = APL
+			}
+			capital_scope = { superregion = sicily_superregion }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2041
+				province_id = 2703
+				province_id = 431
+				province_id = 2049
+				province_id = 2033
+				AND = {
+					province_id = 564
+					ROOT = { NOT = { owns_core_province = 2222 } }
+				}
+				AND = {
+					province_id = 2222
+					ROOT = { NOT = { owns_core_province = 564 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2041 #palermo
+			owns_core_province = 2703 #messina
+			owns_core_province = 431 #bari
+			owns_core_province = 2049 #foggia
+			owns_core_province = 2033 #salerno
+			OR = {
+				owns_core_province = 564 #naples
+				owns_core_province = 2222 #aquila
+			}
+			NOT = { exists = SIC }
+			OR = {
+				adm_tech = 40
+				tag = APL
+				has_reform = siculo_norman_monarchy
+			}
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			change_tag = SIC
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = { 
+					NOT = { was_tag = APL } 
+				}
+				swap_non_generic_missions = yes
+			}
+			sicily_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SIC
+			}
+			if = {
+				limit = {
+					NOT = { primary_culture = sicilian }
+				}
+				change_primary_culture = sicilian
+			}
+			add_prestige = 25
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = SIC_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	romagna_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = RMG }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = romagnan
+				tag = BLG
+			}
+			NOT = { tag = XKK }
+			NOT = { exists = RMG }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+		}
+		provinces_to_highlight = {
+			area = cesena_area
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			is_at_war = no
+			is_nomad = no
+			cesena_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			change_tag = RMG
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			cesena_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+				}
+				add_core = RMG
+			}
+			add_prestige = 15
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	belgian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = BGU }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = wallonian
+				primary_culture = flemish
+				primary_culture = brabantian
+			}
+			NOT = { exists = BGU }
+			NOT = { tag = NED }
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			normal_or_historical_nations = yes
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			was_never_end_game_tag_trigger = yes
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 896
+				province_id = 930
+				province_id = 2514
+				province_id = 91
+				province_id = 1866
+				province_id = 2729
+				province_id = 90
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 896 #bruges
+			owns_core_province = 930 #brussels
+			owns_core_province = 2514 #liege
+			owns_core_province = 91 #mons
+			owns_core_province = 1866 #namur
+			owns_core_province = 2729 #antwerp
+			owns_core_province = 90 #ghent
+			adm_tech = 56
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = BGU
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			wallonian_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = BGU
+			}
+			antwerp_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = BGU
+			}
+			liege_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = BGU
+			}
+			add_prestige = 25
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = BGU_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { adm_tech = 56 }
+			}
+		}
+	}
+
+	slovenian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SLV }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = slovenian
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			NOT = { exists = SLV }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 958
+				province_id = 691
+				province_id = 942
+				province_id = 915
+				province_id = 943
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 958 #ljubljana
+			owns_core_province = 691 #celje
+			owns_core_province = 942 #novo mesto
+			owns_core_province = 915 #maribor
+			owns_core_province = 943 #postojna
+			adm_tech = 40
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = SLV
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			carniola_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SLV
+			}
+			add_prestige = 15
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	sgc_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SGC }	# VNLocFix: no re-forming a tag we once held
+			culture_group = germanic
+			capital_scope = {
+				superregion = germanysouth_superregion
+			}
+			NOT = { exists = SGC }
+			NOT = { tag = PAP }
+			NOT = { tag = AVI }
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = { tag = FKE }
+			NOT = { tag = EAH }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 177
+				province_id = 913
+				province_id = 2956
+				province_id = 58
+				province_id = 2458
+				province_id = 543
+				province_id = 163
+				province_id = 2523
+				province_id = 2967
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			adm_tech = 40
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+			owns_or_vassal_of = 177 #regensburg
+			owns_or_vassal_of = 913 #munich
+			owns_or_vassal_of = 2956 #augsburg
+			owns_or_vassal_of = 58 #ulm
+			owns_or_vassal_of = 2458 #stuttgart
+			owns_or_vassal_of = 543 #freiburg
+			owns_or_vassal_of = 163 #darmstadt
+			owns_or_vassal_of = 2523 #wurzburg
+			owns_or_vassal_of = 2967 #nurnberg
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 75
+				superregion = germanysouth_superregion
+			}
+		}
+		effect = {
+			change_tag = SGC
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { has_dlc = "Rights of Man" }
+				change_government = monarchy
+				add_government_reform = prussian_monarchy
+			}
+			if = {
+				limit = { NOT = { has_dlc = "Rights of Man" } }
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			germanysouth_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SGC
+			}
+			add_prestige = 25
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = SGC_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	ngc_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = NGC }	# VNLocFix: no re-forming a tag we once held
+			culture_group = germanic
+			capital_scope = {
+				superregion = germanynorth_superregion
+			}
+			NOT = { exists = NGC }
+			NOT = { tag = PAP }
+			NOT = { tag = AVI }
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = { tag = FKE }
+			NOT = { tag = EAH }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2652
+				province_id = 2803
+				province_id = 81
+				province_id = 2511
+				province_id = 1951
+				province_id = 2973
+				province_id = 2230
+				province_id = 2643
+				province_id = 55
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			adm_tech = 40
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+			owns_or_vassal_of = 2652 #berlin
+			owns_or_vassal_of = 2803 #dresden
+			owns_or_vassal_of = 81 #kassel			
+			owns_or_vassal_of = 2511 #trier
+			owns_or_vassal_of = 1951 #koln
+			owns_or_vassal_of = 2973 #muntser
+			owns_or_vassal_of = 2230 #hannover
+			owns_or_vassal_of = 2643 #rostock
+			owns_or_vassal_of = 55 #oldenburg
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 75
+				superregion = germanynorth_superregion
+			}
+		}
+		effect = {
+			change_tag = NGC
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { has_dlc = "Rights of Man" }
+				change_government = monarchy
+				add_government_reform = prussian_monarchy
+			}
+			if = {
+				limit = { NOT = { has_dlc = "Rights of Man" } }
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			germanynorth_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = NGC
+			}
+			add_prestige = 25
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = NGC_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	mecklenburg_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = MKL }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = pommeranian
+			OR = {
+				tag = SWX
+				tag = SGX
+				tag = RST
+				tag = PCH
+				tag = WRL
+			}
+			normal_or_historical_nations = yes
+			NOT = { exists = MKL }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 854
+				province_id = 2643
+				province_id = 2309
+				province_id = 410
+				province_id = 2996
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = MKL }
+			owns_core_province = 854 #mecklenburg
+			owns_core_province = 2643 #rostock
+			owns_core_province = 2309 #gustrow
+			owns_core_province = 410 #waren
+			owns_core_province = 2996 #wismar
+		}
+		effect = {
+			change_tag = MKL
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = western
+				change_unit_type = western
+			}
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			lubeck_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MKL
+			}
+			wismar_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MKL
+			}
+			werle_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MKL
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	holstein_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SHL }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = lower_saxon
+			OR = {
+				tag = RSB
+				tag = KIL
+			}
+			normal_or_historical_nations = yes
+			NOT = { exists = SHL }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 360
+				province_id = 1233
+				province_id = 2319
+				province_id = 362
+				province_id = 2210
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 360 #kiel
+			owns_core_province = 1233 #rendsburg
+			owns_core_province = 2319 #itzehoe
+			owns_core_province = 362 #oldesloe
+			owns_core_province = 2210 #pinneberg
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = SHL }
+		}
+		effect = {
+			change_tag = SHL
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = western
+				change_unit_type = western
+			}
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			holstein_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SHL
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	palatine_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = PAL }	# VNLocFix: no re-forming a tag we once held
+			dynasty = "von Wittelsbach"
+			OR = {
+				tag = UPA
+				tag = ZWB
+			}
+			NOT = { exists = PAL }
+			normal_or_historical_nations = yes
+			primitives = no
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2552
+				province_id = 2547
+				province_id = 2732
+				province_id = 2467
+				province_id = 2460
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2552 #amberg
+			owns_core_province = 2547 #cham
+			owns_core_province = 2732 #heidel
+			owns_core_province = 2467 #lautern
+			owns_core_province = 2460 #alzey
+			NOT = { exists = PAL }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = PAL
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			pfalzwest_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = PAL
+			}
+			pfalzeast_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = PAL
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	brunswick_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = BRU }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = eastphalian
+			OR = {
+				tag = CLB
+				tag = GBU
+				tag = GTT
+				tag = WFB
+			}
+			normal_or_historical_nations = yes
+			primitives = no
+			NOT = { exists = BRU }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2794
+				province_id = 2645
+				province_id = 2230
+				province_id = 1204
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2794 #brunswic
+			owns_core_province = 2645 #gottingen
+			owns_core_province = 2230 #hannover
+			owns_core_province = 1204 #grubenhagen
+			NOT = { exists = BRU }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = BRU
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			brunswick_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = BRU
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	pomerania_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = POM }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = pommeranian
+			normal_or_historical_nations = yes
+			NOT = { exists = POM }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2199
+				province_id = 2417
+				province_id = 2642
+				province_id = 851
+				province_id = 2623
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2199 #stolp
+			owns_core_province = 2417 #stettin
+			owns_core_province = 2642 #wolgast
+			owns_core_province = 851 #barth
+			owns_core_province = 2623 #greifswald
+			NOT = { exists = POM }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = POM
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = western
+				change_unit_type = western
+			}
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			pomerania_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = POM
+			}
+			hinterpommern_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = POM
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	bavaria_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = BAV }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = bavarian
+			NOT = { exists = BAV }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 913
+				province_id = 938
+				province_id = 2431
+				province_id = 903
+				province_id = 65
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 913 #munich
+			owns_core_province = 938 #straubing
+			owns_core_province = 2431 #ingolstadt
+			owns_core_province = 903 #landshut
+			owns_core_province = 65 #wittelsbach
+			NOT = { exists = BAV }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = BAV
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			bavaria_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = BAV
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	silesia_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SIL }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = schlesian
+			NOT = { exists = SIL }
+			NOT = { tag = BOH }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 815
+				province_id = 819
+				province_id = 816
+				province_id = 822
+				province_id = 2817
+				province_id = 2664
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 815 #raciborz
+			owns_core_province = 819 #nysa
+			owns_core_province = 816 #olesnica
+			owns_core_province = 822 #wroclaw
+			owns_core_province = 2817 #jawor
+			owns_core_province = 2664 #glogow
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = SIL }
+		}
+		effect = {
+			change_tag = SIL
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			silesia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SIL
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	alsace_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = ALS }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = boden_alemannic
+			capital_scope = { region = alsace_region }
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			NOT = { exists = ALS }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 297
+				province_id = 1959
+				province_id = 38
+				province_id = 37
+				province_id = 265
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 297 #hagenau
+			owns_core_province = 1959 #strasbourg
+			owns_core_province = 38 #selestat
+			owns_core_province = 37 #colmar
+			owns_core_province = 265 #mulhouse
+			NOT = { exists = ALS }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = ALS
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			alsace_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ALS
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = ALS_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	eastfrisia_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = EFR }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = east_frisian
+			capital_scope = {
+				OR = {
+					area = eastfrisia_area
+					area = oldenburg_area
+				}
+			}
+			NOT = { exists = EFR }
+			NOT = { tag = NED }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 100
+				province_id = 414
+				province_id = 1238
+				AND = {
+					province_id = 254
+					ROOT = { NOT = { owns_core_province = 286 } }
+				}
+				AND = {
+					province_id = 286
+					ROOT = { NOT = { owns_core_province = 254 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 100 #auricherland
+			owns_core_province = 414 #moormerland
+			owns_core_province = 1238 #emsiderlad
+			OR = {
+				owns_core_province = 254 #islands
+				owns_core_province = 286 #rheiderland
+			}
+			NOT = { exists = EFR }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = EFR
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = western
+				change_unit_type = western
+			}
+			change_government = monarchy
+			add_government_reform = feudalism_reform
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			eastfrisia_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = EFR
+			}
+			add_prestige = 10
+			hidden_effect = {
+				if = {
+					limit = { any_neighbor_country = { is_part_of_hre = yes } }
+					every_owned_province = { set_in_empire = yes }
+					every_province = {
+						limit = {
+							culture = east_frisian
+							is_part_of_hre = no
+							OR = {
+								area = eastfrisia_area
+								area = oldenburg_area
+							}
+						}
+						set_in_empire = yes
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	westfrisia_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = FRI }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = east_frisian
+			capital_scope = {
+				OR = {
+					area = westfrisia_area
+					area = holland_area
+				}
+			}
+			NOT = { exists = FRI }
+			NOT = { tag = NED }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2746
+				province_id = 2383
+				AND = {
+					province_id = 1864
+					ROOT = { NOT = { owns_core_province = 2215 } }
+				}
+				AND = {
+					province_id = 2215
+					ROOT = { NOT = { owns_core_province = 1864 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2746 #westergo
+			owns_core_province = 2383 #groningen
+			OR = {
+				owns_core_province = 1864 #terschelling
+				owns_core_province = 2215 #fivelgo
+			}
+			NOT = { exists = FRI }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = FRI
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = western
+				change_unit_type = western
+			}
+			change_government = monarchy
+			add_government_reform = feudalism_reform
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			westfrisia_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FRI
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = FRI_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+			hidden_effect = {
+				if = {
+					limit = { any_neighbor_country = { is_part_of_hre = yes } }
+					every_owned_province = { set_in_empire = yes }
+					every_province = {
+						limit = {
+							culture = east_frisian
+							is_part_of_hre = no
+							area = westfrisia_area
+						}
+						set_in_empire = yes
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	aquitaine_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = AQT }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = occitain
+				primary_culture = gascon
+				primary_culture = auvergnat
+				primary_culture = limousin
+			}
+			NOT = { tag = FRA }
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			NOT = { exists = AQT }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2324
+				province_id = 1246
+				province_id = 2909
+				province_id = 2169
+				province_id = 2780
+				province_id = 4103
+				province_id = 2003
+				province_id = 4054
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2324		# Bordeaux
+			owns_core_province = 1246		# ClermontFerrand
+			owns_core_province = 2909		# Limousin
+			owns_core_province = 2169		# Angouleme
+			owns_core_province = 2780		# Astarac
+			owns_core_province = 4103		# Labourd
+			owns_core_province = 2003		# Aunis
+			owns_core_province = 4054		# Agenais
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = AQT }
+			government = monarchy
+		}
+		effect = {
+			change_tag = AQT
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			gascony_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = AQT
+			}
+			guyenne_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = AQT
+			}
+			aquitaine_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = AQT
+			}
+			toulouse_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = AQT
+			}
+			auvergne_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = AQT
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = AQT_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 20
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 50
+	}
+
+	frankish_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = FKE }	# VNLocFix: no re-forming a tag we once held
+			owns = 2995
+			OR = {
+				culture_group = french
+				culture_group = germanic
+				culture_group = dutch_group
+				culture_group = latin
+				culture_group = rhaetic
+			}
+			religion_group = christian
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = { tag = AVI }
+			NOT = { tag = MCD }
+			NOT = { exists = FKE }
+			NOT = { has_country_flag = restored_francia_flag }
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			frankish_empire_decision_trigger = yes
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			owns = 2995
+			is_at_war = no
+			is_nomad = no
+			government = monarchy
+			is_free_or_tributary_trigger = yes	
+			num_of_owned_provinces_with = {
+				custom_trigger_tooltip = {
+					tooltip = BYZ_highlighted_by_decision
+					frankish_empire_decision_trigger = yes
+				}
+				value = 750
+			}
+		}
+		effect = {
+			restore_country_name = yes
+			change_tag = FKE
+			on_change_tag_effect = yes
+			swap_non_generic_missions = yes
+			custom_tooltip = frankish_culture_provinces_tooltip
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						culture_group = ROOT
+					}
+					change_culture = frankish
+				}
+			}
+			change_primary_culture = frankish
+			custom_tooltip = restore_roman_empire_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						is_part_of_hre = yes
+					}
+					set_in_empire = no
+				}
+			}
+			if = {
+				limit = { 
+					NOT = { government = monarchy }
+					is_revolutionary = no
+				}
+				change_government = monarchy
+			}
+			if = {
+				limit = { is_revolutionary = no }
+				hidden_effect = {
+					unlock_government_reform = {
+						government_reform = frankish_monarchy_reform
+					}	
+				}
+				add_government_reform = frankish_monarchy_reform
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 6 }
+				}
+				set_government_rank = 6
+			}
+			french_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FKE
+			}
+			burgundian_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FKE
+			}
+			italy_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FKE
+			}
+			austria_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FKE
+			}
+			switzerland_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FKE
+			}
+			lowlands_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FKE
+			}
+			germanynorth_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FKE
+			}
+			germanysouth_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = FKE
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = karling_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 50
+			set_country_flag = restored_francia_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 200
+	}
+
+	welsh_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = WLS }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = welsh
+			NOT = { exists = WLS }
+			NOT = { tag = ASE }
+			NOT = { tag = ENG }
+			NOT = { tag = GBR }
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			government = monarchy
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1067
+				province_id = 349
+				province_id = 1876
+				province_id = 2448
+				province_id = 1756
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 1067 #glamorgan
+			owns_core_province = 349 #pembroke
+			owns_core_province = 1876 #cardigan
+			owns_core_province = 2448 #caernarvon
+			owns_core_province = 1756 #montgomery
+			NOT = { exists = WLS }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = WLS
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			wales_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = WLS
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 4 }
+				}
+				set_government_rank = 4
+			}
+			add_prestige = 15
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	sardinian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SAR }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = sardinian
+			NOT = { tag = SIC }
+			NOT = { tag = SPI }
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			NOT = { exists = SAR }
+			NOT = { exists = SPI }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 655
+				province_id = 651
+				province_id = 1187
+				AND = {
+					province_id = 530
+					ROOT = { NOT = { owns_core_province = 2089 } }
+				}
+				AND = {
+					province_id = 2089
+					ROOT = { NOT = { owns_core_province = 530 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 655 #arborea
+			owns_core_province = 651 #cagliari
+			owns_core_province = 1187 #gallura
+			OR = {
+				owns_core_province = 530 #sassari
+				owns_core_province = 2089 #alghero
+			}
+			NOT = { exists = SAR }
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = SAR
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			sassari_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SAR
+			}
+			gallura_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SAR
+			}
+			arborea_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SAR
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = SAR_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 15
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	moldovan_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = MOL }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = moldovan
+			NOT = { exists = MOL }
+			NOT = { tag = RMN }
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 5630
+				province_id = 5647
+				province_id = 5620
+				province_id = 5650
+				province_id = 5626
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 5630 #bacau
+			owns_core_province = 5647 #suceava
+			owns_core_province = 5620 #chisinau
+			owns_core_province = 5650 #cernauti
+			owns_core_province = 5626 #iassy
+			NOT = { exists = MOL }
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = MOL
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = eastern
+				change_unit_type = eastern
+			}
+			if = {
+				limit = { is_tribal = yes }
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			moldavia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MOL
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 4 }
+				}
+				set_government_rank = 4
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = MOL_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	wallachian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = WAL }	# VNLocFix: no re-forming a tag we once held
+			normal_or_historical_nations = yes
+			primary_culture = wallachian
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = WAL }
+			NOT = { tag = RMN }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 5685
+				province_id = 5660
+				province_id = 5697
+				province_id = 5664
+				province_id = 5684
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = WAL }
+			owns_core_province = 5685 #tirgoviste
+			owns_core_province = 5660 #oltenia
+			owns_core_province = 5697 #muntenia
+			owns_core_province = 5664 #severn
+			owns_core_province = 5684 #buchurest
+		}
+		effect = {
+			change_tag = WAL
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = eastern
+				change_unit_type = eastern
+			}
+			if = {
+				limit = { is_tribal = yes }
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			wallachia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = WAL
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 4 }
+				}
+				set_government_rank = 4
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = WAL_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	serbian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SER }	# VNLocFix: no re-forming a tag we once held
+			normal_or_historical_nations = yes
+			primary_culture = serbian
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = SER }
+			NOT = { tag = MGF }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 561
+				province_id = 2038
+				province_id = 2081
+				province_id = 553
+				AND = {
+					province_id = 539
+					ROOT = { NOT = { owns_core_province = 2064 } }
+				}
+				AND = {
+					province_id = 2064
+					ROOT = { NOT = { owns_core_province = 539 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			OR = {
+				adm_tech = 14
+				tag = KSV
+			}
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = SER }
+			owns_core_province = 561 #karanovac
+			owns_core_province = 2038 #rashka
+			owns_core_province = 2081 #mitrovica
+			owns_core_province = 553 #valjevo
+			OR = {
+				owns_core_province = 539 #belgrade
+				owns_core_province = 2064 #nissa
+			}
+		}
+		effect = {
+			change_tag = SER
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			serbia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SER
+			}
+			rashkan_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SER
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 4 }
+				}
+				set_government_rank = 4
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = SER_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 20
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	albanian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = ALB }	# VNLocFix: no re-forming a tag we once held
+			normal_or_historical_nations = yes
+			primary_culture = albanian
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = ALB }
+			NOT = { tag = DRZ }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 595
+				province_id = 2391
+				province_id = 503
+				province_id = 2394
+				AND = {
+					province_id = 2332
+					ROOT = { NOT = { owns_core_province = 707 } }
+				}
+				AND = {
+					province_id = 707
+					ROOT = { NOT = { owns_core_province = 2332 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {	
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = ALB }
+			owns_core_province = 595 #himare
+			owns_core_province = 2391 #berat
+			owns_core_province = 503 #durres
+			owns_core_province = 2394 #Tirana
+			OR = {
+				owns_core_province = 2332 #lezhe
+				owns_core_province = 707 #puke
+			}
+		}
+		effect = {
+			change_tag = ALB
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = { is_tribal = yes }
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			albania_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ALB
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 4 }
+				}
+				set_government_rank = 4
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	macedonian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = MXD }	# VNLocFix: no re-forming a tag we once held
+			normal_or_historical_nations = yes
+			culture_group = south_slavic
+			OR = {
+				tag = PRP
+				tag = VZH
+			}
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = MXD }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 562
+				province_id = 613
+				province_id = 2066
+				province_id = 2355
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			adm_tech = 40
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = MXD }
+			owns_core_province = 562
+			owns_core_province = 613
+			owns_core_province = 2066
+			owns_core_province = 2355
+		}
+		effect = {
+			change_tag = MXD
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# hungarian_nation = {
+	# 	major = yes
+	# 	potential = {
+	# 		primitives = no
+	# 		normal_or_historical_nations = yes
+	# 		primary_culture = hungarian
+	# 		was_never_end_game_tag_trigger = yes
+	# 		OR = {
+	# 			ai = no
+	# 			is_playing_custom_nation = no
+	# 		}
+	# 		OR = {
+	# 			is_free_or_tributary_trigger = yes
+	# 			ai = no
+	# 		}
+	# 		NOT = { tag = HUN }
+	# 	}
+	# 	provinces_to_highlight = {
+	# 		OR = {
+	# 			province_id = 444
+	# 			province_id = 471
+	# 			province_id = 2068
+	# 			province_id = 478
+	# 			province_id = 2428
+	# 			province_id = 1968
+	# 			AND = {
+	# 				province_id = 442
+	# 				ROOT = { NOT = { owns_core_province = 448 } }
+	# 			}
+	# 			AND = {
+	# 				province_id = 448
+	# 				ROOT = { NOT = { owns_core_province = 442 } }
+	# 			}
+	# 		}
+	# 		OR = {
+	# 			NOT = { owned_by = ROOT }
+	# 			NOT = { is_core = ROOT }
+	# 		}
+	# 	}
+	# 	allow = {
+	# 		is_free_or_tributary_trigger = yes
+	# 		is_at_war = no
+	# 		is_nomad = no
+	# 		NOT = { exists = HUN }
+	# 		owns_core_province = 444 #pest
+	# 		owns_core_province = 471 #trencsen
+	# 		owns_core_province = 2068 #vas
+	# 		owns_core_province = 478 #bihar
+	# 		owns_core_province = 2428 #temes
+	# 		owns_core_province = 1968 #ung
+	# 		OR = {
+	# 			owns_core_province = 442 #pressburg
+	# 			owns_core_province = 448 #torda
+	# 		}
+	# 	}
+	# 	effect = {
+	# 		if = {
+	# 			limit = {
+	# 				NOT = { government = monarchy }
+	# 			}
+	# 			change_government = monarchy
+	# 			add_government_reform = feudalism_reform
+	# 		}
+	# 		change_tag = HUN
+	# 		on_change_tag_effect = yes
+	# 		hidden_effect = { restore_country_name = yes }
+	# 		swap_non_generic_missions = yes
+	# 		remove_non_electors_emperors_from_empire_effect = yes
+	# 		add_country_modifier = {
+	# 			name = "centralization_modifier"
+	# 			duration = 7300
+	# 		}
+	# 		transdanubia_region = {
+	# 			limit = {
+	# 				NOT = { owned_by = ROOT }
+	# 			}
+	# 			add_permanent_claim = HUN
+	# 		}
+	# 		danubia_region = {
+	# 			limit = {
+	# 				NOT = { owned_by = ROOT }
+	# 			}
+	# 			add_permanent_claim = HUN
+	# 		}
+	# 		alfold_region = {
+	# 			limit = {
+	# 				NOT = { owned_by = ROOT }
+	# 			}
+	# 			add_permanent_claim = HUN
+	# 		}
+	# 		slovakia_region = {
+	# 			limit = {
+	# 				NOT = { owned_by = ROOT }
+	# 			}
+	# 			add_permanent_claim = HUN
+	# 		}
+	# 		transylvania_region = {
+	# 			limit = {
+	# 				NOT = { owned_by = ROOT }
+	# 			}
+	# 			add_permanent_claim = HUN
+	# 		}
+	# 		if = {
+	# 			limit = {
+	# 				NOT = { government_rank = 5 }
+	# 			}
+	# 			set_government_rank = 5
+	# 		}
+	# 		if = {
+	# 			limit = { has_custom_ideas = no NOT = { has_idea_group = HUN_ideas }}
+	# 			country_event = { id = ideagroups.1 } #Swap Ideas
+	# 		}
+	# 		add_prestige = 20
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
+	# }
+
+	dalmatian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = DLM }	# VNLocFix: no re-forming a tag we once held
+			normal_or_historical_nations = yes
+			primary_culture = dalmatian
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = DLM }
+			NOT = { tag = LBV }
+			NOT = { tag = XKK }
+			NOT = { tag = SIC }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 137
+				province_id = 1083
+				province_id = 507
+				province_id = 1804
+				AND = {
+					province_id = 2421
+					ROOT = { NOT = { owns_core_province = 2418 } }
+				}
+				AND = {
+					province_id = 2418
+					ROOT = { NOT = { owns_core_province = 2421 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = DLM }
+			owns_core_province = 137 #dubrovnik
+			owns_core_province = 1083 #zadar
+			owns_core_province = 507 #split
+			owns_core_province = 1804 #poljicka
+			OR = {
+				owns_core_province = 2421 #brac
+				owns_core_province = 2418 #krk
+			}
+		}
+		effect = {
+			change_tag = DLM
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			dalmatian_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = DLM
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	normand_english_nation = {
+		major = yes
+		potential = {
+			tag = NRM
+			NOT = { started_in = 1066.10.14 }
+			exists = ASE
+			ASE = { ai = yes }
+			normal_or_historical_nations = yes
+			primitives = no
+			primary_culture = normand
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		allow = {
+			is_at_war = no
+			is_nomad = no
+			is_free_or_tributary_trigger = yes
+			senior_union_with = ASE
+			ASE = { ai = yes }
+			ASE = { owns = 2268 }
+		}
+		effect = {
+			custom_tooltip = normand_english_tooltip
+			hidden_effect = {
+				remove_non_electors_emperors_from_empire_effect = yes
+				overlord = { free_vassal = NRM }
+				ASE = {
+					every_subject_country = {
+						limit = { is_lesser_in_union = yes }
+						set_country_flag = was_ase_junior
+					}
+					every_subject_country = {
+						limit = {
+							OR = {
+								is_vassal = yes
+								is_march = yes
+							}
+						}
+						set_country_flag = was_ase_vassal
+					}
+					grant_independence = yes
+				}
+				free_vassal = XEV
+				FRA = {
+					create_subject = {
+						subject_type = appanage
+						who = XEV
+					}
+				}
+				free_vassal = ALE
+				FRA = {
+					create_subject = {
+						subject_type = appanage
+						who = ALE
+					}
+				}
+				free_vassal = XAU
+				FRA = {
+					create_subject = {
+						subject_type = appanage
+						who = XAU
+					}
+				}
+				free_vassal = EUU
+				FRA = {
+					create_subject = {
+						subject_type = appanage
+						who = EUU
+					}
+				}
+				if = {
+					limit = {
+						NOT = { government = monarchy }
+					}
+					change_government = monarchy
+					add_government_reform = feudalism_reform
+				}
+				ENG = {
+					inherit = ASE
+					add_country_modifier = {
+						name = nrm_invasion_m
+						duration = -1
+					}
+					change_estate_land_share = {
+						estate = estate_nobles
+						share = 30
+					}
+				}
+				every_province = {
+					remove_core = ASE
+					remove_core = WSX
+					remove_core = MCI
+					discover_country = ENG
+				}
+				exile_heir_as = nrm_conquest_heir
+				exile_ruler_as = { name = nrm_conquest_ruler }
+				switch_tag = ENG
+				ENG = {
+					set_capital = 2268
+					change_government = monarchy
+					add_government_reform = anglo_norman_monarchy
+					set_ruler = nrm_conquest_ruler
+					set_heir = nrm_conquest_heir
+					if = {
+						limit = {
+							NOT = { government_rank = 5 }
+						}
+						set_government_rank = 5
+					}
+					every_country = {
+						limit = { has_country_flag = was_ase_junior }
+						ENG = { create_union = PREV }
+						add_liberty_desire = -50
+					}
+					every_country = {
+						limit = { has_country_flag = was_ase_vassal }
+						ENG = { vassalize = PREV }
+						add_liberty_desire = -50
+					}
+					create_union = NRM
+					add_legitimacy = -20
+					add_prestige = 25
+					set_country_flag = normandy_conquered_england_flag
+				}
+				NRM = {
+					add_liberty_desire = -50
+					complete_mission = vn_nrm_english_succession
+					complete_mission = vn_nrm_alea_iacta_est
+					complete_mission = vn_nrm_subjugate_england
+				}
+			}
+			2268 = { change_culture = english }
+			tooltip = {
+				add_legitimacy = -20
+				add_prestige = 25
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 500
+		do_not_integrate = ASE
+	}
+
+	austrian_empire = {
+		major = yes
+		potential = {
+			NOT = { was_tag = EAH }	# VNLocFix: no re-forming a tag we once held
+			normal_or_historical_nations = yes
+			tag = HAB
+			primary_culture = austrian
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = EAH }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2172
+				province_id = 781
+				province_id = 703
+				province_id = 2174
+				province_id = 444
+				province_id = 608
+				AND = {
+					province_id = 507
+					ROOT = { NOT = { owns_core_province = 112 } }
+				}
+				AND = {
+					province_id = 112
+					ROOT = { NOT = { owns_core_province = 507 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			adm_tech = 56
+			is_at_war = no
+			is_nomad = no
+			is_free_or_tributary_trigger = yes	
+			government = monarchy
+			owns_core_province = 2172		# Vienna
+			owns_core_province = 781		# Praha
+			owns_core_province = 703		# Graz
+			owns_core_province = 2174		# Innsbruck
+			owns_or_vassal_of = 444			#Pest
+			owns_or_vassal_of = 608			#Lviv
+			OR = {
+				owns_core_province = 507		# Split
+				owns_core_province = 112		# Venice
+			}		
+		}
+		effect = {
+			if = {
+				limit = {
+					senior_union_with = HUN
+					HUN = { ai = yes }
+				}
+				inherit = HUN
+			}
+			change_tag = EAH
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 6 }
+				}
+				set_government_rank = 6
+			}
+			austria_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = EAH
+			}
+			bohemia_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = EAH
+			}
+			halicia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = EAH
+			}
+			dalmatian_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = EAH
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 3650
+			}
+			add_prestige = 25
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				tag = HAB
+				NOT = { is_year = 1500 }
+			}
+		}
+		ai_importance = 200
+	}
+
+	lithuanian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = LIT }	# VNLocFix: no re-forming a tag we once held
+			normal_or_historical_nations = yes
+			OR = {
+				primary_culture = lithuanian
+				primary_culture = samogitian
+				primary_culture = sudovian
+			}
+			was_never_end_game_tag_trigger = yes
+			NOT = { exists = PLC }
+			NOT = { tag = LIT }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			OR = {
+				ai = no
+				NOT = { exists = LIT }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 5732
+				province_id = 5752
+				province_id = 5739
+				province_id = 5744
+				AND = {
+					province_id = 5725
+					ROOT = { NOT = { owns_core_province = 5764 } }
+				}
+				AND = {
+					province_id = 5764
+					ROOT = { NOT = { owns_core_province = 5725 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+			NOT = { exists = LIT }
+			owns_core_province = 5732 #Vilna
+			owns_core_province = 5752 #Kaunas
+			owns_core_province = 5739 #Svencionys
+			owns_core_province = 5744 #Trakai
+			OR = {
+				owns_core_province = 5725 #Smurgainys
+				owns_core_province = 5764 #Panevezys
+			}
+		}
+		effect = {
+			change_tag = LIT
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = eastern
+				change_unit_type = eastern
+			}
+			if = {
+				limit = { government = native }
+				change_government = tribal
+				add_government_reform = tribal_despotism
+			}
+			if = {
+				limit = { NOT = { primary_culture = lithuanian } }
+				change_primary_culture = lithuanian
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			lithuania_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = LIT
+			}
+			sudovia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = LIT
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	african_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = IFQ }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = tunisian
+				primary_culture = algerian
+				culture_group = maghrebi
+			}
+			NOT = { exists = IFQ }
+			NOT = { tag = MOR }
+			NOT = { tag = EGY }
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1946
+				province_id = 700
+				province_id = 586
+				province_id = 4576
+				province_id = 4920
+				AND = {
+					province_id = 4614
+					ROOT = { NOT = { owns_core_province = 4929 } }
+				}
+				AND = {
+					province_id = 4929
+					ROOT = { NOT = { owns_core_province = 4614 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 1946 #Algiers
+			owns_core_province = 700 #Constantine
+			owns_core_province = 586 #Tunis
+			owns_core_province = 4576 #Kairouan
+			owns_core_province = 4920 #Tripoli
+			OR = {
+				owns_core_province = 4614 #Tlemcen
+				owns_core_province = 4929 #Sirte
+			}
+			NOT = { exists = IFQ }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = IFQ
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { government = tribal }
+				change_government = monarchy
+				add_government_reform = iqta
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			tlemcen_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = IFQ
+			}
+			kabylia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = IFQ
+			}
+			coastal_tunisia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = IFQ
+			}
+			inner_tunisia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { area = djerid_area }
+				}
+				add_permanent_claim = IFQ
+			}
+			coastal_libya_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { area = cyrenaica_area }
+				}
+				add_permanent_claim = IFQ
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = IFQ_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	iraqi_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = IRQ }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = al_iraqiya_arabic
+			NOT = { tag = ILK }
+			NOT = { tag = GLH }
+			NOT = { tag = PER }
+			NOT = { tag = TIM }
+			NOT = { tag = SJK }
+			NOT = { exists = IRQ }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { has_reform = celestial_empire }
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 5
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 6301
+				province_id = 6294
+				province_id = 3690
+				province_id = 6306
+				province_id = 6370
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 6301 #Baghdad
+			owns_core_province = 6294 #Basra
+			owns_core_province = 3690 #Mosul
+			owns_core_province = 6306 #Najaf
+			owns_core_province = 6370 #Sulaymaniyya
+			adm_tech = 55
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+		}
+		effect = {
+			change_tag = IRQ
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			set_capital = 6301
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			if = {
+				limit = { government = tribal }
+				change_government = monarchy
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			lower_mesopotamia_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = IRQ
+			}
+			assyria_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = IRQ
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = IRQ_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	syrian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SYR }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = al_suryah_arabic
+			NOT = { tag = ILK }
+			NOT = { tag = GLH }
+			NOT = { tag = PER }
+			NOT = { tag = MAM }
+			NOT = { tag = EGY }
+			NOT = { tag = KOJ }
+			NOT = { tag = ISR }
+			NOT = { tag = JOR }
+			NOT = { tag = PAP }
+			NOT = { tag = AVI }
+			NOT = { exists = SYR }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { has_reform = celestial_empire }
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 5
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 3065
+				province_id = 3111
+				province_id = 3037
+				province_id = 3036
+				province_id = 3119
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 3065 #Damascus
+			owns_core_province = 3111 #Aleppo
+			owns_core_province = 3037 #Homs
+			owns_core_province = 3036 #Hama
+			owns_core_province = 3119 #Raqqa
+			adm_tech = 55
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+		}
+		effect = {
+			change_tag = SYR
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			set_capital = 3065
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			if = {
+				limit = { government = tribal }
+				change_government = monarchy
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			al_jazira_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = SYR
+			}
+			syria_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = SYR
+			}
+			transjordan_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = SYR
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = SYR_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	assyrian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = ASY }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				religion = nestorian
+				religion = mandaeism
+				religion = yazidi
+				primary_culture = aramaic
+			}
+			NOT = { tag = ILK }
+			NOT = { tag = GLH }
+			NOT = { tag = PER }
+			NOT = { tag = IRQ }
+			NOT = { tag = TIM }
+			NOT = { tag = SJK }
+			NOT = { tag = ASY }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { has_reform = celestial_empire }
+			OR = {
+				ai = no
+				NOT = { exists = ASY }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 6330
+				province_id = 3690
+				province_id = 6320
+				province_id = 3127
+				AND = {
+					province_id = 6375
+					ROOT = { NOT = { owns_core_province = 3119 } }
+				}
+				AND = {
+					province_id = 3119
+					ROOT = { NOT = { owns_core_province = 6375 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 6330 #Assur
+			owns_core_province = 3690 #Nineveh
+			owns_core_province = 6320 #Haditha
+			owns_core_province = 3127 #Deirezzor
+			OR = {
+				owns_core_province = 3119 #Raqqa
+				owns_core_province = 6375 #Erbil
+			}
+			NOT = { exists = ASY }
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+		}
+		effect = {
+			if = {
+				limit = { NOT = { primary_culture = aramaic } }
+				change_primary_culture = aramaic
+			}
+			change_tag = ASY
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			set_capital = 6330
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 6 }
+				}
+				set_government_rank = 6
+			}
+			if = {
+				limit = { government = tribal }
+				change_government = monarchy
+				add_government_reform = assyrian_monarchy
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			assyria_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ASY
+			}
+			al_jazira_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ASY
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = ASY_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 25
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	circassian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = CIR }	# VNLocFix: no re-forming a tag we once held
+			culture_group = abkhazian_group
+			NOT = { tag = ILK }
+			NOT = { tag = GLH }
+			NOT = { tag = PAP }
+			NOT = { tag = AVI }
+			NOT = { exists = CIR }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { has_reform = celestial_empire }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 3650
+				province_id = 3742
+				province_id = 6219
+				province_id = 3653
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 3650 #Sochi
+			owns_core_province = 3742 #Labinsk
+			owns_core_province = 6219 #Cherkessk
+			owns_core_province = 3653 #Tuapse
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+		}
+		effect = {
+			change_tag = CIR
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			circassia_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = CIR
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = CIR_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	finnish_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = FIN }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = finnish
+				primary_culture = tavastian
+				primary_culture = karelian
+				primary_culture = ingrian
+			}
+			NOT = { exists = FIN }
+			NOT = { tag = GLH }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { has_reform = celestial_empire }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 3252
+				province_id = 3264
+				province_id = 3265
+				province_id = 3275
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 3252 #Turku
+			owns_core_province = 3264 #Helsinki
+			owns_core_province = 3265 #Porvoo
+			owns_core_province = 3275 #Kouvola
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { primary_culture = finnish }
+				}
+				change_primary_culture = finnish
+			}
+			change_tag = FIN
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 4 }
+				}
+				set_government_rank = 4
+			}
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = western
+				change_unit_type = western
+			}
+			if = {
+				limit = { government = tribal }
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			finland_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = FIN
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = FIN_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	estonian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = EST }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = estonian
+				primary_culture = livlander
+			}
+			NOT = { exists = EST }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { has_reform = celestial_empire }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 5889
+				province_id = 5875
+				province_id = 5879
+				province_id = 5863
+				province_id = 5845
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 5889 #Reval
+			owns_core_province = 5875 #Tartu
+			owns_core_province = 5879 #Narva
+			owns_core_province = 5863 #Parnu
+			owns_core_province = 5845 #Osel
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { primary_culture = estonian }
+				}
+				change_primary_culture = estonian
+			}
+			change_tag = EST
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = eastern
+				change_unit_type = eastern
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 4 }
+				}
+				set_government_rank = 4
+			}
+			if = {
+				limit = { government = tribal }
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			estonia_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = EST
+			}
+			livonia_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = EST
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = EST_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	letonian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = LTG }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = latvian
+				primary_culture = semigallian
+				primary_culture = selonian
+				primary_culture = curonian
+			}
+			NOT = { exists = LTG }
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			
+			NOT = { tag = LIT }
+			NOT = { tag = LIV }
+			NOT = { tag = TEU }
+			NOT = { has_reform = celestial_empire }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 5793
+				province_id = 5811
+				province_id = 5809
+				province_id = 5840
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 5793 #Riga
+			owns_core_province = 5811 #Daugavpils
+			owns_core_province = 5809 #Kuldiga
+			owns_core_province = 5840 #Sigulda
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+		}
+		effect = {
+			if = {
+				limit = { NOT = { primary_culture = latvian } }
+				every_owned_province = {
+					limit = { culture = ROOT }
+					change_culture = latvian
+				}
+				change_primary_culture = latvian
+			}
+			change_tag = LTG
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 4 }
+				}
+				set_government_rank = 4
+			}
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = eastern
+				change_unit_type = eastern
+			}
+			if = {
+				limit = { government = tribal }
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			latvian_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = LTG
+			}
+			curoniasemigallia_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = LTG
+			}
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	mazovian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = MAZ }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = mazovian
+			NOT = { exists = MAZ }
+			NOT = { tag = POL }
+			NOT = { tag = PTH }
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			was_never_end_game_tag_trigger = yes
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1138
+				province_id = 2770
+				province_id = 1218
+				province_id = 706
+				AND = {
+					province_id = 1213
+					ROOT = { NOT = { owns_core_province = 1223 } }
+				}
+				AND = {
+					province_id = 1223
+					ROOT = { NOT = { owns_core_province = 1213 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 1138 #Warsaw
+			owns_core_province = 2770 #Rawa
+			owns_core_province = 1218 #Plock
+			owns_core_province = 706 #Dobrzyn
+			OR = {
+				owns_core_province = 1213 #Wizna
+				owns_core_province = 1223 #Nur
+			}
+			adm_tech = 14
+			NOT = { exists = MAZ }
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+		}
+		effect = {
+			change_tag = MAZ
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			set_capital = 1138
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			mazovia_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = MAZ
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = MAZ_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	piedmontese_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = PIE }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = piedmontese
+			NOT = { exists = PIE }
+			NOT = { exists = SPI }
+			NOT = { tag = SPI }
+			NOT = { tag = SAV }
+			NOT = { tag = LBV }
+			NOT = { tag = XKK }
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			was_never_end_game_tag_trigger = yes
+		}
+		provinces_to_highlight = {
+			province_id = 1009
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 1009 #Turin
+			NOT = { exists = PIE }
+			adm_tech = 14
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			num_of_owned_provinces_with = {
+				value = 10
+				region = piedmont_region
+				is_core = ROOT
+			}
+		}
+		effect = {
+			change_tag = PIE
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			set_capital = 1009
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			piedmont_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = PIE
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = PIE_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	breton_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = BRI }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = breton
+			NOT = { exists = BRI }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			OR = {
+				ai = no
+				NOT = { exists = BRI }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2173
+				province_id = 1166
+				province_id = 1164
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2173	#Nantes
+			owns_core_province = 1166	#Rennes
+			owns_core_province = 1164	#Vannes
+			NOT = { exists = BRI }
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			num_of_owned_provinces_with = {
+				value = 10
+				region = brittany_region
+				is_core = ROOT
+			}
+		}
+		effect = {
+			change_tag = BRI
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			set_capital = 2173
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			brittany_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = BRI
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = BRI_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	latin_empire = {
+		major = yes
+		potential = {
+			NOT = { was_tag = LAE }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				owns = 2233
+				AND = {
+					ai = no
+					OR = {
+						tag = KNI
+						tag = NAP
+						tag = SIC
+						tag = TEU
+						tag = LIV
+					}
+				}
+			}
+			was_never_end_game_tag_trigger = yes
+			NOT = { exists = LAE }
+			NOT = { has_country_flag = formed_latin_empire }
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			OR = {
+				religion = catholic
+				religion = catholique
+			}
+			NOT = { government = republic }
+			NOT = { has_reform = celestial_empire }
+			OR = {
+				NOT = { is_year = 1600 }
+				has_country_flag = can_form_latin_empire_later_too
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2233 #Constantinople
+				province_id = 573 #Adrianople
+				province_id = 2398 #Thessaloniki
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2233 #Constantinople
+			owns_core_province = 573 #Adrianople
+			owns_core_province = 2398 #Thessaloniki
+			2233 = { is_state = yes }
+			is_at_war = no
+		}
+		effect = {
+			add_prestige = 25
+			thrace_region = { add_core = LAE }
+			macedonia_region = { add_core = LAE }
+			if = {
+				limit = {
+					NOT = { tag = KNI }
+					NOT = { tag = NAP }
+					NOT = { tag = SIC }
+					NOT = { tag = TEU }
+					NOT = { tag = LIV }
+					NOT = { capital_scope = { superregion = balkans_superregion } }
+				}
+				release = LAE
+				LAE = { define_ruler = { culture = ROOT } }
+			}
+			if = {
+				limit = {
+					OR = {
+						tag = KNI
+						tag = NAP
+						tag = SIC
+						tag = TEU
+						tag = LIV
+						capital_scope = { superregion = balkans_superregion }
+					}
+				}
+				change_tag = LAE
+				on_change_tag_effect = yes
+				change_primary_culture = outremer
+				swap_non_generic_missions = yes 
+				if = {
+					limit = { has_custom_ideas = no }
+					country_event = { id = ideagroups.1 }
+				}
+			}
+			2233 = {
+				if = {
+					limit = { ROOT = { religion = catholic } }
+					change_religion = catholic
+				}
+				else = {
+					change_religion = catholique
+				}
+			}
+			LAE = {
+				hidden_effect = { restore_country_name = yes }
+				set_capital = 2233 #Constantinople
+				if = {
+					limit = { ROOT = { religion = catholic } }
+					change_religion = catholic
+				}
+				else = {
+					change_religion = catholique
+				}
+				if = {
+					limit = { NOT = { government = monarchy } }
+					change_government = monarchy
+					add_government_reform = feudalism_reform
+				}
+				if = {
+					limit = {
+						NOT = { government_rank = 6 }
+					}
+					set_government_rank = 6
+				}
+				set_country_flag = formed_latin_empire
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kurdish_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = KRD }	# VNLocFix: no re-forming a tag we once held
+			culture_group = iranian_tribal
+			NOT = { tag = IRQ }
+			NOT = { tag = TUR }
+			NOT = { tag = PER }
+			NOT = { tag = ERS }
+			NOT = { tag = PAP }
+			NOT = { tag = AVI }
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = { tag = FKE }
+			NOT = { tag = MCD }
+			NOT = { exists = KRD }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { has_country_flag = formed_kurdistan_flag }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 6375
+				province_id = 7664
+				province_id = 3460
+				province_id = 7540
+				AND = {
+					province_id = 3669
+					ROOT = { NOT = { owns_core_province = 7509 } }
+				}
+				AND = {
+					province_id = 7509
+					ROOT = { NOT = { owns_core_province = 3669 } }
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 6375 #Erbil
+			owns_core_province = 7664 #Mahabad
+			owns_core_province = 3460 #Bitlis
+			owns_core_province = 7540 #Sanandaj
+			OR = {
+				owns_core_province = 3669 #Diyar Bakr
+				owns_core_province = 7509 #Ilam
+			}
+			adm_tech = 40
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = KRD
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { government = tribal }
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			kurdistan_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KRD
+			}
+			lorestan_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KRD
+			}
+			corduene_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KRD
+			}
+			sophene_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KRD
+			}
+			zagros_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KRD
+			}
+			mosul_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KRD
+			}
+			shahrizor_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KRD
+			}
+			osrhoene_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KRD
+			}
+			al_hasakah_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KRD
+			}
+			add_prestige = 25
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			set_country_flag = formed_kurdistan_flag
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { adm_tech = 40 }
+			}
+		}
+		ai_importance = 100
+	}
+
+	macedonian_empire_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = MCD }	# VNLocFix: no re-forming a tag we once held
+			owns = 2398
+			culture_group = byzantine
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = { tag = PAP }
+			NOT = { tag = AVI }
+			NOT = { exists = MCD }
+			normal_or_historical_nations = yes
+			#was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+			macedonian_empire_decision_trigger = yes
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			owns = 2398
+			government = monarchy
+			is_at_war = no
+			is_nomad = no
+			is_free_or_tributary_trigger = yes	
+			num_of_owned_provinces_with = {
+				custom_trigger_tooltip = {
+					tooltip = BYZ_highlighted_by_decision
+					macedonian_empire_decision_trigger = yes
+				}
+				value = 1000
+			}
+		}
+		effect = {
+			restore_country_name = yes
+			change_tag = MCD
+			on_change_tag_effect = yes
+			#swap_non_generic_missions = yes
+			custom_tooltip = macedonian_culture_provinces_tooltip
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						culture_group = ROOT
+					}
+					change_culture = greek
+				}
+			}
+			change_primary_culture = greek
+			custom_tooltip = restore_roman_empire_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						is_part_of_hre = yes
+					}
+					set_in_empire = no
+				}
+			}
+			if = {
+				limit = { 
+					NOT = { government = monarchy }
+					is_revolutionary = no
+				}
+				change_government = monarchy
+			}
+			if = {
+				limit = { is_revolutionary = no }
+				hidden_effect = {
+					unlock_government_reform = {
+						government_reform = macedonian_monarchy_reform
+					}	
+				}
+				add_government_reform = macedonian_monarchy_reform
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 6 }
+				}
+				set_government_rank = 6
+			}
+			persia_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			anatolia_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			levant_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			mesopotamia_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			hellas_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			furthergreece_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			greekislands_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			macedonia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			thrace_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			inner_egypt_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			lower_egypt_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			middle_egypt_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = MCD
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = MCD_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 50
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_importance = 200
+	}
+
+	khorasan_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = KHO }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = khorasani
+			NOT = { tag = SJK }
+			NOT = { tag = PER }
+			NOT = { tag = ERS }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_khorasan_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = KHO }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 7338
+				province_id = 7352
+				province_id = 7597
+				province_id = 7367
+				province_id = 7359
+				
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 7338 #Nishapur
+			owns_core_province = 7352 #Bojnnord
+			owns_core_province = 7597 #Golestan
+			owns_core_province = 7367 #Qaen
+			owns_core_province = 7359 #Kashmar
+			NOT = { exists = KHO }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = KHO
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			#swap_non_generic_missions = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { government = tribal }
+				change_government = monarchy
+				add_government_reform = iqta
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			khorasan_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KHO
+			}
+			qohistan_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = KHO
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 5 }
+				}
+				set_government_rank = 5
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = KHO_ideas }}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+			set_country_flag = formed_khorasan_flag
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	saxon_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SAX }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = saxon
+			NOT = { exists = SAX }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 502
+				province_id = 2803
+				province_id = 831
+				province_id = 2806
+				province_id = 59
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 502 #Meißen
+			owns_core_province = 2803 #Dresden
+			owns_core_province = 831 #Leipzig
+			owns_core_province = 2806 #Zwickau
+			owns_core_province = 59 #Wittenberg
+			NOT = { exists = SAX }
+			NOT = { exists = SXN }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = SAX
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			#swap_non_generic_missions = yes
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			saxony_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SAX
+			}
+			if = {
+				limit = { has_custom_ideas = no NOT = { has_idea_group = SAX_ideas } }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	altsaxon_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SXN }	# VNLocFix: no re-forming a tag we once held
+			primary_culture = lower_saxon
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			NOT = { exists = SXN }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			primitives = no
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2627
+				province_id = 2794
+				province_id = 2972
+				province_id = 429
+				province_id = 2973
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 2627 #Lüneburg
+			owns_core_province = 2794 #Brunswick
+			owns_core_province = 2972 #Paderborn
+			owns_core_province = 429 #Bremen
+			owns_core_province = 2973 #Münster
+			NOT = { exists = SXN }
+			NOT = { exists = SAX }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			is_nomad = no
+		}
+		effect = {
+			change_tag = SXN
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			#swap_non_generic_missions = yes
+			if = {
+				limit = {
+					NOT = { government = monarchy }
+				}
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			lowelb_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SXN
+			}
+			westphalia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SXN
+			}
+			brunswick_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = SXN
+			}
+			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+}

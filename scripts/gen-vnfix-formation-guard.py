@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate VNLocFix's formation-loop guard from the mod it patches.
+"""Generate VNLocFix's formation-loop guard: one `was_tag` check per formation.
 
     python scripts/gen-vnfix-formation-guard.py            # build
     python scripts/gen-vnfix-formation-guard.py --check    # verify it is current
@@ -9,103 +9,132 @@ THE LOOP
 Every nation-formation decision gates on `NOT = { exists = X }`. Forming X makes the
 old tag stop existing, which re-enables the decision that forms the OLD nation, which
 makes X stop existing... Croatia and Yugoslavia swapped 779 times in one save; Swabia
-and the South German Confederation were 8 swaps in when caught. Neither decision has
-an "already formed" lock, so this happens to ANY overlapping pair once one nation owns
-both province sets - which is exactly what the automation tools produce.
+and the South German Confederation were 8 swaps in. No decision carries an "already
+formed" lock, so this happens to ANY overlapping pair once one nation owns both
+province sets - exactly what the automation tools produce.
 
 THE GUARD
 ---------
-A country that has formed a nation is barred from forming another. Two scripted
-definitions do it, and both are overridable because a later-loaded mod's definition of
-the same name wins:
+Each formation decision gets ONE line added to its `potential`:
 
-  on_change_tag_effect            - called by every formation decision's effect block.
-                                    We append a country flag.
-  was_never_end_game_tag_trigger  - called by every formation decision's potential.
-                                    We append "and has not already formed".
+    NOT = { was_tag = <the tag this decision forms> }
 
-Both bodies are COPIED from the mod being patched rather than retyped, so this stays
-correct if that mod changes them - rerun this script after a mod update. --check fails
-if the copies have drifted.
+So a country cannot re-form a tag it has previously held, and nothing else changes.
+Swabia still forms Germany later - it was never GER. Only the loop back is refused.
 
-TRADE-OFF: a nation can no longer form twice, so a legitimate chain (form Swabia, later
-form Germany) stops at the first step. That is the cost of a generic fix; the engine has
-no way to ask "would this formation return me to a tag I previously held", because
-`was_tag` needs a named tag and a shared trigger cannot know which decision called it.
+WHY PER-DECISION AND NOT ONE SHARED TRIGGER
+-------------------------------------------
+The obvious shortcut - extending the shared `was_never_end_game_tag_trigger` with "has
+already formed something" - blocks the SECOND formation of any kind, which kills
+legitimate chains like Swabia -> Germany. The engine cannot express "would this
+formation return me to a tag I previously held" in a shared trigger, because `was_tag`
+needs a NAMED tag and a shared trigger cannot know which decision called it. Writing
+the tag into each decision is the only precise way, and it is mechanical enough to
+generate.
+
+Files are copied verbatim apart from the inserted line, and VN's copy of a file wins
+over vanilla's where both exist, matching what the game loads. Rerun after a VN or
+game update; --check reports drift.
 """
 from __future__ import annotations
-import argparse, io, os, re, sys
+import argparse, io, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIX = os.path.join(ROOT, "VNLocFix")
-# The mod whose definitions we extend. Vanilla is the fallback if it does not define them.
+OUT = os.path.join(ROOT, "VNLocFix", "decisions")
+# Later entries win, matching load order: VN replaces vanilla where names collide.
 SOURCES = [
-    r"C:/Program Files (x86)/Steam/steamapps/workshop/content/236850/684459310",
-    r"C:/Program Files (x86)/Steam/steamapps/common/Europa Universalis IV",
+    (r"C:/Program Files (x86)/Steam/steamapps/common/Europa Universalis IV", "vanilla"),
+    (r"C:/Program Files (x86)/Steam/steamapps/workshop/content/236850/684459310", "VN"),
 ]
-FLAG = "vnfix_formed_nation"
+GUARD = "\t\t\tNOT = {{ was_tag = {tag} }}\t# VNLocFix: no re-forming a tag we once held\n"
 
 
-def extract(name: str) -> tuple[str, str]:
-    """(body, source file) for a scripted effect/trigger, by brace matching."""
-    for root in SOURCES:
-        for sub in ("scripted_effects", "scripted_triggers"):
-            d = os.path.join(root, "common", sub)
-            if not os.path.isdir(d):
-                continue
-            for f in sorted(os.listdir(d)):
-                if not f.endswith(".txt"):
-                    continue
-                p = os.path.join(d, f)
-                t = io.open(p, encoding="latin-1", errors="ignore").read()
-                m = re.search(rf"^{name}\s*=\s*\{{", t, re.M)
-                if not m:
-                    continue
-                depth, i = 1, m.end()
-                while depth and i < len(t):
-                    if t[i] == "{":
-                        depth += 1
-                    elif t[i] == "}":
-                        depth -= 1
-                    i += 1
-                return t[m.end():i - 1], p
-    sys.exit(f"could not find {name} in any source")
+def block_end(text: str, start: int) -> int:
+    """Index just past the `}` closing the block whose `{` is at start-1."""
+    depth, i = 1, start
+    while depth and i < len(text):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+        i += 1
+    return i
 
 
-def build() -> dict[str, str]:
-    eff_body, eff_src = extract("on_change_tag_effect")
-    trg_body, trg_src = extract("was_never_end_game_tag_trigger")
+def patch(text: str) -> tuple[str, int]:
+    """Insert the guard into every decision that changes tag. Returns (text, count)."""
+    edits = []
+    for m in re.finditer(r"^\t([a-z_0-9]+) = \{", text, re.M):
+        end = block_end(text, m.end())
+        blk = text[m.end():end - 1]
+        ct = re.search(r"change_tag = ([A-Z0-9-]{3})", blk)
+        if not ct:
+            continue
+        tag = ct.group(1)
+        pot = re.search(r"^\t\tpotential = \{[^\n]*\n", blk, re.M)
+        if not pot:
+            continue
+        # already guarded for this tag? (idempotent)
+        if re.search(rf"was_tag = {tag}\s*\}}\s*#\s*VNLocFix", blk):
+            continue
+        edits.append((m.end() + pot.end(), GUARD.format(tag=tag)))
+    for pos, ins in sorted(edits, reverse=True):
+        text = text[:pos] + ins + text[pos:]
+    return text, len(edits)
 
-    header = ("##############################################################################\n"
-              "# GENERATED by scripts/gen-vnfix-formation-guard.py - do not hand-edit.\n"
-              "# Body copied verbatim from:\n"
-              "#   {src}\n"
-              "# then extended. A later-loaded mod's definition of the same name wins, so\n"
-              "# VNLocFix must load AFTER the mod above.\n"
-              "##############################################################################\n\n")
 
-    eff = header.format(src=eff_src) + (
-        "# Stamp every country that completes a nation formation. on_change_tag_effect is\n"
-        "# called by the effect block of every formation decision, so this is the one place\n"
-        "# that sees all of them without touching 48 decision files.\n"
-        "on_change_tag_effect = {" + eff_body + "\n"
-        "\t# --- VNLocFix: formation-loop guard -------------------------------------\n"
-        f"\tset_country_flag = {FLAG}\n"
-        "}\n")
+def build(check: bool) -> int:
+    effective: dict[str, str] = {}
+    for root, _label in SOURCES:
+        d = os.path.join(root, "decisions")
+        if not os.path.isdir(d):
+            continue
+        for f in sorted(os.listdir(d)):
+            if f.endswith(".txt"):
+                effective[f] = os.path.join(d, f)
 
-    trg = header.format(src=trg_src) + (
-        "# A country that has already formed a nation cannot form another. This is what\n"
-        "# breaks the loop: the pair can no longer trade tags back and forth, because the\n"
-        "# second formation is refused. Appended as a sibling of the original body, so it\n"
-        "# is AND-ed with it and the original behaviour is untouched.\n"
-        "was_never_end_game_tag_trigger = {" + trg_body + "\n"
-        "\t# --- VNLocFix: formation-loop guard -------------------------------------\n"
-        f"\tNOT = {{ has_country_flag = {FLAG} }}\n"
-        "}\n")
-    return {
-        os.path.join(FIX, "common", "scripted_effects", "zzz_vnfix_formation_guard.txt"): eff,
-        os.path.join(FIX, "common", "scripted_triggers", "zzz_vnfix_formation_guard.txt"): trg,
-    }
+    wanted: dict[str, str] = {}
+    total = 0
+    for name, src in sorted(effective.items()):
+        raw = io.open(src, encoding="latin-1", errors="ignore").read()
+        if "change_tag" not in raw:
+            continue
+        out, n = patch(raw)
+        if n:
+            wanted[name] = out
+            total += n
+
+    stale = []
+    if os.path.isdir(OUT):
+        for f in os.listdir(OUT):
+            if f not in wanted:
+                stale.append(f)
+                if not check:
+                    os.remove(os.path.join(OUT, f))
+    for name, text in wanted.items():
+        p = os.path.join(OUT, name)
+        cur = io.open(p, encoding="latin-1").read() if os.path.exists(p) else None
+        if cur != text:
+            stale.append(name)
+        if not check:
+            os.makedirs(OUT, exist_ok=True)
+            with open(p, "w", encoding="latin-1", errors="ignore", newline="") as fh:
+                fh.write(text)
+        ob, cb = text.count("{"), text.count("}")
+        if ob != cb:
+            sys.exit(f"{name}: brace mismatch after patching ({ob} vs {cb})")
+
+    if check:
+        if stale:
+            print(f"STALE ({len(stale)} file(s)) - rerun scripts/gen-vnfix-formation-guard.py")
+            for s in sorted(stale)[:8]:
+                print("   " + s)
+            sys.exit(1)
+        print(f"formation guard current: {len(wanted)} files, {total} decisions guarded")
+    else:
+        print(f"wrote {len(wanted)} decision file(s) into VNLocFix/decisions/")
+        print(f"guarded {total} formation decisions with NOT = {{ was_tag = <target> }}")
+    return total
 
 
 def main() -> None:
@@ -113,29 +142,7 @@ def main() -> None:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="verify, do not write")
     args = ap.parse_args()
-
-    files = build()
-    stale = []
-    for path, text in files.items():
-        cur = io.open(path, encoding="utf-8").read() if os.path.exists(path) else None
-        if cur != text:
-            stale.append(path)
-        if not args.check:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8", newline="\n") as f:
-                f.write(text)
-        ob, cb = text.count("{"), text.count("}")
-        assert ob == cb, f"{path}: {ob} open vs {cb} close braces"
-    if args.check:
-        if stale:
-            print("STALE - rerun scripts/gen-vnfix-formation-guard.py:")
-            for p in stale:
-                print("   " + os.path.relpath(p, ROOT))
-            sys.exit(1)
-        print("formation guard is current")
-    else:
-        for p in files:
-            print(f"wrote {os.path.relpath(p, ROOT)}  ({len(files[p].splitlines())} lines)")
+    build(args.check)
 
 
 if __name__ == "__main__":

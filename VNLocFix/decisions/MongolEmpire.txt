@@ -1,0 +1,221 @@
+country_decisions = {
+
+	restore_mongol_empire = {
+		major = yes
+		potential = {
+			NOT = { was_tag = MGE }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				culture_group = altaic
+				tag = GLH
+				has_reform = holy_horde_reform
+			}
+			is_year = 1245
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = { tag = PAP }
+			NOT = { tag = AVI }
+			NOT = { tag = FKE }
+			NOT = { exists = MGE }
+			OR = {
+				tag = GLH
+				tag = ILK
+				has_reform = holy_horde_reform
+				was_never_end_game_tag_trigger = yes
+			}
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = mongol_empire_flag }
+		}
+		provinces_to_highlight = {
+			OR = {
+				superregion = central_asia_superregion
+				superregion = pontic_steppe_superregion
+				superregion = persia_superregion
+				province_id = 6594
+				province_id = 4237
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		allow = {
+			6594 = { country_or_non_sovereign_subject_holds = ROOT }
+			4237 = { country_or_non_sovereign_subject_holds = ROOT }
+			central_asia_superregion = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			pontic_steppe_superregion = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			persia_superregion = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			if = {
+				limit = {
+					has_reform = holy_horde_reform
+				}
+				OR = {
+					tag = GLH
+					tag = ILK
+					has_reform = holy_horde_reform
+				}
+			}
+			else = {
+				OR = {
+					tag = GLH
+					tag = ILK
+				}
+			}
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+		}
+		effect = {
+			change_tag = MGE
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			if = {
+				limit = { NOT = { government_rank = 6 } }
+				set_government_rank = 6
+			}
+			if = {
+				limit = { is_emperor_of_china = yes }
+				dismantle_empire_of_china = yes
+			}
+			if = {
+				limit = { 
+					is_revolutionary = no
+					NOT = { has_reform = holy_horde_reform }
+				}
+				change_government = tribal
+				add_government_reform = great_mongol_state_reform
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			set_country_flag = mongol_empire_flag
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	restore_ilkhanate_decision_march = {
+		major = yes
+		potential = {
+			owns = 7693
+			OR = {
+				tag = GLH
+				tag = MGE
+			}
+			NOT = { exists = ILK }
+			is_year = 1245
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = restored_ilkhanate_decision_flag }
+			NOT = {
+				capital_scope = { superregion = persia_superregion }
+			}
+		}
+		provinces_to_highlight = {
+			superregion = persia_superregion
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			owns = 7693
+			OR = {
+				tag = GLH
+				tag = MGE
+			}
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			persia_superregion = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			set_country_flag = restored_ilkhanate_decision_flag
+			persia_superregion = {
+				limit = { owned_by = ROOT }
+				add_core = ILK
+			}
+			release = ILK
+			create_march = ILK
+			ILK = {
+				change_government = monarchy
+				change_primary_culture = ROOT
+				change_religion = ROOT
+				define_ruler = {
+					dynasty = ROOT
+					culture = ROOT
+					religion = ROOT
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	restore_ilkhanate_decision = {
+		major = yes
+		potential = {
+			NOT = { was_tag = ILK }	# VNLocFix: no re-forming a tag we once held
+			is_year = 1245
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_ilkhanate_flag }
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			culture_group = altaic
+			capital_scope = { superregion = persia_superregion }
+			has_reform = steppe_horde
+			NOT = { tag = TIM }
+			NOT = { tag = PER }
+			NOT = { tag = PAP }
+			NOT = { tag = AVI }
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = { tag = FKE }
+			NOT = { tag = ARB }
+			NOT = { dynasty = "Barlas" }
+		}
+		provinces_to_highlight = {
+			superregion = persia_superregion
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			NOT = { exists = ILK }
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			persia_superregion = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			change_tag = ILK
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 25
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 }
+			}
+			set_country_flag = formed_ilkhanate_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

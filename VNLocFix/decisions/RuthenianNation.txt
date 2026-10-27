@@ -1,0 +1,157 @@
+country_decisions = {
+
+	ruthenian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = UKR }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				primary_culture = byelorussian
+				primary_culture = ruthenian
+				primary_culture = volhynian
+				primary_culture = severian
+				primary_culture = dulebian
+				primary_culture = drevlian
+			}
+			NOT = { exists = UKR }
+			was_never_end_game_tag_trigger = yes
+			OR = {
+				has_global_flag = empire_of_china_dismantled
+				is_emperor_of_china = yes
+				NOT = { has_dlc = "Mandate of Heaven" }
+			}
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_ruthenia_flag }
+			primitives = no
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 6
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			if = {
+				limit = { ROOT = { DIP = 5 } }
+				OR = {
+					province_id = 4237
+					province_id = 604
+				}
+			}
+			else = {
+				OR = {
+					province_id = 4237
+					province_id = 1140
+					province_id = 620
+					province_id = 604
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			OR = {
+				#owns everything
+				AND = {
+					owns_core_province = 4237		# Kiev
+					owns_core_province = 1140		# Halych
+					owns_core_province = 620		# Peremyshl
+					owns_core_province = 604		# Podolia
+					4237 = { is_state = yes }
+				}
+				#or owns only core-core stuff but has god like ruler
+				AND = {
+					owns_core_province = 4237		#Kiev				
+					owns_core_province = 604		#Podolia
+					4237 = { is_state = yes }
+					DIP = 5
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = can_form_ruthenia_earlier } }
+				adm_tech = 40
+			}
+			is_nomad = no
+			is_subject = no
+			is_at_war = no
+			if = {
+				limit = { has_dlc = "Mandate of Heaven" }
+				OR = {
+					AND = {
+						is_emperor_of_china = yes
+						empire_of_china_reform_passed = vassalize_tributaries_decision
+					}
+					custom_trigger_tooltip = {
+						tooltip = no_country_is_EoC
+						NOT = {
+							any_known_country = {
+								is_emperor_of_china = yes
+							}
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			change_tag = UKR
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { is_revolutionary = no government = monarchy }
+				add_government_reform = ruthenian_tsardom
+			}
+			if = {
+				limit = { NOT = { government_rank = 6 } }
+				set_government_rank = 6
+			}
+			ruthenia_superregion = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = UKR
+			}
+			halicia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = UKR
+			}
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			set_country_flag = formed_ruthenia_flag
+			add_prestige = 25
+			change_ruthenia_formable_color = yes
+			# hidden_effect = {
+			# 	if = {
+			# 		limit = { has_country_flag = ruthenia_gets_new_name_flag }
+			# 		country_event = { id = vn_flavor_kie.8 days = 10 }
+			# 	}
+			# }
+		}
+		ai_importance = 500		
+	}
+	
+}

@@ -1,0 +1,309 @@
+country_decisions = {
+
+	spanish_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SPA }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				culture_group = iberian
+				primary_culture = basque
+			}
+			was_never_end_game_tag_trigger = yes
+			NOT = { religion_group = muslim }
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_spain_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 6
+					NOT = { exists = SPA }
+				}
+			}
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					NOT = { tag = POR }
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1955
+				province_id = 711
+				province_id = 519
+				province_id = 2718
+				province_id = 1867
+				province_id = 1208
+				province_id = 2024
+				province_id = 443
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 1955	# Barcelona
+			owns_core_province = 711	# Aragón
+			owns_core_province = 519	# Castilla La Vieja
+			owns_core_province = 2718	# Salamanca
+			owns_core_province = 1867	# Andalucia
+			owns_core_province = 1208	# Toledo
+			owns_core_province = 2024	# Valencia
+			owns_core_province = 443	# Granada
+			NOT = { exists = SPA }
+			adm_tech = 40
+			is_nomad = no
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			iberia_superregion = {
+				type = all
+				NOT = { owner = { religion_group = muslim } }
+			}
+		}
+		effect = {
+			change_tag = SPA
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			swap_non_generic_missions = yes
+			if = {
+				limit = { NOT = { government_rank = 5 } }
+				set_government_rank = 5
+			}
+			if = {
+				limit = {
+					has_custom_ideas = no
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			hidden_effect = {
+				iberia_superregion = {
+					limit = {
+						NOT = { region = beiras_region }
+						NOT = { region = alentejo_region }
+					}
+					add_permanent_claim = SPA
+				}
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			set_country_flag = formed_spain_flag
+			add_prestige = 25
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				tag = CAS
+				NOT = { is_year = 1530 }
+				ARA = { 
+					exists = yes 
+					num_of_owned_provinces_with = {
+						value = 30
+						superregion = iberia_superregion
+					}
+				}
+				NOT = { is_enemy = ARA }
+				NOT = { is_enemy = ARA }
+				NOT = { is_rival = ARA }
+			}
+			modifier = {
+				factor = 0
+				tag = ARA
+				NOT = { is_year = 1530 }
+				CAS = { 
+					exists = yes 
+					num_of_owned_provinces_with = {
+						value = 50
+						superregion = iberia_superregion
+					}
+				}
+				NOT = { is_enemy = CAS }
+				NOT = { is_rival = CAS }
+			}
+		}
+		ai_importance = 400
+	}
+	
+	spanish_nation_diplomatically = {
+		major = yes
+		potential = {
+			NOT = { was_tag = SPA }	# VNLocFix: no re-forming a tag we once held
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_spain_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			is_tutorial_active = no
+			OR = {
+				tag = CAS
+				tag = ARA
+			}
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					OR = {
+						AND = {
+							tag = CAS
+							ARA = {	junior_union_with = CAS	}
+						}
+						AND = {
+							tag = CAS
+							ARA = {	vassal_of = CAS	}
+						}
+						AND = {
+							tag = ARA
+							CAS = {	junior_union_with = ARA	}
+						}
+						AND = {
+							tag = ARA
+							CAS = {	vassal_of = ARA	}
+						}
+					}
+				}
+			}
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					tag = CAS
+					ARA = { NOT = { num_of_cities = 200 } }
+				}
+				AND = {
+					ai = yes
+					tag = ARA
+					CAS = { NOT = { num_of_cities = 200 } }
+				}
+			}
+		}
+		allow = {
+			adm_tech = 40
+			is_nomad = no
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			OR = {
+				legitimacy = 100
+				devotion = 100 
+				republican_tradition = 90 
+			}
+			iberia_superregion = {
+				type = all
+				NOT = { owner = { religion_group = muslim } }
+			}
+			custom_trigger_tooltip = {
+				tooltip = forming_spain_diplomatically_tooltip
+				OR = {
+					AND = {
+						tag = CAS
+						ARA = {	junior_union_with = CAS	}
+					}
+					AND = {
+						tag = CAS
+						ARA = {	vassal_of = CAS	}
+					}
+					AND = {
+						tag = ARA
+						CAS = {	junior_union_with = ARA	}
+					}
+					AND = {
+						tag = ARA
+						CAS = {	vassal_of = ARA	}
+					}
+				}
+			}
+			OR = {
+				AND = {
+					tag = CAS
+					ARA = {
+						NOT = { num_of_cities = 200 }
+					}
+				}
+				AND = {
+					tag = ARA
+					CAS = {
+						NOT = { num_of_cities = 200 }
+					}
+				}
+			}
+		}
+		effect = {
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { NOT = { government_rank = 5 } }
+				set_government_rank = 5
+			}
+			if = {
+				limit = {
+					tag = CAS
+					ARA = {
+						ai = yes
+					}
+				}
+				inherit = ARA
+			}
+			if = {
+				limit = {
+					tag = ARA
+					CAS = {
+						ai = yes
+					}
+				}
+				inherit = CAS
+			}
+			change_tag = SPA
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			swap_non_generic_missions = yes
+			if = {
+				limit = {
+					has_custom_ideas = no
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			hidden_effect = {
+				iberia_superregion = {
+					limit = {
+						NOT = { region = beiras_region }
+						NOT = { region = alentejo_region }
+					}
+					add_permanent_claim = SPA
+				}
+			}
+			set_country_flag = formed_spain_flag
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 200
+		do_not_integrate = ARA
+		do_not_integrate = CAS
+	}	
+	
+}

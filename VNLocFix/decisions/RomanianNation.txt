@@ -1,0 +1,97 @@
+country_decisions = {
+
+	romanian_nation = {
+		major = yes
+		potential = {
+			NOT = { was_tag = RMN }	# VNLocFix: no re-forming a tag we once held
+			culture_group = vlach
+			NOT = { tag = AVI }
+			NOT = { tag = PAP }
+			NOT = { exists = RMN }
+			was_never_end_game_tag_trigger = yes
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 448
+				province_id = 676
+				province_id = 5660
+				province_id = 5685
+				province_id = 5647
+				province_id = 676
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			owns_core_province = 448	# Transylvania
+			owns_core_province = 676	# Tolcu
+			owns_core_province = 5660	# Oltenia
+			owns_core_province = 5685	# Wallachia
+			owns_core_province = 5647	# Bessarabia
+			owns_core_province = 676	# Budjak
+			adm_tech = 40
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+		}
+		effect = {
+			change_tag = RMN
+			on_change_tag_effect = yes
+			hidden_effect = { restore_country_name = yes }
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					technology_group = north_american
+				}
+				change_technology_group = western
+				change_unit_type = western
+			}
+			if = {
+				limit = {
+					NOT = {
+						government_rank = 5
+					}
+				}
+				set_government_rank = 5
+			}
+			random_owned_province = {
+				add_base_tax = 1
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 25
+			RMN = {
+				set_capital = 5685
+			}
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+}

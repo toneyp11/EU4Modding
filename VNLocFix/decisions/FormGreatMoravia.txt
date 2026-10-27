@@ -1,0 +1,210 @@
+country_decisions = {
+
+	great_moravia = {
+		major = yes
+		potential = {
+			NOT = { was_tag = GMA }	# VNLocFix: no re-forming a tag we once held
+			OR = {
+				tag = SLO
+				was_tag = SLO
+				tag = MRV
+				was_tag = MRV
+				AND = {
+					OR = {
+						tag = BOH
+						was_tag = BOH
+					}
+					has_dlc = "Winds of Change"
+				}
+			}
+			NOT = { exists = GMA }
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_great_moravia_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			NOT = { tag = PAP }
+			NOT = { tag = AVI }
+			NOT = { tag = HLR }
+			is_colonial_nation = no
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1078
+				province_id = 5475
+				province_id = 458
+				province_id = 2419
+				province_id = 822
+				province_id = 1778
+				province_id = 834
+				province_id = 2841
+				province_id = 781
+				province_id = 1970
+				province_id = 2172
+				province_id = 2353
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		allow = {
+			1078 = { country_or_non_sovereign_subject_holds = ROOT }
+			5475 = { country_or_non_sovereign_subject_holds = ROOT }
+			458 = { country_or_non_sovereign_subject_holds = ROOT }
+			2419 = { country_or_non_sovereign_subject_holds = ROOT }
+			822 = { country_or_non_sovereign_subject_holds = ROOT }
+			1778 = { country_or_non_sovereign_subject_holds = ROOT }
+			834 = { country_or_non_sovereign_subject_holds = ROOT }
+			2841 = { country_or_non_sovereign_subject_holds = ROOT }
+			781 = { country_or_non_sovereign_subject_holds = ROOT }
+			1970 = { country_or_non_sovereign_subject_holds = ROOT }
+			2172 = { country_or_non_sovereign_subject_holds = ROOT }
+			2353 = { country_or_non_sovereign_subject_holds = ROOT }
+			adm_tech = 40
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+		}
+		effect = {
+			if = {
+				limit = {
+					is_part_of_hre = yes
+					is_elector = no
+					is_emperor = no
+				}
+				emperor = {
+					add_opinion = {
+						who = root
+						modifier = opinion_left_empire
+					}
+				}
+				set_in_empire = no
+				emperor = {
+					country_event = { id = hre_event.5 }
+				}
+			}
+			add_prestige = 25
+			change_tag = GMA
+			if = {
+				limit = {
+					OR = {
+						is_elector = yes
+						is_part_of_hre = no
+					}
+				}
+				set_government_rank = 2
+			}
+			set_country_flag = formed_great_moravia_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			# if = {
+			# 	limit = {
+			# 		has_dlc = "Winds of Change"
+			# 		OR = {
+			# 			tag = BOH
+			# 			was_tag = BOH
+			# 		}
+			# 	}
+			# 	if = {
+			# 		limit = {
+			# 			has_country_flag = boh_empowered_ni
+			# 		}
+			# 		custom_tooltip = boh_moravia_form_bonus_ni_yes
+			# 		tooltip = {
+			# 			add_country_modifier = {
+			# 				name = czech_nationalism
+			# 				duration = -1
+			# 			}
+			# 		}
+			# 	}
+			# 	else = {
+			# 		custom_tooltip = boh_moravia_form_bonus_ni_no
+			# 		tooltip = {
+			# 			add_country_modifier = {
+			# 				name = czech_nationalism
+			# 				duration = -1
+			# 			}
+			# 		}
+			# 	}
+			# }
+			# hidden_effect = {
+			# 	if = {
+			# 		limit = {
+			# 			has_country_flag = boh_empowered_ni
+			# 		}
+			# 		add_country_modifier = {
+			# 			name = czech_nationalism
+			# 			duration = -1
+			# 		}
+			# 	}
+			# }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	restore_veligrad = {
+		major = yes
+		potential = {
+			OR = {
+				tag = GMA
+				was_tag = GMA
+			}
+			NOT = { has_country_flag = restored_veligrad_flag }
+			normal_or_historical_nations = yes
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+		}
+		allow = {
+			OR = {
+				tag = GMA
+				was_tag = GMA
+			}
+			NOT = { capital = 5150 }
+			is_core = 5150
+			owns = 5150
+			is_at_war = no
+			adm_power = 100
+			5150 = {
+				development = 20
+			}
+			5150 = {
+				has_tax_building_trigger = yes
+			}
+			5150 = {
+				has_trade_building_trigger = yes
+			}
+			5150 = {
+				has_production_building_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 5150
+		}
+		effect = {
+			add_adm_power = -100
+			set_country_flag = restored_veligrad_flag
+			5150 = {
+				move_capital_effect = yes
+			}
+			5150 = {
+				add_province_modifier = {
+					name = boh_great_city_of_svatopluk
+					duration = 9125
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
