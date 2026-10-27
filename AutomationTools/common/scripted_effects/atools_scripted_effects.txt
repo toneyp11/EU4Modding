@@ -851,10 +851,27 @@ atools_unify_take_effect = {
 		# lifts and the parent can be finished off normally.
 		if = {
 			limit = {
-				any_subject_country = { is_colonial_nation = yes }
 				NOT = { num_of_owned_provinces_with = { value = 2 always = yes } }
+				OR = {
+					# A colonial parent must never die while it still has colonial nations -
+					# they would be left with colonial_parent pointing at a dead tag.
+					any_subject_country = { is_colonial_nation = yes }
+					# USER KILL SWITCH for deletion itself:  set_flag atools_no_delete
+					# Destroying a country is where crashes cluster, and a country that has
+					# CHANGED TAG looks worst - Sardinia (formerly CGL, with CGL still present
+					# as a 0-province shell pointing back at it) crashed the game twice while
+					# being wound down. The engine has no "was any tag" trigger - `was_tag`
+					# needs a specific tag - so this cannot be targeted at those nations
+					# alone; the only generic guard is to stop taking the LAST province from
+					# anyone. Nations are then ground down to one province and left there.
+					#
+					# COST: nothing ever dies, so the map cannot converge on a single
+					# survivor. This is a setting for finishing a run without crashing, not a
+					# permanent one - clr_flag it when you want the endgame.
+					has_global_flag = atools_no_delete
+				}
 			}
-			log = "ATOOLS unify P: last province held - parent still has colonial nations"
+			log = "ATOOLS unify P: last province held (colonial parent, or no-delete set)"
 		}
 		else = {
 			# ROUTE 1: it borders somebody - hand a province to a RANDOM neighbour.

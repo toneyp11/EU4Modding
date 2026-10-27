@@ -1,0 +1,131 @@
+{
+ "slug": "automation-tools+voltaire-s-nightmare",
+ "mods": [
+  "Automation Tools",
+  "Voltaire's Nightmare"
+ ],
+ "end_date": "1871.5.11",
+ "end_source": "Voltaire's Nightmare",
+ "runs": [
+  {
+   "run_id": "1871.5.12#0dc8b706",
+   "campaign": "0dc8b706-57b7-4b6e-8af0-4e165e63b538",
+   "date": "1871.5.12",
+   "source": "Observer1871_05_12.eu4",
+   "recorded": "2026-10-26T12:31:49",
+   "label": "",
+   "nations": [
+    {
+     "tag": "CRO",
+     "name": "",
+     "raw": 4318.0,
+     "dev": 4152.4,
+     "provinces": 847,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "GBR",
+     "name": "",
+     "raw": 3526.0,
+     "dev": 3520.475,
+     "provinces": 429,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "POL",
+     "name": "",
+     "raw": 2808.0,
+     "dev": 2787.497,
+     "provinces": 431,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "BAV",
+     "name": "",
+     "raw": 4586.0,
+     "dev": 4550.544,
+     "provinces": 431,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "TRI",
+     "name": "",
+     "raw": 4698.0,
+     "dev": 4636.016,
+     "provinces": 350,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "ADU",
+     "name": "",
+     "raw": 3161.0,
+     "dev": 3107.0,
+     "provinces": 557,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "RUS",
+     "name": "",
+     "raw": 3972.0,
+     "dev": 3894.186,
+     "provinces": 938,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "UKR",
+     "name": "",
+     "raw": 2482.0,
+     "dev": 2467.81,
+     "provinces": 466,
+     "overlord": "CRO",
+     "parent": ""
+    },
+    {
+     "tag": "AQT",
+     "name": "",
+     "raw": 3287.0,
+     "dev": 3271.7,
+     "provinces": 318,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "FCM",
+     "name": "",
+     "raw": 3256.0,
+     "dev": 3223.6,
+     "provinces": 278,
+     "overlord": "AQT",
+     "parent": ""
+    },
+    {
+     "tag": "RMG",
+     "name": "",
+     "raw": 3047.0,
+     "dev": 3047.0,
+     "provinces": 265,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "FTM",
+     "name": "",
+     "raw": 4915.0,
+     "dev": 4205.326,
+     "provinces": 1092,
+     "overlord": "",
+     "parent": ""
+    }
+   ]
+  }
+ ],
+ "ignored": [],
+ "armed": true
+}

@@ -75,3 +75,26 @@ experiment survives a restart. Set it, play a long run, and if the crashes stop 
 Cost of leaving it on: a nation that borders nobody can no longer be shrunk at all, so
 islands and wilderness-ringed minors become immortal and the map will not converge to a
 single survivor.
+
+## Kill switch: never destroy a nation
+
+```
+set_flag atools_no_delete     # grind nations down to one province, never past it
+clr_flag atools_no_delete     # allow deletion again
+```
+
+Destroying a country is where the crashes cluster, and a country that has **changed
+tag** looks worst: Sardinia, formerly CGL and with CGL still present as a 0-province
+shell pointing back at it, crashed the game twice while being wound down. Every crash
+in this project has been `wcsrchr` - a string lookup - which is consistent with name
+resolution walking a tag chain.
+
+This cannot be aimed at those nations specifically. `was_tag` needs a named tag and
+there is no "was any tag" trigger, so the only generic guard is to stop taking the last
+province from anyone.
+
+**Cost:** nothing ever dies, so the map cannot converge on a single survivor. Use it to
+get through a run, then clear it for the endgame.
+
+Check it is in effect with `ATOOLS unify P` in the log - that trace now covers both a
+held colonial parent and a held last province.
