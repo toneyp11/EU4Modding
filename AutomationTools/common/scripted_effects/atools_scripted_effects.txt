@@ -1136,6 +1136,12 @@ atools_unify_attempt_effect = {
 	if = {
 		limit = { has_global_flag = atools_have_unify_target }
 		log = "ATOOLS unify A: weakest-found"
+		# DIAGNOSTIC: stamp the nation we are about to act on. A log line cannot name it
+		# (a scope command in a log is itself a crash), so the only way to know WHICH
+		# nation a crash happened on is to read the flag back out of the save afterwards.
+		# Cleared from everyone first so exactly one country carries it.
+		every_country = { limit = { has_country_flag = atools_last_unify } clr_country_flag = atools_last_unify }
+		event_target:atools_unify_target = { set_country_flag = atools_last_unify }
 		atools_unify_take_effect = yes
 
 		# ROUTE 3: the weakest nation is a colonial PARENT and nothing of its own could be
