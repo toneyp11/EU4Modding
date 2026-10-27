@@ -149,7 +149,10 @@ several things per run.
   mods themselves** — EU4 keeps `END_DATE` in `common/defines.lua` and a mod overrides it
   in `common/defines/*.lua`, so a timeline mod's board is correct the first time without
   being configured (Voltaire's Nightmare 1871.5.11, Extended Timeline 9999.12.31). Later
-  mods in load order win. `setend <date>` overrides by hand, `setend --detect` re-reads. `show --all` prints every board. `html` writes
+  mods in load order win. `setend <date>` overrides by hand, `setend --detect` re-reads. **Fix/localisation mods are
+  excluded from profile identity** (`cosmetic <name>` to add one, built-in: VN Loc Fix) —
+  otherwise enabling a one-line loc fix mid-campaign silently splits the board and the
+  run stops counting towards its series. `show --all` prints every board. `html` writes
   `leaderboard.html` - a standalone page with the data baked in, since a `file://` page
   cannot read a sibling `.json`; the watcher regenerates it after every recorded run, so
   it is current whenever you open it. **This has to be a script: EU4 mods cannot

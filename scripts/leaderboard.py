@@ -102,15 +102,39 @@ def read_save(path: str) -> str:
     return io.open(path, encoding="latin-1", errors="ignore").read()
 
 
-def mods_of(text: str) -> list[str]:
-    """Mod display names from a save header, sorted. Empty list means vanilla.
+# Mods that do not change the GAME, only fix or re-skin it: bug fixes, localisation
+# corrections, UI tweaks. They must not change a profile's identity, or enabling a
+# one-line loc fix mid-campaign would silently split the board and the run would stop
+# counting towards the series it belongs to.
+COSMETIC_DEFAULT = {
+    "VN Loc Fix (unterminated strings)",
+}
+COSMETIC_FILE = os.path.join(LB_DIR, "_cosmetic_mods.json")
 
-    Anchored to the start of a line on purpose: an unanchored name=" also matches the
-    fileNAME= line just above it, which would put the .mod path into the profile."""
+
+def cosmetic_mods() -> set[str]:
+    """Mod names excluded from profile identity (defaults plus any added locally)."""
+    out = set(COSMETIC_DEFAULT)
+    if os.path.exists(COSMETIC_FILE):
+        try:
+            with open(COSMETIC_FILE, encoding="utf-8") as f:
+                out |= set(json.load(f))
+        except (json.JSONDecodeError, OSError, TypeError):
+            pass
+    return out
+
+
+def mods_of(text: str) -> list[str]:
+    """Mod display names from a save header, sorted, COSMETIC ONES REMOVED.
+
+    Empty list means vanilla. Anchored to the start of a line on purpose: an unanchored
+    name=" also matches the fileNAME= line just above it, which would put the .mod path
+    into the profile."""
     m = re.search(r"mods_enabled_names=\{(.*?)\n\}", text, re.S)
     if not m:
         return []
-    return sorted(set(re.findall(r'^\s*name="([^"]*)"', m.group(1), re.M)))
+    names = set(re.findall(r'^\s*name="([^"]*)"', m.group(1), re.M))
+    return sorted(names - cosmetic_mods())
 
 
 def mod_entries_of(text: str) -> list[tuple[str, str]]:
@@ -552,6 +576,41 @@ def cmd_ignore(args) -> None:
         print(f"  also removed {before - len(db['runs'])} recorded run(s) for it")
 
 
+def cmd_cosmetic(args) -> None:
+    """Manage which mods are ignored when deciding a run's profile.
+
+    A bug-fix or localisation mod does not make a run a different KIND of run, so it
+    must not change the board it lands on - otherwise enabling one mid-campaign splits
+    the series in two and the games stop being comparable."""
+    extra = []
+    if os.path.exists(COSMETIC_FILE):
+        try:
+            with open(COSMETIC_FILE, encoding="utf-8") as f:
+                extra = json.load(f)
+        except (json.JSONDecodeError, OSError):
+            extra = []
+    if args.remove:
+        if args.name in extra:
+            extra.remove(args.name)
+            os.makedirs(LB_DIR, exist_ok=True)
+            with open(COSMETIC_FILE, "w", encoding="utf-8") as f:
+                json.dump(sorted(extra), f, indent=1)
+            print(f"no longer ignored: {args.name}")
+        else:
+            print(f"not in the local list (built-in defaults cannot be removed): {args.name}")
+    elif args.name:
+        if args.name not in extra:
+            extra.append(args.name)
+            os.makedirs(LB_DIR, exist_ok=True)
+            with open(COSMETIC_FILE, "w", encoding="utf-8") as f:
+                json.dump(sorted(extra), f, indent=1)
+        print(f"ignored for profile identity: {args.name}")
+    cm = cosmetic_mods()
+    print(f"\n{len(cm)} mod(s) ignored when choosing a profile:")
+    for m in sorted(cm):
+        print(f"   {m}" + ("   (built-in)" if m in COSMETIC_DEFAULT else ""))
+
+
 def cmd_rearm(args) -> None:
     db = resolve(args)
     if db["armed"]:
@@ -609,6 +668,11 @@ def main() -> None:
 
     sub.add_parser("runs", help="list recorded runs").set_defaults(func=cmd_runs)
     sub.add_parser("rearm", help="allow the next finished run to be recorded").set_defaults(func=cmd_rearm)
+
+    p = sub.add_parser("cosmetic", help="mods ignored when choosing a profile (fix/loc mods)")
+    p.add_argument("name", nargs="?", help="mod display name to ignore")
+    p.add_argument("--remove", action="store_true", help="stop ignoring it")
+    p.set_defaults(func=cmd_cosmetic)
     sub.add_parser("undo", help="drop the most recent run").set_defaults(func=cmd_undo)
 
     args = ap.parse_args()
