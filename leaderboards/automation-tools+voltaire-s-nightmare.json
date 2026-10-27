@@ -124,8 +124,126 @@
      "parent": ""
     }
    ]
+  },
+  {
+   "run_id": "1871.5.12#20b38d29",
+   "campaign": "20b38d29-8c90-48c6-ae5e-1d5c8182cf95",
+   "date": "1871.5.12",
+   "source": "Observer1871_05_12.eu4",
+   "recorded": "2026-10-27T17:53:44",
+   "label": "",
+   "nations": [
+    {
+     "tag": "BYZ",
+     "name": "",
+     "raw": 4183.0,
+     "dev": 4118.2,
+     "provinces": 794,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "CHR",
+     "name": "",
+     "raw": 3487.0,
+     "dev": 3436.5,
+     "provinces": 783,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "FRA",
+     "name": "",
+     "raw": 6424.0,
+     "dev": 5517.07,
+     "provinces": 575,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "ANH",
+     "name": "",
+     "raw": 4848.0,
+     "dev": 4751.883,
+     "provinces": 528,
+     "overlord": "BYZ",
+     "parent": ""
+    },
+    {
+     "tag": "BOH",
+     "name": "",
+     "raw": 3914.0,
+     "dev": 3865.4,
+     "provinces": 436,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "SPA",
+     "name": "",
+     "raw": 5950.0,
+     "dev": 5637.872,
+     "provinces": 936,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "IRQ",
+     "name": "",
+     "raw": 3561.0,
+     "dev": 3499.606,
+     "provinces": 807,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "SGC",
+     "name": "",
+     "raw": 6250.0,
+     "dev": 5691.277,
+     "provinces": 514,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "VHN",
+     "name": "",
+     "raw": 4458.0,
+     "dev": 4251.6,
+     "provinces": 827,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "XKK",
+     "name": "",
+     "raw": 448.0,
+     "dev": 448.0,
+     "provinces": 38,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "C03",
+     "name": "Marruecos",
+     "raw": 220.0,
+     "dev": 220.0,
+     "provinces": 49,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C04",
+     "name": "Argelia",
+     "raw": 519.0,
+     "dev": 519.0,
+     "provinces": 120,
+     "overlord": "SPA",
+     "parent": "SPA"
+    }
+   ]
   }
  ],
  "ignored": [],
- "armed": true
+ "armed": false
 }

@@ -222,7 +222,11 @@ def profile_for(path: str) -> tuple[str, list[str], str, str]:
     """(slug, mods, end date, end-date source) for a save."""
     s = read_meta(path)
     entries = mod_entries_of(s)
-    mods = sorted({n for _f, n in entries})
+    # mods_of, NOT the names out of `entries`: the profile's identity must have the
+    # cosmetic mods stripped, or enabling a loc fix mid-series forks the board. The
+    # end date still reads the FULL load order, because a fix mod could legitimately
+    # carry a defines override and the game would honour it.
+    mods = mods_of(s)
     end, src = detect_end_date(entries)
     return slug_of(mods), mods, end, src
 
