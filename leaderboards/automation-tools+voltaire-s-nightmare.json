@@ -26,7 +26,7 @@
     },
     {
      "tag": "GBR",
-     "name": "",
+     "name": "Great Britain",
      "raw": 3526.0,
      "dev": 3520.475,
      "provinces": 429,
@@ -35,7 +35,7 @@
     },
     {
      "tag": "POL",
-     "name": "",
+     "name": "Poland",
      "raw": 2808.0,
      "dev": 2787.497,
      "provinces": 431,
@@ -44,7 +44,7 @@
     },
     {
      "tag": "BAV",
-     "name": "",
+     "name": "Bavaria",
      "raw": 4586.0,
      "dev": 4550.544,
      "provinces": 431,
@@ -53,7 +53,7 @@
     },
     {
      "tag": "TRI",
-     "name": "",
+     "name": "Trier",
      "raw": 4698.0,
      "dev": 4636.016,
      "provinces": 350,
@@ -62,7 +62,7 @@
     },
     {
      "tag": "ADU",
-     "name": "",
+     "name": "Andalusia",
      "raw": 3161.0,
      "dev": 3107.0,
      "provinces": 557,
@@ -71,7 +71,7 @@
     },
     {
      "tag": "RUS",
-     "name": "",
+     "name": "Russia",
      "raw": 3972.0,
      "dev": 3894.186,
      "provinces": 938,
@@ -80,7 +80,7 @@
     },
     {
      "tag": "UKR",
-     "name": "",
+     "name": "Ruthenia",
      "raw": 2482.0,
      "dev": 2467.81,
      "provinces": 466,
@@ -89,7 +89,7 @@
     },
     {
      "tag": "AQT",
-     "name": "",
+     "name": "Aquitaine",
      "raw": 3287.0,
      "dev": 3271.7,
      "provinces": 318,
@@ -98,7 +98,7 @@
     },
     {
      "tag": "FCM",
-     "name": "",
+     "name": "Franche-Comté",
      "raw": 3256.0,
      "dev": 3223.6,
      "provinces": 278,
@@ -107,7 +107,7 @@
     },
     {
      "tag": "RMG",
-     "name": "",
+     "name": "Romagna",
      "raw": 3047.0,
      "dev": 3047.0,
      "provinces": 265,
@@ -116,7 +116,7 @@
     },
     {
      "tag": "FTM",
-     "name": "",
+     "name": "Qahira",
      "raw": 4915.0,
      "dev": 4205.326,
      "provinces": 1092,
@@ -142,7 +142,7 @@
    "nations": [
     {
      "tag": "BYZ",
-     "name": "",
+     "name": "Byzantium",
      "raw": 4183.0,
      "dev": 4118.2,
      "provinces": 794,
@@ -151,7 +151,7 @@
     },
     {
      "tag": "CHR",
-     "name": "",
+     "name": "Chernigov",
      "raw": 3487.0,
      "dev": 3436.5,
      "provinces": 783,
@@ -160,7 +160,7 @@
     },
     {
      "tag": "FRA",
-     "name": "",
+     "name": "France",
      "raw": 6424.0,
      "dev": 5517.07,
      "provinces": 575,
@@ -169,7 +169,7 @@
     },
     {
      "tag": "ANH",
-     "name": "",
+     "name": "Anhalt",
      "raw": 4848.0,
      "dev": 4751.883,
      "provinces": 528,
@@ -178,7 +178,7 @@
     },
     {
      "tag": "BOH",
-     "name": "",
+     "name": "Bohemia",
      "raw": 3914.0,
      "dev": 3865.4,
      "provinces": 436,
@@ -187,7 +187,7 @@
     },
     {
      "tag": "SPA",
-     "name": "",
+     "name": "Spain",
      "raw": 5950.0,
      "dev": 5637.872,
      "provinces": 936,
@@ -196,7 +196,7 @@
     },
     {
      "tag": "IRQ",
-     "name": "",
+     "name": "Iraq",
      "raw": 3561.0,
      "dev": 3499.606,
      "provinces": 807,
@@ -205,7 +205,7 @@
     },
     {
      "tag": "SGC",
-     "name": "",
+     "name": "Süddeutscher Bund",
      "raw": 6250.0,
      "dev": 5691.277,
      "provinces": 514,
@@ -214,7 +214,7 @@
     },
     {
      "tag": "VHN",
-     "name": "",
+     "name": "Volyn",
      "raw": 4458.0,
      "dev": 4251.6,
      "provinces": 827,
@@ -223,7 +223,7 @@
     },
     {
      "tag": "XKK",
-     "name": "",
+     "name": "Lombardy",
      "raw": 448.0,
      "dev": 448.0,
      "provinces": 38,

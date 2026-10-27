@@ -15,7 +15,7 @@
    "nations": [
     {
      "tag": "AUH",
-     "name": "",
+     "name": "Austria-Hungary",
      "raw": 7947.0,
      "dev": 7850.95,
      "provinces": 354,
@@ -24,7 +24,7 @@
     },
     {
      "tag": "SPA",
-     "name": "",
+     "name": "Spain",
      "raw": 8721.0,
      "dev": 6369.0,
      "provinces": 657,
@@ -33,7 +33,7 @@
     },
     {
      "tag": "RUS",
-     "name": "",
+     "name": "Russia",
      "raw": 7458.0,
      "dev": 6759.294,
      "provinces": 596,
@@ -42,7 +42,7 @@
     },
     {
      "tag": "ARB",
-     "name": "",
+     "name": "Arabia",
      "raw": 689.0,
      "dev": 689.0,
      "provinces": 58,
@@ -51,7 +51,7 @@
     },
     {
      "tag": "YUE",
-     "name": "",
+     "name": "Yue",
      "raw": 8150.0,
      "dev": 5422.0,
      "provinces": 668,
@@ -151,7 +151,7 @@
    "nations": [
     {
      "tag": "GBR",
-     "name": "",
+     "name": "Great Britain",
      "raw": 3302.0,
      "dev": 3278.0,
      "provinces": 260,
@@ -160,7 +160,7 @@
     },
     {
      "tag": "PLC",
-     "name": "",
+     "name": "Commonwealth",
      "raw": 5130.0,
      "dev": 5094.768,
      "provinces": 321,
@@ -169,7 +169,7 @@
     },
     {
      "tag": "FRA",
-     "name": "",
+     "name": "France",
      "raw": 5200.0,
      "dev": 5070.8,
      "provinces": 269,
@@ -178,7 +178,7 @@
     },
     {
      "tag": "HAB",
-     "name": "",
+     "name": "Austria",
      "raw": 3203.0,
      "dev": 3195.311,
      "provinces": 136,
@@ -187,7 +187,7 @@
     },
     {
      "tag": "ITA",
-     "name": "",
+     "name": "Italy",
      "raw": 3492.0,
      "dev": 3492.0,
      "provinces": 128,
@@ -196,7 +196,7 @@
     },
     {
      "tag": "ARB",
-     "name": "",
+     "name": "Arabia",
      "raw": 5633.0,
      "dev": 5506.76,
      "provinces": 451,
@@ -205,7 +205,7 @@
     },
     {
      "tag": "TRS",
-     "name": "",
+     "name": "Transoxiana",
      "raw": 1922.0,
      "dev": 1913.555,
      "provinces": 168,
@@ -214,7 +214,7 @@
     },
     {
      "tag": "WUU",
-     "name": "",
+     "name": "Wu",
      "raw": 3832.0,
      "dev": 3792.4,
      "provinces": 300,
@@ -223,7 +223,7 @@
     },
     {
      "tag": "DLH",
-     "name": "",
+     "name": "Delhi",
      "raw": 5359.0,
      "dev": 5281.6,
      "provinces": 355,
@@ -368,7 +368,7 @@
    "nations": [
     {
      "tag": "SCA",
-     "name": "",
+     "name": "Scandinavia",
      "raw": 3597.0,
      "dev": 3561.8,
      "provinces": 261,
@@ -377,7 +377,7 @@
     },
     {
      "tag": "BRZ",
-     "name": "",
+     "name": "Brazil",
      "raw": 1589.0,
      "dev": 1586.6,
      "provinces": 127,
@@ -386,7 +386,7 @@
     },
     {
      "tag": "MEX",
-     "name": "",
+     "name": "Mexico",
      "raw": 1145.0,
      "dev": 1143.885,
      "provinces": 130,
@@ -395,7 +395,7 @@
     },
     {
      "tag": "USA",
-     "name": "",
+     "name": "United States",
      "raw": 570.0,
      "dev": 570.0,
      "provinces": 49,
@@ -404,7 +404,7 @@
     },
     {
      "tag": "ILI",
-     "name": "",
+     "name": "Illinois",
      "raw": 2014.0,
      "dev": 1991.322,
      "provinces": 222,
@@ -413,7 +413,7 @@
     },
     {
      "tag": "FRA",
-     "name": "",
+     "name": "France",
      "raw": 6179.0,
      "dev": 5022.303,
      "provinces": 343,
@@ -422,7 +422,7 @@
     },
     {
      "tag": "AUH",
-     "name": "",
+     "name": "Austria-Hungary",
      "raw": 5257.0,
      "dev": 5231.8,
      "provinces": 279,
@@ -431,7 +431,7 @@
     },
     {
      "tag": "SPA",
-     "name": "",
+     "name": "Spain",
      "raw": 6645.0,
      "dev": 5353.0,
      "provinces": 524,
@@ -440,7 +440,7 @@
     },
     {
      "tag": "TIM",
-     "name": "",
+     "name": "Timurids",
      "raw": 3531.0,
      "dev": 3451.604,
      "provinces": 320,
@@ -449,7 +449,7 @@
     },
     {
      "tag": "WUU",
-     "name": "",
+     "name": "Wu",
      "raw": 5166.0,
      "dev": 5147.1,
      "provinces": 427,
@@ -458,7 +458,7 @@
     },
     {
      "tag": "DEC",
-     "name": "",
+     "name": "Deccan",
      "raw": 3294.0,
      "dev": 3266.8,
      "provinces": 229,
@@ -558,7 +558,7 @@
    "nations": [
     {
      "tag": "SCO",
-     "name": "",
+     "name": "Scotland",
      "raw": 2273.0,
      "dev": 2236.6,
      "provinces": 165,
@@ -567,7 +567,7 @@
     },
     {
      "tag": "PLC",
-     "name": "",
+     "name": "Commonwealth",
      "raw": 5777.0,
      "dev": 5747.3,
      "provinces": 310,
@@ -576,7 +576,7 @@
     },
     {
      "tag": "FRA",
-     "name": "",
+     "name": "France",
      "raw": 7754.0,
      "dev": 5369.755,
      "provinces": 431,
@@ -585,7 +585,7 @@
     },
     {
      "tag": "CAS",
-     "name": "",
+     "name": "Castile",
      "raw": 3514.0,
      "dev": 3360.515,
      "provinces": 273,
@@ -594,7 +594,7 @@
     },
     {
      "tag": "PER",
-     "name": "",
+     "name": "Persia",
      "raw": 5162.0,
      "dev": 4937.9,
      "provinces": 377,
@@ -603,7 +603,7 @@
     },
     {
      "tag": "YUE",
-     "name": "",
+     "name": "Yue",
      "raw": 2190.0,
      "dev": 2168.51,
      "provinces": 156,
@@ -612,7 +612,7 @@
     },
     {
      "tag": "HIN",
-     "name": "",
+     "name": "Hindustan",
      "raw": 8252.0,
      "dev": 6884.9,
      "provinces": 709,
@@ -802,7 +802,7 @@
    "nations": [
     {
      "tag": "PLC",
-     "name": "",
+     "name": "Commonwealth",
      "raw": 5160.0,
      "dev": 5092.5,
      "provinces": 362,
@@ -811,7 +811,7 @@
     },
     {
      "tag": "FRA",
-     "name": "",
+     "name": "France",
      "raw": 21.0,
      "dev": 21.0,
      "provinces": 1,
@@ -820,7 +820,7 @@
     },
     {
      "tag": "HAB",
-     "name": "",
+     "name": "Austria",
      "raw": 4129.0,
      "dev": 4098.4,
      "provinces": 174,
@@ -829,7 +829,7 @@
     },
     {
      "tag": "POR",
-     "name": "",
+     "name": "Portugal",
      "raw": 5087.0,
      "dev": 4999.069,
      "provinces": 354,
@@ -838,7 +838,7 @@
     },
     {
      "tag": "SPA",
-     "name": "",
+     "name": "Spain",
      "raw": 5524.0,
      "dev": 5406.987,
      "provinces": 438,
@@ -847,7 +847,7 @@
     },
     {
      "tag": "ITA",
-     "name": "",
+     "name": "Italy",
      "raw": 3842.0,
      "dev": 3818.6,
      "provinces": 211,
@@ -856,7 +856,7 @@
     },
     {
      "tag": "QIC",
-     "name": "",
+     "name": "Qi",
      "raw": 2766.0,
      "dev": 2751.6,
      "provinces": 206,
@@ -865,7 +865,7 @@
     },
     {
      "tag": "BNG",
-     "name": "",
+     "name": "Bengal",
      "raw": 5064.0,
      "dev": 4655.167,
      "provinces": 401,
@@ -874,7 +874,7 @@
     },
     {
      "tag": "DLH",
-     "name": "",
+     "name": "Delhi",
      "raw": 3504.0,
      "dev": 3467.1,
      "provinces": 279,
@@ -1010,7 +1010,7 @@
    "nations": [
     {
      "tag": "PLC",
-     "name": "",
+     "name": "Commonwealth",
      "raw": 5910.0,
      "dev": 5834.41,
      "provinces": 346,
@@ -1019,7 +1019,7 @@
     },
     {
      "tag": "FRA",
-     "name": "",
+     "name": "France",
      "raw": 4096.0,
      "dev": 4044.8,
      "provinces": 322,
@@ -1028,7 +1028,7 @@
     },
     {
      "tag": "GER",
-     "name": "",
+     "name": "Germany",
      "raw": 6904.0,
      "dev": 5403.2,
      "provinces": 286,
@@ -1037,7 +1037,7 @@
     },
     {
      "tag": "CAS",
-     "name": "",
+     "name": "Castile",
      "raw": 4022.0,
      "dev": 3971.6,
      "provinces": 315,
@@ -1046,7 +1046,7 @@
     },
     {
      "tag": "POR",
-     "name": "",
+     "name": "Portugal",
      "raw": 2753.0,
      "dev": 2720.34,
      "provinces": 170,
@@ -1055,7 +1055,7 @@
     },
     {
      "tag": "PER",
-     "name": "",
+     "name": "Persia",
      "raw": 6408.0,
      "dev": 5795.1,
      "provinces": 526,
@@ -1064,7 +1064,7 @@
     },
     {
      "tag": "BNG",
-     "name": "",
+     "name": "Bengal",
      "raw": 6345.0,
      "dev": 6295.7,
      "provinces": 448,
@@ -1182,7 +1182,7 @@
    "nations": [
     {
      "tag": "PLC",
-     "name": "",
+     "name": "Commonwealth",
      "raw": 9180.0,
      "dev": 7528.554,
      "provinces": 575,
@@ -1191,7 +1191,7 @@
     },
     {
      "tag": "SPA",
-     "name": "",
+     "name": "Spain",
      "raw": 7699.0,
      "dev": 5828.892,
      "provinces": 351,
@@ -1200,7 +1200,7 @@
     },
     {
      "tag": "TUN",
-     "name": "",
+     "name": "Tunis",
      "raw": 2796.0,
      "dev": 2767.2,
      "provinces": 235,
@@ -1209,7 +1209,7 @@
     },
     {
      "tag": "PER",
-     "name": "",
+     "name": "Persia",
      "raw": 8252.0,
      "dev": 5838.4,
      "provinces": 778,
@@ -1218,7 +1218,7 @@
     },
     {
      "tag": "DLH",
-     "name": "",
+     "name": "Delhi",
      "raw": 6462.0,
      "dev": 5490.9,
      "provinces": 496,
@@ -1363,7 +1363,7 @@
    "nations": [
     {
      "tag": "SCA",
-     "name": "",
+     "name": "Scandinavia",
      "raw": 5511.0,
      "dev": 5114.2,
      "provinces": 518,
@@ -1372,7 +1372,7 @@
     },
     {
      "tag": "GBR",
-     "name": "",
+     "name": "Great Britain",
      "raw": 29.0,
      "dev": 29.0,
      "provinces": 1,
@@ -1381,7 +1381,7 @@
     },
     {
      "tag": "AUH",
-     "name": "",
+     "name": "Austria-Hungary",
      "raw": 6928.0,
      "dev": 6690.4,
      "provinces": 303,
@@ -1390,7 +1390,7 @@
     },
     {
      "tag": "SPA",
-     "name": "",
+     "name": "Spain",
      "raw": 5454.0,
      "dev": 4780.5,
      "provinces": 365,
@@ -1399,7 +1399,7 @@
     },
     {
      "tag": "ARB",
-     "name": "",
+     "name": "Arabia",
      "raw": 6715.0,
      "dev": 6086.44,
      "provinces": 642,
@@ -1408,7 +1408,7 @@
     },
     {
      "tag": "HIN",
-     "name": "",
+     "name": "Hindustan",
      "raw": 7388.0,
      "dev": 4173.029,
      "provinces": 603,

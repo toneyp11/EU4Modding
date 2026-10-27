@@ -142,7 +142,7 @@ several things per run.
   working idiom / to confirm a token exists (faster than manual greps).
 - `bash scripts/gui-diff.sh [file.gui]` — show ONLY our injections into an overridden
   `.gui` (vs the vanilla copy). Use for reviewing GUI edits and for patch migration.
-- `python scripts/leaderboard.py record|show|profiles|setend|runs|undo|rearm|ignore` —
+- `python scripts/leaderboard.py record|show|profiles|setend|names|runs|undo|rearm|ignore` —
   all-time nation leaderboards, **one per mod setup**. A run is filed under the mods named
   in its own save, so vanilla, AutomationTools and a total conversion never share a board;
   each profile lives in `leaderboards/<slug>.json` with its **own end date, read from the
@@ -152,7 +152,7 @@ several things per run.
   mods in load order win. `setend <date>` overrides by hand, `setend --detect` re-reads. **Fix/localisation mods are
   excluded from profile identity** (`cosmetic <name>` to add one, built-in: VN Loc Fix) —
   otherwise enabling a one-line loc fix mid-campaign silently splits the board and the
-  run stops counting towards its series. `show --all` prints every board. `html` writes
+  run stops counting towards its series. **Country names come from the playset's localisation**, not the save — a save stores `name=` only for dynamic nations (colonial ones; `C03` is "Marruecos"), so an ordinary tag has no name in it at all. `tag_names()` reads vanilla then each mod in turn, prefers `*countries*_l_english.yml` over other loc files (three uppercase letters is also the shape of ordinary loc keys, and `AND` is Andorra), and decodes strict UTF-8 before falling back to cp1252 — older mods still ship 1252 and forcing UTF-8 silently mangles accents. `names` backfills older runs. `show --all` prints every board. `html` writes
   `leaderboard.html` - a standalone page with the data baked in, since a `file://` page
   cannot read a sibling `.json`; the watcher regenerates it after every recorded run, so
   it is current whenever you open it. **This has to be a script: EU4 mods cannot

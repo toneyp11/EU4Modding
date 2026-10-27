@@ -40,7 +40,7 @@ SCORING
     colonial_parent field pointing at the master it broke away from.
 """
 from __future__ import annotations
-import io, json, os, re, sys, glob, argparse, datetime, hashlib, zipfile
+import io, json, os, re, sys, glob, argparse, codecs, datetime, hashlib, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LB_DIR = os.path.join(ROOT, "leaderboards")
@@ -295,6 +295,122 @@ def parse(path: str) -> tuple[str, str, list[str], list[dict]]:
     return date, campaign, mods, out
 
 
+# -------------------------------------------------------------------- country names
+# A save stores `name=` only for DYNAMIC countries - colonial nations and custom
+# nations, whose names are generated at runtime (C03 came out "Marruecos"). An
+# ordinary tag has no name in the save at all: it lives in localisation. That is why
+# every static tag was recorded blank and the board was a wall of three-letter codes.
+#
+# Resolving means reading the PLAYSET's localisation, vanilla first and each mod
+# after it, because a mod renames vanilla tags freely - Voltaire's Nightmare keeps
+# its country names in localisation/replace/VN_countries_l_english.yml, and its FTM,
+# VHN and SGC do not exist in the base game at all.
+LOC_KEY = re.compile(r'^\s*([A-Z0-9]{3}):\d*\s+"(.*)"', re.M)
+_LOC_CACHE: dict[tuple, dict[str, str]] = {}
+
+
+def _decode(raw: bytes) -> str:
+    """Decode a localisation file without mangling accented country names.
+
+    EU4 moved localisation to UTF-8-with-BOM, but older mods still ship Windows-1252
+    and both are loaded by the same game. Decoding everything as UTF-8 with
+    errors="ignore" turned Voltaire's Nightmare into "S<?>ddeutscher Bund" and
+    "Franche-Comt<?>" - silently wrong rather than obviously broken. Strict UTF-8
+    first, cp1252 only when that fails, so a correct file is never second-guessed."""
+    if raw[:3] == codecs.BOM_UTF8:
+        raw = raw[3:]
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", "replace")
+
+
+def _loc_roots(mods: list[str]) -> list[str]:
+    """Localisation sources for a playset: the game, then every named mod.
+
+    Matching on DISPLAY NAME because that is all a profile stores. A mod that is no
+    longer installed simply contributes nothing, which degrades to bare tags rather
+    than to an error."""
+    roots = [GAME_DIR]
+    want = {m.lower() for m in mods}
+    for desc in sorted(glob.glob(os.path.join(MOD_DIR, "*.mod"))):
+        try:
+            t = io.open(desc, encoding="latin-1", errors="ignore").read()
+        except OSError:
+            continue
+        g = lambda k: (re.search(rf'^{k}\s*=\s*"([^"]*)"', t, re.M) or [None, None])[1]
+        nm, path, arch = g("name"), g("path"), g("archive")
+        if not nm or nm.lower() not in want:
+            continue
+        if path and os.path.isdir(path):
+            roots.append(path)
+        elif arch and os.path.exists(arch):
+            roots.append(arch)
+    return roots
+
+
+def _loc_pairs(root: str) -> list[tuple[str, object]]:
+    """[(relative path, text getter)] for the english .yml files under a root.
+
+    `replace/` is sorted last: that folder exists specifically to override, and glob
+    order is not otherwise guaranteed to put it after the files it replaces."""
+    out: list[tuple[str, object]] = []
+    if os.path.isdir(root):
+        for f in glob.glob(os.path.join(root, "localisation", "**", "*_l_english.yml"),
+                           recursive=True):
+            out.append((f, (lambda f=f: _decode(open(f, "rb").read()))))
+    elif os.path.exists(root) and zipfile.is_zipfile(root):
+        try:
+            z = zipfile.ZipFile(root)
+        except zipfile.BadZipFile:
+            return out
+        for n in z.namelist():
+            if re.search(r"localisation/.*_l_english\.yml$", n.replace("\\", "/"), re.I):
+                out.append((n, (lambda n=n: _decode(z.read(n)))))
+    return sorted(out, key=lambda x: ("replace" in x[0].replace("\\", "/").lower(), x[0]))
+
+
+def tag_names(mods: list[str]) -> dict[str, str]:
+    """tag -> country name for a playset.
+
+    Files whose name contains "countries" WIN over every other file. Three uppercase
+    characters is also the shape of plenty of ordinary loc keys, and some of them
+    collide with real tags, so a generic file must never be able to shadow the
+    countries file - `AND` is Andorra, not a conjunction."""
+    key = tuple(sorted(mods))
+    if key in _LOC_CACHE:
+        return _LOC_CACHE[key]
+    primary: dict[str, str] = {}
+    fallback: dict[str, str] = {}
+    for root in _loc_roots(mods):
+        for rel, get in _loc_pairs(root):
+            try:
+                text = get()
+            except (OSError, KeyError, zipfile.BadZipFile):
+                continue
+            target = primary if "countries" in os.path.basename(rel).lower() else fallback
+            target.update(dict(LOC_KEY.findall(text)))
+    out = dict(fallback)
+    out.update(primary)
+    _LOC_CACHE[key] = out
+    return out
+
+
+def name_nations(nations: list[dict], names: dict[str, str]) -> int:
+    """Fill blank names from localisation. Returns how many were filled.
+
+    A name already present came from the SAVE and describes a dynamic nation that
+    localisation cannot know about, so it is never overwritten."""
+    filled = 0
+    for n in nations:
+        if not n.get("name"):
+            nm = names.get(n["tag"])
+            if nm:
+                n["name"] = nm
+                filled += 1
+    return filled
+
+
 # ------------------------------------------------------------------------ profiles
 def profile_path(slug: str) -> str:
     return os.path.join(LB_DIR, f"{slug}.json")
@@ -429,6 +545,9 @@ def cmd_record(args) -> None:
         sys.exit("no surviving nations found - is this a valid save?")
     slug, _m, end, src = profile_for(path)
     db = load_profile(args.profile or slug, mods, end, src)
+    # The save names only dynamic countries; everything else is looked up in the
+    # playset's localisation so the board reads as nations, not three-letter codes.
+    name_nations(nations, tag_names(db["mods"] or mods))
 
     if as_tuple(date) < as_tuple(db["end_date"]) and not args.force:
         sys.exit(f"save is {date}, before {db['slug']}'s end date {db['end_date']}. "
@@ -460,6 +579,28 @@ def cmd_record(args) -> None:
     print(f"  {len(nations)} surviving nations, total development "
           f"{sum(n['raw'] for n in nations):,.0f}")
     print("  top 5: " + ", ".join(f"{n['tag']} {n['raw']:.0f}" for n in nations[:5]))
+
+
+def cmd_names(args) -> None:
+    """Backfill country names on runs recorded before names were resolved."""
+    targets = all_profiles() if args.all else [resolve(args)]
+    for db in targets:
+        names = tag_names(db["mods"])
+        if not names:
+            print(f"[{db['slug']}] no localisation found for: "
+                  f"{', '.join(db['mods']) or 'vanilla'} - leaving tags as they are")
+            continue
+        filled = sum(name_nations(r["nations"], names) for r in db["runs"])
+        missing = sorted({n["tag"] for r in db["runs"] for n in r["nations"]
+                          if not n.get("name")})
+        if filled:
+            save_profile(db)
+        print(f"[{db['slug']}] named {filled} entry/entries across "
+              f"{len(db['runs'])} run(s) from {len(names):,} localisation keys")
+        if missing:
+            # Dynamic tags whose save is gone: that name was generated at runtime and
+            # localisation never held it, so there is nothing left to look it up in.
+            print(f"   still unnamed: {', '.join(missing)}")
 
 
 def print_board(db: dict, n: int) -> None:
@@ -672,6 +813,10 @@ def main() -> None:
 
     sub.add_parser("runs", help="list recorded runs").set_defaults(func=cmd_runs)
     sub.add_parser("rearm", help="allow the next finished run to be recorded").set_defaults(func=cmd_rearm)
+
+    p = sub.add_parser("names", help="backfill country names from the playset's localisation")
+    p.add_argument("--all", action="store_true", help="every profile, not just this one")
+    p.set_defaults(func=cmd_names)
 
     p = sub.add_parser("cosmetic", help="mods ignored when choosing a profile (fix/loc mods)")
     p.add_argument("name", nargs="?", help="mod display name to ignore")
