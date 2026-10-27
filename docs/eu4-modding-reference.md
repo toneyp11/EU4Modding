@@ -5,6 +5,38 @@ Lessons learned building this workspace. Everything here is **verified against t
 
 ---
 
+## Crash: an UNTERMINATED localisation string (`wcsrchr`)
+
+`EXCEPTION_ACCESS_VIOLATION` with **`ucrtbase.dll wcsrchr`** on the stack. `wcsrchr`
+finds the LAST occurrence of a character in a wide string - exactly what the engine
+uses to locate a closing `]` in a localisation string. If the brackets do not balance
+it runs past the end of the buffer.
+
+**The tell is in error.log, and it is explicit:**
+
+```
+[textbase.cpp:112]: Malformatted string '<the string>', missmatch of [].
+```
+
+Grep `error.log` for `textbase.cpp` FIRST whenever a crash shows `wcsrchr`. It names
+the offending string outright, which beats inferring anything from the save.
+
+**Measured case.** Voltaire's Nightmare ships 58 malformed strings; three have
+genuinely unbalanced brackets, and `estate_holy_orders_fire_advisor_desc` is missing
+its opening `[`. It fires whenever a Holy Orders estate wants an advisor dismissed,
+which is why the crash looked random and only showed up in long, churning games.
+
+**This is not the same as `.GetValue` in a `log`.** That is runaway recursion and
+gives `STACK_OVERFLOW`. This is a buffer overrun and gives `ACCESS_VIOLATION`.
+
+**Fix.** Override the key in a mod loaded after the offender, in
+`localisation/replace/`. Change ONLY the bracket balance - VN's odd
+`[Root.GetHoly OrdersName]` spacing appears in 57 other strings and is balanced, so
+"correcting" it would alter displayed text for no safety gain.
+
+`check-mod.sh` now fails on any unbalanced loc string or space inside brackets in our
+own localisation.
+
 ## Crash: `decolonize` leaves buildings standing on an ownerless province
 
 `EXCEPTION_ACCESS_VIOLATION`, all frames inside `eu4.exe`. Distinct from the

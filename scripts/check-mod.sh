@@ -174,6 +174,28 @@ else
 ' ' ')"
 fi
 
+section "Localisation bracket balance (unterminated = engine crash)"
+BAD=$(python - <<'PYEOF'
+import io,re,glob
+bad=0
+for f in glob.glob("AutomationTools/localisation/*.yml"):
+    for i,l in enumerate(io.open(f,encoding="utf-8-sig",errors="ignore").read().split("\n"),1):
+        m=re.match(r'\s*[A-Za-z_0-9.]+:\d*\s+"(.*)"\s*$', l)
+        if not m: continue
+        t=m.group(1)
+        if t.count("[")!=t.count("]"):
+            print(f"{f}:{i}: {t.count('[')}x[ vs {t.count(']')}x]"); bad+=1
+        for b in re.findall(r"\[([^\]\[]*)\]", t):
+            if " " in b: print(f"{f}:{i}: space inside [{b}]"); bad+=1
+PYEOF
+)
+if [ -z "$BAD" ]; then
+  printf "  OK    %s\n" "every loc string has balanced [ ] and no spaces inside them"
+else
+  printf "  FAIL  %s\n" "malformed loc string - EU4 walks off the buffer resolving these:"
+  echo "$BAD" | sed 's/^/          /'; fail=1
+fi
+
 section "Deployment & external tooling"
 # The game loads the mod via this descriptor; if it's missing or points elsewhere,
 # you're editing files the game never reads (a silent, maddening failure).

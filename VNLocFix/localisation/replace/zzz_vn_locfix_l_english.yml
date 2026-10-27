@@ -1,0 +1,3 @@
+﻿l_english:
+ estate_holy_orders_fire_advisor_desc:0 "[Root.Mil_Advisor.GetTitle] [Root.Mil_Advisor.GetName] has insulted the [Root.GetHoly OrdersName]. They demand that we fire [Root.Mil_Advisor.GetHerHim]!"
+ flavor_eth.2.d:0 "Another envoy, representing the same country that sent the previous emissary, wishes to discuss what our two regimes can do together. He says he was looking for a '[Root.Monarch.GetTitle] [Root.Monarch.GetName]', and we are apparently the country he seeks. Should we begin an exchange?"
