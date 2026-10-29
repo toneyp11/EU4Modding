@@ -32,9 +32,13 @@ needs a NAMED tag and a shared trigger cannot know which decision called it. Wri
 the tag into each decision is the only precise way, and it is mechanical enough to
 generate.
 
-Files are copied verbatim apart from the inserted line, and VN's copy of a file wins
-over vanilla's where both exist, matching what the game loads. Rerun after a VN or
-game update; --check reports drift.
+Files are copied verbatim apart from the inserted line, and the source set matches
+what the game actually loads - including `replace_path`, which lets a mod DELETE a
+vanilla folder outright. Voltaire's Nightmare replaces `decisions` wholesale, so
+vanilla's 196 decision files are not loaded at all under it. Copying one into our
+own decisions folder brings it BACK, because replace_path removes the game's folder
+and earlier mods', never a later mod's. Rerun after a VN or game update; --check
+reports drift.
 """
 from __future__ import annotations
 import argparse, io, os, re, shutil, sys
@@ -55,6 +59,26 @@ GUARD = ("\t\t\tOR = {{\t# VNLocFix: no re-forming a tag we once held\n"
          "\t\t\t\thas_global_flag = vnfix_allow_reform\n"
          "\t\t\t\tNOT = {{ was_tag = {tag} }}\n"
          "\t\t\t}}\n")
+
+
+def replaces_decisions(root: str) -> bool:
+    """Does this source DELETE the decisions folder of everything before it?
+
+    A mod can remove a whole vanilla folder with `replace_path`, and Voltaire's
+    Nightmare removes `decisions` outright - its map has none of vanilla's regions or
+    provinces, so vanilla's formables are meaningless on it and VN ships its own 114.
+
+    This matters here because copying a file into OUR decisions folder RESURRECTS it:
+    replace_path deletes the game's folder and earlier mods', not a later mod's. The
+    first version of this script read vanilla AND VN, so 73 vanilla decision files
+    came back into a map with no japan_region and no province 1020 - 218 parse errors
+    on every load, found in the crash log of 29 Oct.
+    """
+    d = os.path.join(root, "descriptor.mod")
+    if not os.path.exists(d):
+        return False
+    t = io.open(d, encoding="latin-1", errors="ignore").read()
+    return bool(re.search(r'^replace_path\s*=\s*"decisions"', t, re.M))
 
 
 def block_end(text: str, start: int) -> int:
@@ -94,6 +118,10 @@ def patch(text: str) -> tuple[str, int]:
 def build(check: bool) -> int:
     effective: dict[str, str] = {}
     for root, _label in SOURCES:
+        # A source that replaces the folder wipes everything read so far, exactly as
+        # the game's virtual file system does.
+        if replaces_decisions(root):
+            effective.clear()
         d = os.path.join(root, "decisions")
         if not os.path.isdir(d):
             continue
