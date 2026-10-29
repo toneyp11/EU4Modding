@@ -40,7 +40,12 @@ several things per run.
    **whitelisted** window (`province_window`, `buildings_window`, `country*view`, …).
    See [docs/eu4-modding-reference.md](docs/eu4-modding-reference.md).
 2. **`common/` files and `on_actions` MERGE** across mods/vanilla; **`interface/*.gui`
-   files REPLACE wholesale.** That's why we copy vanilla `provinceview.gui` verbatim
+   files REPLACE wholesale.** And a mod's descriptor can **`replace_path="<folder>"`**,
+   which DELETES that folder from the game and every EARLIER mod - but never from a
+   LATER one. So copying a vanilla file into our own mod RESURRECTS a file the
+   playset had deliberately removed. Always check the descriptors before
+   generating copies: VN replaces `decisions`, `events`, `missions`,
+   `history/*`, `common/countries` and more. That's why we copy vanilla `provinceview.gui` verbatim
    and inject into it.
 3. **Localisation `.yml` must be UTF-8 *with BOM*** or it silently fails to load.
 4. **Test = restart.** No reliable hot-reload.

@@ -64,3 +64,38 @@ Hardening (dynamic hub) is on the backlog; not needed for typical map mods.
 - a hard-coded province scope other than the hub (map-mod risk),
 - any loc key not prefixed `atools_/ATOOLS_/AUTOMATION_` (would clobber vanilla/other mods),
 - `provinceview.gui` changing/removing vanilla lines (must stay purely additive).
+
+## `replace_path` - a mod can DELETE a whole vanilla folder
+
+A mod descriptor may carry `replace_path="<folder>"`. That folder is then dropped from
+the game's virtual file system entirely: not overridden file-by-file, *removed*.
+Voltaire's Nightmare declares eleven of them, `decisions` among them, because its map
+has none of vanilla's regions or provinces - vanilla's 196 decision files are simply
+not loaded under VN, which ships its own 114 instead.
+
+The asymmetry is what bites. `replace_path` removes the folder from **the game and
+every earlier mod, never from a later one**. A mod loading after VN that drops a file
+into its own `decisions/` folder brings that file BACK.
+
+That is exactly what `gen-vnfix-formation-guard.py` did on its first version. It read
+vanilla and VN, patched both, and shipped 120 files - **73 of them vanilla decisions
+resurrected into a total conversion**, referencing `japan_region`, province 1020 and
+other content VN's map does not have. The cost was 218 decision parse errors on every
+load (measured: 218 with VNLocFix in the 29 Oct crash log, 0 without it on 27 Oct),
+and very likely the reason Swabia stopped forming the Süddeutscher Bund - vanilla's
+German formables were back and competing with VN's.
+
+**So: before generating copies of another mod's or the game's files, read the
+descriptors in the playset and honour every `replace_path` that covers the folder.**
+A source that declares it wipes everything read so far. VN's full list:
+
+    common/bookmarks  common/units  common/countries  common/estates
+    common/province_names  events  decisions  missions
+    history/provinces  history/countries  history/diplomacy
+    history/advisors  history/wars  gfx/loadingscreens
+    dlc_metadata/dlc_recommendations
+
+`common/**` merging (the rule everywhere else in this document) still holds for the
+folders NOT on that list - which is why the mod's own `common/scripted_effects` and
+`common/on_actions` are unaffected, and why `gen-building-strip.py` reading
+`common/buildings` as a union is still correct.
