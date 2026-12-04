@@ -1059,12 +1059,35 @@ atools_unify_attempt_effect = {
 	# There is deliberately NO "must have somewhere to give it to" pre-filter. Every
 	# nation is actionable: one with neighbours cedes to one of them, one with none has
 	# its land released instead.
-	# EFFECTIVE DEVELOPMENT = a nation's own, PLUS every colonial nation still subject
-	# to it. A colonial empire is the master's strength even though none of it sits in
-	# the master's own development figure, and ranking on own development alone produces
-	# absurd targets: measured at 1695, Great Britain was the WEAKEST nation in the world
-	# on 15 development while controlling 1,286 development of colonies, and was being
-	# shrunk every interval because of it.
+	# EFFECTIVE DEVELOPMENT = a nation's own, PLUS EVERY SUBJECT still under it -
+	# colonial nations, personal unions, vassals, marches, tributaries alike. A subject
+	# is strength the master commands even though none of it sits in the master's own
+	# development figure, and ranking on own development alone produces absurd targets:
+	# measured at 1695, Great Britain was the WEAKEST nation in the world on 15
+	# development while controlling 1,286 development of colonies, and was being shrunk
+	# every interval because of it. A senior partner with a large personal union was the
+	# same bug wearing a different hat.
+	#
+	# RANKING AND ELIGIBILITY ARE SEPARATE QUESTIONS, and only colonial nations answer
+	# both the same way:
+	#   - COLONIAL nations count toward the master AND are not candidates themselves
+	#     (`is_colonial_nation = no` below). Targeting one directly is unwinnable - the
+	#     parent refills it continuously - so it is reachable only through route 3.
+	#   - EVERY OTHER SUBJECT counts toward its master AND REMAINS A CANDIDATE IN ITS
+	#     OWN RIGHT. A junior partner is a real nation holding real land; it shields its
+	#     senior from being picked, but nothing shields it. Route 3 is deliberately NOT
+	#     extended to them: a senior that cannot be shrunk should not have its union
+	#     partner drained on its behalf, because that partner is already being ranked
+	#     and shrunk on its own account. Extending it would be double jeopardy.
+	#
+	# A master can therefore hide behind a big subject indefinitely - and that is fine,
+	# it is not idle: the subject itself is being ground down every interval, and when
+	# it is gone the master's effective development falls to its own and it becomes
+	# targetable. The convergence just routes through the subject first.
+	#
+	# This does NOT change the leaderboard, which still credits colonial nations only
+	# (see the SCORING note in scripts/leaderboard.py). A union partner is a nation in
+	# its own right when the scores are totted up, and a subject here.
 	#
 	# The comparison has to happen inside ONE scope. `check_variable` has no `who` form
 	# anywhere in vanilla, so a variable cannot be read across scopes - but
@@ -1072,8 +1095,8 @@ atools_unify_attempt_effect = {
 	# the current one, and `change_variable = { which = A which = B }` adds one local
 	# variable to another (both are used in vanilla). So each candidate computes both its
 	# own effective development and the incumbent's, in its own scope, and compares them
-	# there. Cost is one pass plus the incumbent's colonial nations per candidate, which
-	# is a handful.
+	# there. Cost is one pass plus the incumbent's subjects per candidate, which is a
+	# handful.
 	every_country = {
 		limit = {
 			# COLONIAL NATIONS ARE NOT INDEPENDENT NATIONS. They are an extension of their
@@ -1095,7 +1118,6 @@ atools_unify_attempt_effect = {
 		save_event_target_as = atools_dev_cand
 		export_to_variable = { which = atools_eff_dev value = total_development }
 		every_subject_country = {
-			limit = { is_colonial_nation = yes }
 			save_event_target_as = atools_dev_sub
 			event_target:atools_dev_cand = {
 				export_to_variable = { which = atools_dev_tmp value = total_development who = event_target:atools_dev_sub }
@@ -1109,7 +1131,6 @@ atools_unify_attempt_effect = {
 			export_to_variable = { which = atools_best_dev value = total_development who = event_target:atools_unify_target }
 			event_target:atools_unify_target = {
 				every_subject_country = {
-					limit = { is_colonial_nation = yes }
 					save_event_target_as = atools_dev_sub
 					event_target:atools_dev_cand = {
 						export_to_variable = { which = atools_dev_tmp value = total_development who = event_target:atools_dev_sub }
