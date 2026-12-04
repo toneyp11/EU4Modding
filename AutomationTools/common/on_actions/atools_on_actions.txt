@@ -173,15 +173,15 @@ on_startup = {
 			log = "ATOOLS repair A: ownerless province with a garrison/fort found"
 			create_colony = 1000
 			atools_strip_buildings_effect = yes
-			if = {
-				limit = { NOT = { garrison = 1 } }
-				decolonize = yes
-				log = "ATOOLS repair B: cleaned and released - map unchanged"
-			}
-			if = {
-				limit = { garrison = 1 }
-				log = "ATOOLS repair C: garrison persisted - province KEPT owned (safe)"
-			}
+			# ARM it rather than releasing it here. Releasing in the same tick as the strip
+			# is the exact flaw that created these provinces: the garrison is recomputed only
+			# when the province next ticks, so the reading taken here is stale. Phase 2 of
+			# the unify release (atools_unify_release_pending_effect) lets go of it once the
+			# garrison has really drained, and until then it is an ordinary owned province.
+			# If the unify tool is off it simply stays owned, which is the safe outcome.
+			set_province_flag = atools_pending_release
+			set_variable = { which = atools_release_wait value = 0 }
+			log = "ATOOLS repair B: re-settled and armed for a later release"
 		}
 	}
 	if = {

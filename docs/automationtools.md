@@ -162,15 +162,24 @@ Caribbean colonies, it was acted on once, lost the city, then was skipped every
 interval with three provinces still in hand. This is the one place the mod does not
 protect colonial growth — the absorb tool still does, via `is_colony = no`.
 
-> **UNPROVEN CALL — verify on the next run.** `add_colonysize = -1000` is the only thing
-> the engine offers here: there is no `uncolonize`, `decolonize` or `remove_colony`
-> effect, and no way to clear a province's owner directly. Every vanilla use of it is
-> guarded by `is_colony = yes` (`ideagroups.txt` event 1209.a), i.e. applied only to a
-> province still in the colonial growth phase — whether it affects a settled city at all
-> is untested. The province is therefore re-checked immediately after the call and the
-> result logged: `unify E` means it worked, `unify Y: DECOLONISE-UNSUPPORTED` means the
-> engine kept the province, in which case the nation is skipped and the next-smallest is
-> tried. **If `unify Y` shows up, this route needs a different mechanism.**
+> **Mechanism: `decolonize`, released in TWO PHASES.** `add_colonysize = -1000` was the
+> first attempt and is proven not to work on a settled city (192 attempts, 0 successes);
+> `decolonize` was found in the engine's script-token table and does work. But releasing
+> in the same tick as the building strip crashed the game: the engine recomputes a
+> province's garrison only when it next ticks, so the land came off the map still carrying
+> its garrison, and the engine kept ticking garrison decay on a province with no owner
+> (crash save, 4 Dec: five ownerless garrisons, Sassari and Orosei at non-round values —
+> still decaying). Testing the garrison in that same tick is useless for the same reason:
+> the reading is stale, and that guard once blocked every release (2,473 skips, zero
+> releases).
+>
+> So route 2 **arms** a province — strips it, flags it `atools_pending_release`, leaves it
+> owned — and `atools_unify_release_pending_effect`, which runs at the top of every unify
+> interval, **releases** it later once `garrison = 1` on the still-owned province reads
+> false. It re-strips every sweep (the owner may rebuild) and gives up after 12 sweeps,
+> leaving the tile owned, which is safe. Log markers: `unify D` armed, `unify R` released,
+> `unify X` abandoned, `unify Y: DECOLONISE-UNSUPPORTED` the engine refused (latches and
+> disables the route until the next load).
 
 An earlier version crossed open water instead, walking land → sea → land up to six
 tiles. It was removed: it never fired once in a full test game (0 sea-hop traces across

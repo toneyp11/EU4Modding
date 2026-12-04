@@ -932,8 +932,12 @@ atools_unify_take_effect = {
 			# attempts in one game, 192 refusals, zero successes. Every vanilla use of it is
 			# guarded by is_colony = yes, and that guard turns out to be load-bearing.
 			#
-			# The province is re-checked immediately afterwards and the answer logged:
-			#   unify E -> it worked, the land is unowned.
+			# The release is TWO-PHASE (see phase 1 below and atools_unify_release_pending_
+			# effect): this interval strips and arms a province, a later one releases it
+			# once its garrison has drained. Log markers:
+			#   unify D -> a province was armed (this interval's action)
+			#   unify R -> an armed province was released, the land is unowned
+			#   unify X -> its garrison never drained in 12 sweeps; left owned, safely
 			#   unify Y -> the engine kept it. The capability flag latches and neighbourless
 			#              nations stop being selected at all, so the ladder is not wasted.
 			# The ONLY condition here is "route 1 found nobody". It used to additionally
@@ -959,87 +963,41 @@ atools_unify_take_effect = {
 					# experiment survives a restart.
 					NOT = { has_global_flag = atools_no_decolonize }
 				}
-				# Deliberately unfiltered: any owned province will do, colony or city. See the
-				# note on route 1 - gating this on is_city is what left Portugal alive.
+				# PHASE 1 of a TWO-PHASE release: ARM the province here, release it LATER.
+				#
+				# Releasing in the same tick as the building strip is what crashed the game. The
+				# strip takes the fort down, but the engine does not recompute the garrison until
+				# the province next ticks - so `decolonize` straight after the strip left an
+				# OWNERLESS province still carrying its garrison, and the engine went on ticking
+				# garrison decay on a province with no owner. Measured in the crash save of 4 Dec:
+				# five ownerless provinces with a garrison, two of them (Sassari 1189.26, Orosei
+				# 751.70) at non-round values, i.e. still decaying. The crash came right after a
+				# pulse that released one, with that whole pulse logged as complete.
+				#
+				# Testing the garrison in that same tick could not fix it: the reading is stale,
+				# so an owned province reports one as a matter of course (32% of them in a 1480
+				# save) and that guard blocked every release - 2,473 skips, zero releases. The
+				# test was never the problem. The TIMING was.
+				#
+				# So here the province is stripped and flagged, and STAYS OWNED - an owned
+				# province with a garrison is completely ordinary. atools_unify_release_pending_
+				# effect lets go of it on a later interval, once the garrison has actually
+				# drained, when `garrison = 1` on an owned province is a real reading.
+				#
+				# Otherwise deliberately unfiltered: any owned province will do, colony or city -
+				# gating this on is_city is what left Portugal alive. Only provinces ALREADY armed
+				# are skipped, so an interval is never spent re-arming the same tile.
 				random_owned_province = {
-					log = "ATOOLS unify D: no-neighbour, releasing land to nobody"
-					# Buildings MUST come down before the owner goes - see the effect's header.
+					limit = { NOT = { has_province_flag = atools_pending_release } }
+					log = "ATOOLS unify D: no-neighbour, arming a province for release"
 					# remove_building needs an owner, so this is the only moment it can work.
 					atools_strip_buildings_effect = yes
-					# REFUSE to release a province that still has a garrison. An ownerless
-					# province carrying one is the state common to every crash so far, and
-					# once the owner is gone there is no way left to clear it - the repair in
-					# on_startup has to re-settle the province just to get rid of it. If the
-					# garrison is still here after the fort came off, leave the province
-					# alone: the nation simply is not shrunk this interval, which costs
-					# nothing, and the run does not end in a crash.
-					# Release unless the fort is STILL standing, which would mean the strip
-					# above failed and we are about to create the ownerless-fort state.
-					#
-					# This used to test `garrison = 1` and that was badly wrong. An OWNED
-					# province reports a garrison as a matter of course - 32% of owned
-					# provinces in a 1480 save, median 1000, and 21% of those have no fort at
-					# all - so the test was true essentially always and blocked every single
-					# release: 2,473 skips, zero releases, 396 intervals wasted six candidates
-					# deep. Meanwhile all 791 released provinces in that save had NO garrison,
-					# so on the vanilla map the problem it guarded against does not even
-					# occur; the garrisons seen earlier were specific to Voltaire's Nightmare.
-					# Checking for a leftover FORT is both precise and impossible to trigger
-					# accidentally, and the on_startup repair still cleans up any ownerless
-					# garrison that does appear.
-					#
-					# Kept distinct from the engine refusing decolonize: if this fell through
-					# to the Y branch it would latch atools_decolonize_unsupported and kill
-					# the whole route for the session.
-					if = {
-						limit = {
-							OR = {
-								has_building = fort_14th
-								has_building = fort_15th
-								has_building = fort_16th
-								has_building = fort_17th
-								has_building = fort_18th
-							}
-						}
-						log = "ATOOLS unify W: fort survived the strip - not releasing this province"
-					}
-					else = { decolonize = yes }
-					if = {
-						limit = { NOT = { owned_by = event_target:atools_unify_target } }
-						# Strip the dead owner's core so the tag cannot be revived onto land
-						# nobody holds. Silently does nothing if the nation just died with its
-						# last province, which is the intended end state.
-						if = {
-							limit = { is_core = event_target:atools_unify_target }
-							remove_core = event_target:atools_unify_target
-						}
-						log = "ATOOLS unify E: land-released"
-						1 = { change_variable = { which = atools_unify_count value = 1 } }
-						set_global_flag = atools_unify_done
-					}
-					if = {
-						limit = {
-							owned_by = event_target:atools_unify_target
-							# we actually tried - the fort check above let us through
-							NOT = {
-								OR = {
-									has_building = fort_14th
-									has_building = fort_15th
-									has_building = fort_16th
-									has_building = fort_17th
-									has_building = fort_18th
-								}
-							}
-						}
-						log = "ATOOLS unify Y: DECOLONISE-UNSUPPORTED (engine kept the province)"
-						# LATCH. This is an engine capability, not a per-nation outcome: if it
-						# fails once it will fail for everyone, so record it and stop trying.
-						# The selection limit above then passes over neighbourless nations
-						# entirely instead of feeding them to a route that cannot work.
-						# Cleared on every load (see on_startup) so a change of approach
-						# re-probes rather than staying permanently disabled by an old save.
-						set_global_flag = atools_decolonize_unsupported
-					}
+					set_province_flag = atools_pending_release
+					set_variable = { which = atools_release_wait value = 0 }
+					# The interval DID act - this tile is now committed to leaving the map - so
+					# it counts as done and the ladder stops here.
+					1 = { change_variable = { which = atools_unify_count value = 1 } }
+					set_global_flag = atools_unify_done
 				}
 			}
 		}
@@ -1199,6 +1157,82 @@ atools_unify_attempt_effect = {
 	}
 }
 
+# --- PHASE 2 of the two-phase release: let go of land armed on an EARLIER interval ---
+# Runs at the top of every unify interval, before a new target is chosen. Phase 1 (route
+# 2 in atools_unify_take_effect) explains why the release cannot share a tick with the
+# building strip. Each armed province gets exactly one outcome per sweep:
+#   already unowned       -> nothing to do; clear the flag
+#   garrison drained      -> strip again, release, log R
+#   engine kept it        -> latch atools_decolonize_unsupported, log Y (capability probe)
+#   still garrisoned      -> wait, strip again so it keeps draining; give up after 12
+#
+# Ownership can change between the phases, so a conquered armed tile is released from its
+# NEW owner. That is one province, against carrying the old owner across ticks as state,
+# and is accepted deliberately.
+#
+# atools_no_decolonize holds everything: armed tiles simply stay owned until it is lifted.
+atools_unify_release_pending_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = atools_no_decolonize } }
+		every_province = {
+			limit = { has_province_flag = atools_pending_release }
+			if = {
+				limit = { is_empty = yes }
+				clr_province_flag = atools_pending_release
+			}
+			else = {
+				# Re-strip every sweep. The owner has had a whole interval to rebuild, and an
+				# ownerless FORT is the one state already proven to crash outright.
+				atools_strip_buildings_effect = yes
+				if = {
+					limit = {
+						NOT = { garrison = 1 }
+						NOT = {
+							OR = {
+								has_building = fort_14th
+								has_building = fort_15th
+								has_building = fort_16th
+								has_building = fort_17th
+								has_building = fort_18th
+							}
+						}
+					}
+					# Strip the owner's core BEFORE the release, while that tag is still
+					# guaranteed alive - same reasoning as atools_unify_cede_effect. Doing it
+					# after could mean referencing a tag this very release annihilated.
+					owner = { save_event_target_as = atools_release_owner }
+					if = {
+						limit = { is_core = event_target:atools_release_owner }
+						remove_core = event_target:atools_release_owner
+					}
+					decolonize = yes
+					clr_province_flag = atools_pending_release
+					if = {
+						limit = { is_empty = yes }
+						log = "ATOOLS unify R: armed province released (garrison had drained)"
+					}
+					else = {
+						log = "ATOOLS unify Y: DECOLONISE-UNSUPPORTED (engine kept the province)"
+						# LATCH. An engine capability, not a per-province outcome: if it fails
+						# once it fails for everyone. Cleared on every load (see on_startup).
+						set_global_flag = atools_decolonize_unsupported
+					}
+				}
+				else = {
+					change_variable = { which = atools_release_wait value = 1 }
+					if = {
+						limit = { check_variable = { which = atools_release_wait value = 12 } }
+						# Twelve sweeps and still garrisoned. Give up on this tile: it stays
+						# OWNED, which is safe, and its nation arms a different one next time.
+						clr_province_flag = atools_pending_release
+						log = "ATOOLS unify X: garrison never drained - province left owned"
+					}
+				}
+			}
+		}
+	}
+}
+
 # --- Orchestrator: walk up the ordering until something actually happens ---
 # An interval that achieves nothing is the failure mode worth designing against, so the
 # ladder is deliberately longer than the grow tool's.
@@ -1216,6 +1250,8 @@ atools_unify_attempt_effect = {
 # cluster of them; each failed rung flags that nation and drops to the next-smallest.
 atools_unify_effect = {
 	log = "ATOOLS unify: start"
+	# Phase 2 FIRST: let go of land armed on an earlier interval before arming more.
+	atools_unify_release_pending_effect = yes
 	clr_global_flag = atools_unify_done
 	every_country = { limit = { has_country_flag = atools_skip_unify } clr_country_flag = atools_skip_unify }
 
