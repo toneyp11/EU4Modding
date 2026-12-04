@@ -106,6 +106,38 @@ There is consequently **no pre-filter** on the target search any more: every nat
 actionable, so the running minimum never has to pass over anyone, and no interval is
 burned on a nation that cannot be acted on.
 
+**Ranking is on EFFECTIVE development: a nation's own plus every subject's.** Unions,
+vassals, marches, tributaries and colonial nations all count toward their master. A
+master's own development figure excludes its subjects entirely, so ranking on it alone
+produces absurd targets — Great Britain measured as the weakest nation in the world at
+1695 on 15 development while controlling 1,286 of colonies, and a senior partner with a
+large personal union is the same bug in a different shape.
+
+**Ranking and eligibility are separate questions**, and only colonial nations answer
+both the same way:
+
+| subject type | counts toward master | targetable itself | reachable via route 3 |
+|---|---|---|---|
+| colonial nation | yes | **no** | yes |
+| union / vassal / march / tributary | yes | **yes** | no |
+
+A junior partner is a real nation holding real land: it shields its senior from being
+picked, but nothing shields it. Route 3 is deliberately *not* extended to it — draining
+a union partner on its senior's behalf would be double jeopardy when that partner is
+already ranked and shrunk on its own account. So a master can hide behind a big subject
+indefinitely, and that is not a stall: the subject is ground down every interval, and
+once it is gone the master's effective development falls to its own and it becomes
+targetable. Convergence simply routes through the subject first.
+
+The comparison has to happen inside one scope — `check_variable` has no `who` form
+anywhere in vanilla, so a variable cannot be read across scopes. `export_to_variable =
+{ … who = X }` reads a game *value* from another scope, and `change_variable = { which =
+A which = B }` adds one local variable to another, so each candidate computes both its
+own effective development and the incumbent's in its own scope and compares them there.
+
+**None of this touches the leaderboard**, which still credits colonial nations only. A
+union partner is a subject here and a nation in its own right when scores are totted up.
+
 **Colonial nations are not independent nations.** They are skipped by the target
 search (`is_colonial_nation = no`) and lose land only when their *overlord* is the
 weakest nation in the world — route 3 then re-points the target at one of the master's
