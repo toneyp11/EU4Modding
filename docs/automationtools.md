@@ -180,6 +180,16 @@ protect colonial growth — the absorb tool still does, via `is_colony = no`.
 > leaving the tile owned, which is safe. Log markers: `unify D` armed, `unify R` released,
 > `unify X` abandoned, `unify Y: DECOLONISE-UNSUPPORTED` the engine refused (latches and
 > disables the route until the next load).
+>
+> **Capitals are the exception: released regardless of garrison.** Vanilla's
+> `capital_city` static modifier gives every capital `fort_level = 1`, a fort that is not
+> a building, so a capital's garrison never drains. Waiting on it meant a nation bordering
+> nobody could never be deleted — Castile sat on its capital Bastia indefinitely — which
+> broke the tool's rule (cede to a neighbour, or delete if there are none). Cancelling that
+> fort with a `fort_level = -1` province modifier was tried and **crashed the game**
+> (`…E926`, straight after the pulse that applied it; reverted in 3e952ea). So an armed
+> capital is released on the next sweep as every province was before two-phase release
+> existed, just one interval after its buildings came down rather than in the same tick.
 
 An earlier version crossed open water instead, walking land → sea → land up to six
 tiles. It was removed: it never fired once in a full test game (0 sea-hop traces across

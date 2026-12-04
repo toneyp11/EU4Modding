@@ -1163,6 +1163,8 @@ atools_unify_attempt_effect = {
 # building strip. Each armed province gets exactly one outcome per sweep:
 #   already unowned       -> nothing to do; clear the flag
 #   garrison drained      -> strip again, release, log R
+#   it is a CAPITAL       -> same, regardless of garrison (a capital's fort is not a
+#                            building and never drains; see the release limit below)
 #   engine kept it        -> latch atools_decolonize_unsupported, log Y (capability probe)
 #   still garrisoned      -> wait, strip again so it keeps draining; give up after 12
 #
@@ -1186,7 +1188,20 @@ atools_unify_release_pending_effect = {
 				atools_strip_buildings_effect = yes
 				if = {
 					limit = {
-						NOT = { garrison = 1 }
+						# A CAPITAL is released regardless of garrison. Its fort is vanilla's
+						# `capital_city` static modifier (fort_level = 1), not a building, so its
+						# garrison never drains - waiting on it meant a nation that borders
+						# nobody could never be deleted, which broke the tool's rule: cede to a
+						# neighbour, or delete if there are none. Castile sat on its capital
+						# Bastia indefinitely. Cancelling that fort with a fort_level = -1
+						# modifier was tried and crashed the game outright (3e952ea), so a
+						# capital simply goes the way every province went before two-phase
+						# release existed - just one interval after its buildings came down
+						# rather than in the same tick.
+						OR = {
+							NOT = { garrison = 1 }
+							is_capital = yes
+						}
 						NOT = {
 							OR = {
 								has_building = fort_14th
