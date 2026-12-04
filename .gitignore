@@ -8,6 +8,12 @@ desktop.ini
 # Personal, machine-specific Claude settings (keep shared settings.json tracked)
 .claude/settings.local.json
 
+# Python bytecode. Compiled on every `python scripts/...`, so a tracked .pyc shows up
+# modified constantly and rides along in any `git add -A`. Two were committed by
+# accident in 0589539.
+__pycache__/
+*.py[cod]
+
 # Scratch
 scratch/
 tmp/
