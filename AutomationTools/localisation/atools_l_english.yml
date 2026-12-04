@@ -51,3 +51,4 @@
  atools_stab_status:0 "Every §Y[1.atools_stab_interval.GetValue]§! mo"
  atools_stab_done:0 "done §G[1.atools_stab_count.GetValue]§!"
  atools_stab_failed:0 "fail §R[1.atools_stab_fail_count.GetValue]§!"
+ atools_dismantled_capital_fort:0 "Capital Fort Dismantled"

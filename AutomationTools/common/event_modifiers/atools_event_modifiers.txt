@@ -1,0 +1,25 @@
+# Province modifiers used by the Automation Tools. common/ files MERGE across mods, so
+# this adds to vanilla's event modifiers rather than replacing them.
+
+# Cancels a capital's built-in fort so the unify tool can release it.
+#
+# Every capital carries vanilla's `capital_city` static modifier, which is `fort_level =
+# 1` - a fort that is NOT a building, so atools_strip_buildings_effect cannot touch it.
+# A capital therefore keeps a garrison forever, and the two-phase release (which only
+# lets go of a province once its garrison has drained, because an ownerless garrison
+# crashes the engine) could never release one. A nation reduced to its capital was
+# skipped every interval for good: measured on Castile, an island nation that lost five
+# provinces in five intervals and then sat on Bastia indefinitely.
+#
+# -1 cancels exactly that +1 and is applied ONLY to capitals, so the province's fort
+# level lands on 0 - the ordinary state of every province without a fort. It is never
+# applied anywhere it could push a fort level below zero, a value the engine has
+# presumably never been asked to handle. Vanilla has no negative fort_level anywhere,
+# so this is unproven; if it does not drain the garrison, the release guard still holds
+# and the province is abandoned and left owned after 12 sweeps, exactly as before.
+#
+# Removed again before the province is released or abandoned, so no land is left
+# permanently unable to hold a fort.
+atools_dismantled_capital_fort = {
+	fort_level = -1
+}

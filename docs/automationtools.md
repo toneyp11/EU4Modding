@@ -180,6 +180,17 @@ protect colonial growth — the absorb tool still does, via `is_colony = no`.
 > leaving the tile owned, which is safe. Log markers: `unify D` armed, `unify R` released,
 > `unify X` abandoned, `unify Y: DECOLONISE-UNSUPPORTED` the engine refused (latches and
 > disables the route until the next load).
+>
+> **Capitals need one more step.** Vanilla's `capital_city` static modifier gives every
+> capital `fort_level = 1` — a fort that is not a building, so the strip cannot remove it
+> and a capital's garrison never drains. Castile, an island nation, lost five provinces
+> in five intervals and then sat on its capital Bastia forever, skipped every interval
+> with `unify S`. An armed capital therefore gets `atools_dismantled_capital_fort`
+> (`fort_level = -1`, in `common/event_modifiers/`), which lands it on fort level 0 like
+> any fortless province. It is applied only to capitals so no fort level can go below
+> zero, and removed before the province is released or abandoned. Unproven — vanilla
+> never lowers `fort_level` — but the drain guard still holds if it fails: the capital is
+> abandoned and stays owned, which is today's behaviour.
 
 An earlier version crossed open water instead, walking land → sea → land up to six
 tiles. It was removed: it never fired once in a full test game (0 sea-hop traces across
