@@ -249,8 +249,190 @@
      "parent": "SPA"
     }
    ]
+  },
+  {
+   "run_id": "1871.5.12#a2c7af4d",
+   "campaign": "a2c7af4d-aa03-4497-8f10-dd1dc3c8f444",
+   "date": "1871.5.12",
+   "source": "Observer1871_05_12.eu4",
+   "recorded": "2026-10-30T14:14:02",
+   "label": "",
+   "nations": [
+    {
+     "tag": "HUN",
+     "name": "Hungary",
+     "raw": 5151.0,
+     "dev": 4157.322,
+     "provinces": 774,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "KRA",
+     "name": "Krakow",
+     "raw": 8613.0,
+     "dev": 5283.826,
+     "provinces": 2016,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "FRA",
+     "name": "France",
+     "raw": 4698.0,
+     "dev": 4606.2,
+     "provinces": 476,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "SPA",
+     "name": "Spain",
+     "raw": 4040.0,
+     "dev": 3998.4,
+     "provinces": 660,
+     "overlord": "FRA",
+     "parent": ""
+    },
+    {
+     "tag": "SXN",
+     "name": "Altsachsen",
+     "raw": 5426.0,
+     "dev": 4583.05,
+     "provinces": 557,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "SWA",
+     "name": "Swabia",
+     "raw": 6128.0,
+     "dev": 5508.8,
+     "provinces": 663,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "FTM",
+     "name": "Qahira",
+     "raw": 5409.0,
+     "dev": 4511.676,
+     "provinces": 1208,
+     "overlord": "",
+     "parent": ""
+    }
+   ]
+  },
+  {
+   "run_id": "1871.5.12#270a11ea",
+   "campaign": "270a11ea-8f2f-48ea-a2f4-e9b520b12176",
+   "date": "1871.5.12",
+   "source": "Observer1871_05_12.eu4",
+   "recorded": "2026-12-01T18:00:59",
+   "label": "",
+   "nations": [
+    {
+     "tag": "BUL",
+     "name": "Bulgaria",
+     "raw": 6863.0,
+     "dev": 5565.61,
+     "provinces": 1128,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "POL",
+     "name": "Poland",
+     "raw": 4889.0,
+     "dev": 4743.825,
+     "provinces": 799,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "CHR",
+     "name": "Chernigov",
+     "raw": 4820.0,
+     "dev": 4528.509,
+     "provinces": 1073,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "FRA",
+     "name": "France",
+     "raw": 5721.0,
+     "dev": 5357.305,
+     "provinces": 509,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "HES",
+     "name": "Hesse",
+     "raw": 6665.0,
+     "dev": 4182.071,
+     "provinces": 635,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "SPA",
+     "name": "Spain",
+     "raw": 4736.0,
+     "dev": 4502.8,
+     "provinces": 635,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "ITA",
+     "name": "Italy",
+     "raw": 410.0,
+     "dev": 408.04,
+     "provinces": 35,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "GEO",
+     "name": "Georgia",
+     "raw": 4304.0,
+     "dev": 4166.0,
+     "provinces": 994,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "SGC",
+     "name": "Süddeutscher Bund",
+     "raw": 5060.0,
+     "dev": 4969.152,
+     "provinces": 422,
+     "overlord": "",
+     "parent": ""
+    },
+    {
+     "tag": "C01",
+     "name": "Navarrese Morocco",
+     "raw": 775.0,
+     "dev": 775.0,
+     "provinces": 165,
+     "overlord": "SPA",
+     "parent": "SPA"
+    },
+    {
+     "tag": "C02",
+     "name": "Navarrese Algeria",
+     "raw": 47.0,
+     "dev": 47.0,
+     "provinces": 6,
+     "overlord": "SPA",
+     "parent": "SPA"
+    }
+   ]
   }
  ],
  "ignored": [],
- "armed": false
+ "armed": true
 }
