@@ -992,8 +992,6 @@ atools_unify_take_effect = {
 					log = "ATOOLS unify D: no-neighbour, arming a province for release"
 					# remove_building needs an owner, so this is the only moment it can work.
 					atools_strip_buildings_effect = yes
-					# A capital's fort is not a building; cancel it so its garrison can drain too.
-					atools_unfortify_capital_effect = yes
 					set_province_flag = atools_pending_release
 					set_variable = { which = atools_release_wait value = 0 }
 					# The interval DID act - this tile is now committed to leaving the map - so
@@ -1159,28 +1157,6 @@ atools_unify_attempt_effect = {
 	}
 }
 
-# --- Capital fort handling for the two-phase release (province scope) ---
-# A capital's fort is vanilla's `capital_city` static modifier, not a building, so the
-# strip cannot remove it and the capital's garrison never drains. These cancel it with
-# atools_dismantled_capital_fort (see common/event_modifiers) and restore it again. Both
-# are called on every path a province can take, so no land is left permanently unable to
-# hold a fort.
-atools_unfortify_capital_effect = {
-	if = {
-		limit = {
-			is_capital = yes
-			NOT = { has_province_modifier = atools_dismantled_capital_fort }
-		}
-		add_province_modifier = { name = atools_dismantled_capital_fort duration = -1 }
-	}
-}
-atools_refortify_effect = {
-	if = {
-		limit = { has_province_modifier = atools_dismantled_capital_fort }
-		remove_province_modifier = atools_dismantled_capital_fort
-	}
-}
-
 # --- PHASE 2 of the two-phase release: let go of land armed on an EARLIER interval ---
 # Runs at the top of every unify interval, before a new target is chosen. Phase 1 (route
 # 2 in atools_unify_take_effect) explains why the release cannot share a tick with the
@@ -1189,10 +1165,6 @@ atools_refortify_effect = {
 #   garrison drained      -> strip again, release, log R
 #   engine kept it        -> latch atools_decolonize_unsupported, log Y (capability probe)
 #   still garrisoned      -> wait, strip again so it keeps draining; give up after 12
-#
-# A CAPITAL never drains on its own: its fort is the `capital_city` static modifier, not a
-# building. atools_unfortify_capital_effect cancels it so the capital drains like any
-# other tile - without that, a nation reduced to its capital could never be finished.
 #
 # Ownership can change between the phases, so a conquered armed tile is released from its
 # NEW owner. That is one province, against carrying the old owner across ticks as state,
@@ -1207,12 +1179,8 @@ atools_unify_release_pending_effect = {
 			if = {
 				limit = { is_empty = yes }
 				clr_province_flag = atools_pending_release
-				atools_refortify_effect = yes
 			}
 			else = {
-				# A capital can MOVE onto an armed tile (its old capital was released), so the
-				# fort is re-cancelled every sweep, not only when the tile was armed.
-				atools_unfortify_capital_effect = yes
 				# Re-strip every sweep. The owner has had a whole interval to rebuild, and an
 				# ownerless FORT is the one state already proven to crash outright.
 				atools_strip_buildings_effect = yes
@@ -1237,10 +1205,6 @@ atools_unify_release_pending_effect = {
 						limit = { is_core = event_target:atools_release_owner }
 						remove_core = event_target:atools_release_owner
 					}
-					# Restore the fort BEFORE the release. Its garrison is already drained, and
-					# once the land is unowned it is nobody's capital, so the fort level falls to
-					# 0 by itself - this only stops the modifier riding along to the next owner.
-					atools_refortify_effect = yes
 					decolonize = yes
 					clr_province_flag = atools_pending_release
 					if = {
@@ -1261,7 +1225,6 @@ atools_unify_release_pending_effect = {
 						# Twelve sweeps and still garrisoned. Give up on this tile: it stays
 						# OWNED, which is safe, and its nation arms a different one next time.
 						clr_province_flag = atools_pending_release
-						atools_refortify_effect = yes
 						log = "ATOOLS unify X: garrison never drained - province left owned"
 					}
 				}
